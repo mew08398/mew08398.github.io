@@ -39,6 +39,7 @@ Chủ trang yêu cầu (31/12/2026): các trang phải thật xịn xò và chuy
 - Thanh tên trang và nút ngôn ngữ trên điện thoại (`.dau-dt`) do `ngon-ngu/dich.js` gắn vào
 - Hàng nút `.lk`: Chỉ đường (nền hồng), Gần đó có gì? (viền), rồi con dấu hộ chiếu. Nguồn và Đánh giá Google ở dòng `.src` bên dưới
 - Tiêu đề bìa cùng một cỡ ở mọi trang, đặt ở `style.css`, không đặt lại trong css của từng trang
+- **Trang dài trên điện thoại (1/1/2027):** không bỏ nội dung, chỉ xếp lại. Các danh sách dạng thẻ (`.trend`, `.fan`, `.bc`, `.mon`, `.sk-ds`, `.nen`, `.dd-bang`, `.to-luoi`, `.gon-ds`, `#hn-xa`) thành hàng vuốt ngang, khai báo một chỗ ở cuối `style.css`. Bảng xếp hạng chỉ hiện 3 tới 5 mục đầu, còn lại trong nút Xem thêm (`xh.js`, hằng `DT` và `HIEN` trong `sk.js`). Thêm danh sách mới thì chọn một trong hai cách này
 - Trang chủ có ba ô dẫn sang Sự kiện, Hộ chiếu, Mẹo cho khách (`.loi3`) ngay sau tuyến đi bộ
 - `nguon/loi-404.js` tạo `404.html` hai thứ tiếng, chạy cùng `nguon/build.js`
 - Ảnh chia sẻ: mỗi trang một `chia-se.jpg` khổ 1200×630, bản tiếng Anh nằm trong `en/…/chia-se.jpg`. Khuôn vẽ là `nguon/anh-chia-se.html`
@@ -294,7 +295,7 @@ Chân trang do `nguon/khung.js` vẽ: tên, kênh mạng xã hội, bốn cột 
 
 ## Robot Hỏi Mèo (`hoi-meo/`)
 
-Khung chat ở góc dưới bên phải của trang du lịch, trang sự kiện và trang xu hướng. Robot trả lời theo quy tắc, chỉ dùng dữ liệu của trang và chạy trong máy người xem: không có khóa API, không tốn phí, không gửi câu hỏi đi đâu.
+Khung chat ở góc dưới bên phải của trang du lịch, trang sự kiện và trang xu hướng. Nút mở không được che chữ hay link: điện thoại nằm ở thanh tên trang và trong Menu, máy dưới 1400 px nằm trên thanh chính, máy rộng hơn nằm ở lề trống bên phải (`hoi.js`, “Chỗ đặt nút”). Robot trả lời theo quy tắc, chỉ dùng dữ liệu của trang và chạy trong máy người xem: không có khóa API, không tốn phí, không gửi câu hỏi đi đâu.
 
 - `tra-loi.js`: hiểu câu hỏi và chọn câu trả lời (từ khóa, ngày tháng, gõ không dấu)
 - `hoi.js`, `hoi.css`: khung chat. Google Analytics chỉ nhận loại câu hỏi (`hoi-meo`), không nhận nội dung người xem gõ

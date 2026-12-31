@@ -277,9 +277,9 @@ body :is(.bia-sk,.bia-xh,.bia-dl,.bia-cn,.bia-bq) h1{font-size:clamp(42px,4.9vw,
 .dau-dt~:is(.bia-dl,.bia-cn) .in:first-child{padding-block:28px 12px}.dau-dt~.hc-bia.hc-bia{padding-block:24px 30px}
 /* Danh sách ngắn trên điện thoại: gộp thành một khung có vạch ngăn, đỡ phải cuộn */
 .cn-the.cn-the,ul.toi.toi{gap:0;border:1px solid var(--vien);border-radius:var(--r);background:#fff;overflow:hidden}.cn-the.cn-the li,ul.toi.toi li{border:0;border-radius:0;padding:14px 16px}.cn-the.cn-the li+li,ul.toi.toi li+li{border-top:1px solid var(--vien)}
-.toi:not(.xa) li{grid-template-columns:minmax(0,1fr) auto;gap:0 14px}.toi:not(.xa) .duong{grid-column:2;grid-row:3;justify-self:end;margin:0;padding-block:6px}.toi:not(.xa) .bao-xa{grid-row:1/3}.toi:not(.xa) p{align-self:start}
+ul.toi:not(.xa) li{grid-template-columns:minmax(0,1fr) auto;gap:0 14px}ul.toi:not(.xa) .duong{grid-column:2;grid-row:3;justify-self:end;margin:0;padding-block:6px}ul.toi:not(.xa) .bao-xa{grid-row:1/3}ul.toi:not(.xa) p{align-self:start}
 /* Nút ở mỗi sự kiện nằm gọn một hàng */
-.sk .lk{gap:4px}.sk .lk :is(.duong,.di){padding:6px 10px 6px 7px;gap:4px;font-size:14px}.sk .lk .gan-do{padding-inline:9px;font-size:14px}.sk .lk.lk .hc-nut{width:36px;height:40px;border-radius:12px}
+:is(.sk,.mon) .lk{gap:4px}:is(.sk,.mon) .lk.lk :is(.duong,.di){padding:6px 9px 6px 7px;gap:4px;font-size:14px}:is(.sk,.mon) .lk.lk .gan-do{padding-inline:8px;font-size:14px}:is(.sk,.mon) .lk.lk .hc-nut{width:34px;height:40px;border-radius:12px}.to-luoi .to .nd.nd{padding-inline:14px}.mon.mon>li{padding-inline:14px}
 /* Lời chúc năm mới, sinh nhật: một dải mỏng */
 .mung.mung{display:grid;grid-template-columns:46px 1fr;gap:0 12px;padding:9px 58px 9px var(--g);align-items:center}.mung .mung-meo{grid-row:1/3}.mung .mung-meo,.mung .mung-meo img{width:46px}.mung b{font-size:18px}.mung span{display:none}.mung a.nut{grid-column:2;justify-self:start;min-height:0;margin:0;padding:3px 0;border:0;background:none;color:#fff;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}.mung .mung-dong{right:8px;top:50%;translate:0 -50%}}
 /* Trang báo lỗi 404 */
@@ -290,3 +290,14 @@ body :is(.bia-sk,.bia-xh,.bia-dl,.bia-cn,.bia-bq) h1{font-size:clamp(42px,4.9vw,
 /* Thanh dưới trên điện thoại: năm ô bằng nhau ở mọi trang, mọi ngôn ngữ */
 @media(max-width:640px){nav.tc .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav.tc .in>*{min-width:0}html[lang=en] nav.tc a.m.o5.o5{white-space:normal;text-align:center;line-height:1.05}}
 .tn-the ol b,.tn-the ol a{white-space:normal}
+.src.src a{display:inline}.src.src .gm{display:inline-flex}
+/* Hàng thẻ vuốt ngang trên điện thoại (trang Xu hướng, Sự kiện): đủ nội dung mà không kéo dài trang */
+@media(max-width:640px){
+:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa){position:relative;display:flex;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:4px var(--g) 8px}
+:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)::-webkit-scrollbar{display:none}
+:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)>*{flex:0 0 min(84%,320px);min-width:0;scroll-snap-align:start}:is(.sk-ds.sk-ds,.dd-bang,.gon-ds)>*{flex-basis:min(74%,280px)}
+.to-luoi[data-n="1"]>*{flex-basis:100%}.to-luoi .to .hinh.hinh{width:auto;height:190px;border-radius:0;display:block}
+.xh .dau{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:min(42%,170px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.dau::-webkit-scrollbar{display:none}
+.dau-dt{gap:8px}.dau-dt .ten{font-size:19px;gap:8px}.dau-dt a.nn.nn:not(.ten){padding-inline:12px}
+}
+@media(max-width:429px){html[lang=en] .dau-dt a.nn svg{display:none}}@media(max-width:379px){.dau-dt a.nn svg{display:none}.dau-dt .ten{font-size:16.5px}.dau-dt .ten img{width:36px}.dau-dt a.nn.nn:not(.ten){padding-inline:10px}}.dau-dt .ten,.dau-dt a.nn{white-space:nowrap}

@@ -16,7 +16,7 @@ const gan=e=>e.khu==='trung-tam'||!!e.gan,hang=e=>e.mien_phi&&gan(e)?0:1,sao=()=
 const dm=n=>{const t=tach(n);return EN?EN.dm(t):t.d+'/'+t.m},dmy=n=>dm(n)+(EN?' ':'/')+tach(n).y,thangN=m=>EN?EN.thang[m-1]:'tháng '+m;
 const web=u=>/^https:\/\//.test(u)?u:null;
 const U=location.origin+location.pathname;
-const HIEN=8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm sau nút Xem thêm
+const DT=matchMedia('(max-width:640px)').matches,HIEN=DT?5:8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm sau nút Xem thêm
 let nay=homNay(),ds=[],loc=new URLSearchParams(location.search).get('loai')||'',tim=''; // ?loai=ra-mat mở sẵn bộ lọc
 // So chữ không phân biệt dấu, hoa thường: gõ "soobin" hay "toc tien" đều ra
 const tron=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
@@ -110,8 +110,8 @@ const veHangNam=()=>{
     n.append(el('p','khi',l.khi+(l.b>l.a&&!l.q.duong&&!l.q.thang?T(' (năm {y}: {a} – {b})',{y:t.y,a:dm(l.a),b:dm(l.b)}):'')),el('p','noi',l.noi),el('p','mt',l.mo_ta));
     const g=el('p','lk');g.append(duong({...l,dia_diem:l.noi}));n.append(g,dongNguon(l.nguon&&[l.nguon]));li.append(o,n);return li};
   const loc2=k=>xs.filter(l=>l.khu===k||(k==='tp'&&l.khu!=='xa'));
-  const tp=loc2('tp').map(the),nut=$('#them');tp.forEach((x,i)=>x.hidden=i>=8&&!nut.hidden);$('#hn-tp').replaceChildren(...tp);nut.textContent=T('Xem thêm {n} ngày lễ trong năm',{n:tp.length-8});
-  nut.onclick=()=>{nut.hidden=true;tp.forEach(x=>x.hidden=false);tp[8].tabIndex=-1;tp[8].focus({preventScroll:true})};$('#hn-xa').replaceChildren(...loc2('xa').map(the));
+  const tp=loc2('tp').map(the),nut=$('#them'),H=DT?4:8;tp.forEach((x,i)=>x.hidden=i>=H&&!nut.hidden);$('#hn-tp').replaceChildren(...tp);nut.textContent=T('Xem thêm {n} ngày lễ trong năm',{n:tp.length-H});
+  nut.onclick=()=>{nut.hidden=true;tp.forEach(x=>x.hidden=false);tp[H].tabIndex=-1;tp[H].focus({preventScroll:true})};$('#hn-xa').replaceChildren(...loc2('xa').map(the));
   // Băng ảnh: các lễ lớn sắp tới gần nhất
   const co=new Set();
   $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,9).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?EN?EN.thang[l.q.thang-1]+' '+tach(l.a).y:'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?T(' · còn {n} ngày',{n:l.a-nay}):'')),l.ten);k.append(s);if(gan(l))k.append(sao());li.append(k);return li}));

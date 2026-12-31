@@ -95,3 +95,6 @@
 }
 
 .gm-giai{margin:18px 0 0;max-width:46em;font-size:14.500px;line-height:1.5;color:var(--mo)}
+/* Phần xem thêm tách ra trên điện thoại (xh.js): đánh số tiếp, không đổi màu ba số đầu */
+.bh.sau>li:nth-child(-n+3)::before{color:#8d939b}.toi .them>summary{border-color:#fff}.toi .them>summary:hover{background:#fff;color:var(--ink)}
+@media(max-width:640px){.mon>li{grid-template-columns:48px 1fr;gap:0 14px;align-content:start;padding:18px 16px 10px}.mon>li>div{display:contents}.mon>li>div>*{grid-column:1/-1}.mon>li>div>:is(h3,.noi){grid-column:2}.mon .hinh{width:48px;height:48px;grid-row:1/span 2}.mon dl{font-size:15px}.fan li,.trend>li{border:1px solid var(--vien)}.cd .co-anh img{height:170px}.cd .co-anh::before{top:188px}.sk-ds li{padding-bottom:4px}}
