@@ -1,51 +1,4 @@
 {
- "Pháo hoa đêm 31/12 ở TP.HCM": {
-  "tt": [
-   "Quay 5 cảnh, mỗi cảnh 2 giây, chữ lớn ghi tên điểm bắn. Cảnh cuối chỉ lên giờ tàu metro.",
-   "Đêm 31/12 xem pháo hoa ở đâu Sài Gòn? 8 điểm, bắn từ 0:00 đến 0:15. Xem xong khỏi lo đường về: metro số 1 chạy thêm từ 0:30 đến 2:00, miễn phí vé. Lưu lại kẻo quên!",
-   [
-    "phaohoa",
-    "saigon",
-    "countdown",
-    "tphcm"
-   ]
-  ],
-  "fb": [
-   "Đăng một ảnh bản đồ kèm danh sách, để người xem gắn tên bạn bè.",
-   "TP.HCM bắn pháo hoa ở 8 điểm, 0:00–0:15 ngày 1/1:\n• Tầm cao: đầu hầm sông Sài Gòn, Thành phố mới Bình Dương, Tháp Tam Thắng (Vũng Tàu), địa đạo Củ Chi\n• Tầm thấp: Đầm Sen, Saigon Marina IFC, cầu Rạch Đỉa (Nhà Bè), The Grand Hồ Tràm\nMetro số 1 miễn phí vé cả ngày 1/1.\nNhà bạn gần điểm nào nhất?",
-   [
-    "phaohoa",
-    "saigon"
-   ]
-  ],
-  "ig": [
-   "Bài 4 ảnh trượt: ảnh pháo hoa, các điểm bắn, giờ metro, câu hỏi cuối.",
-   "Mười lăm phút đầu tiên của năm mới, bạn muốn đứng cạnh ai? 🎆\nTrượt qua để xem 8 điểm bắn và giờ metro về nhà.",
-   [
-    "phaohoa",
-    "saigon",
-    "countdown",
-    "newyear",
-    "hochiminhcity"
-   ]
-  ],
-  "yt": [
-   "Video dọc 20–30 giây, đọc nhanh từng điểm, tiêu đề có tên thành phố.",
-   "8 điểm bắn pháo hoa ở TP.HCM đêm 31/12, xem ở đâu và về bằng gì",
-   [
-    "phaohoa",
-    "tphcm",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Một câu hỏi ngắn, trả lời từng người trong phần bình luận.",
-   "Đêm 31/12 bạn chọn: chen ở bến sông xem pháo hoa thật, hay nằm nhà xem tivi cho khỏe?",
-   [
-    "Pháo hoa"
-   ]
-  ]
- },
  "Chụp ảnh Tết với sườn xám ở Chợ Lớn": {
   "tt": [
    "Mở đầu bằng cảnh áo thường, chuyển nhịp nhạc sang sườn xám trước tiệm.",
@@ -90,49 +43,6 @@
    "Ảnh Tết năm nay: áo dài hay sườn xám?",
    [
     "Ảnh Tết"
-   ]
-  ]
- },
- "Thưởng Tết": {
-  "tt": [
-   "Diễn hai vai: lúc nghe tin thưởng và lúc liệt kê các khoản phải chi.",
-   "Thưởng Tết ở TP.HCM bình quân khoảng 12,08 triệu đồng một người. Nhận xong bạn chi khoản nào đầu tiên?",
-   [
-    "thuongtet",
-    "tet",
-    "vanphong"
-   ]
-  ],
-  "fb": [
-   "Ảnh chữ lớn ghi con số, phần bình luận để mọi người kể khoản chi.",
-   "Khảo sát ở TP.HCM: thưởng Tết Nguyên đán bình quân khoảng 12,08 triệu đồng, Tết Dương lịch khoảng 3,04 triệu đồng.\nNếu có 12 triệu, bạn chia sao cho quà biếu, vé xe, lì xì và để dành? Kể thử ở bình luận nhé.",
-   [
-    "thuongtet"
-   ]
-  ],
-  "ig": [
-   "Ảnh trượt: mỗi trang là một khoản chi kèm tỷ lệ bạn gợi ý.",
-   "Thưởng Tết về, tiền đi đâu? 💸\nLưu lại để chia tiền trước khi mua sắm.",
-   [
-    "thuongtet",
-    "tet",
-    "quanlychitieu"
-   ]
-  ],
-  "yt": [
-   "Video dọc giải thích một ý: bình quân không có nghĩa là ai cũng nhận mức đó.",
-   "Thưởng Tết bình quân 12 triệu ở TP.HCM nghĩa là gì?",
-   [
-    "thuongtet",
-    "tphcm",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Một câu than vui, dễ đồng cảm.",
-   "Thưởng Tết chưa về mà danh sách phải chi đã dài hai trang rồi.",
-   [
-    "Thưởng Tết"
    ]
   ]
  },
@@ -225,7 +135,7 @@
  "Giá vàng": {
   "tt": [
    "Quay bảng giá, chữ lớn ghi rõ ngày giờ. Chỉ đưa tin, không khuyên mua bán.",
-   "Vàng SJC sáng 31/12: mua vào 129,2, bán ra 133,2 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
+   "Vàng SJC sáng 1/1: mua vào 129,1, bán ra 133,1 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
    [
     "giavang",
     "vangsjc"
@@ -233,7 +143,7 @@
   ],
   "fb": [
    "Ảnh ghi giá và ngày giờ, đăng cùng một khung giờ mỗi sáng để người xem quen.",
-   "Giá vàng SJC sáng 31/12:\n• Mua vào: 129,2 triệu đồng một lượng\n• Bán ra: 133,2 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
+   "Giá vàng SJC sáng 1/1:\n• Mua vào: 129,1 triệu đồng một lượng\n• Bán ra: 133,1 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
    [
     "giavang"
    ]
@@ -525,47 +435,6 @@
    ]
   ]
  },
- "Bài hát tiễn năm 2026": {
-  "tt": [
-   "Quay màn hình lúc gõ tìm, rồi chuyển sang clip trong năm theo nhạc.",
-   "TikTok chọn bài này để tiễn năm 2026 của mình. Đúng quá hay sai quá? Bạn gõ thử rồi cho mình biết ra bài gì nhé.",
-   [
-    "my2026exitsong",
-    "tambiet2026"
-   ]
-  ],
-  "fb": [
-   "Kể vì sao bài hát đó hợp với năm vừa rồi của bạn.",
-   "Nếu năm 2026 là một bộ phim, bài nào sẽ vang lên lúc hết phim? Để tên bài hát ở dưới, mình gom lại thành danh sách nghe chung.",
-   [
-    "tambiet2026"
-   ]
-  ],
-  "ig": [
-   "Reel dọc, mỗi tháng một ảnh, gắn đúng bài hát của bạn.",
-   "Bài hát tiễn năm 2026 của mình 🎧 Của bạn là bài nào?",
-   [
-    "my2026exitsong",
-    "tambiet2026",
-    "reels"
-   ]
-  ],
-  "yt": [
-   "Video dọc dưới 30 giây, hiện tên bài hát ở giây cuối.",
-   "TikTok chọn bài hát tiễn năm 2026 cho tôi",
-   [
-    "tambiet2026",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Nêu tên bài hát rồi hỏi lại.",
-   "Một bài hát để đóng lại năm 2026, bạn chọn bài nào?",
-   [
-    "Nhạc Việt"
-   ]
-  ]
- },
  "Vision Board 2027": {
   "tt": [
    "Quay tay xếp từng tấm ảnh lên bảng, hiện mục tiêu theo nhịp nhạc.",
@@ -604,49 +473,6 @@
    "Mục tiêu 2027 của tôi gói trong đúng ba chữ. Của bạn thì sao?",
    [
     "Năm mới"
-   ]
-  ]
- },
- "Ăn 12 quả nho đêm giao thừa": {
-  "tt": [
-   "Quay một lần, để đồng hồ 36 giây chạy trên góc màn hình. Chọn nho nhỏ, không hạt, đừng cố nuốt nhanh.",
-   "12 quả nho, 36 giây, 12 điều ước. Bạn ăn kịp tới quả thứ mấy? Nhai kỹ nha, trễ một nhịp cũng không sao.",
-   [
-    "12quanho",
-    "giaothua",
-    "countdown"
-   ]
-  ],
-  "fb": [
-   "Ảnh đĩa 12 quả nho kèm danh sách điều ước, rủ người xem viết tiếp.",
-   "Giao thừa này nhà mình thử ăn 12 quả nho, mỗi tiếng chuông một quả, một điều ước.\nMẹo nhỏ: chọn nho nhỏ, không hạt, vỏ mỏng, và cứ ăn từ tốn cho an toàn.\nĐiều ước đầu tiên của bạn là gì?",
-   [
-    "giaothua"
-   ]
-  ],
-  "ig": [
-   "Ảnh trượt: đĩa nho, chỗ ngồi dưới gầm bàn, ảnh cả nhóm lúc 0:00.",
-   "12 quả nho cho 12 tháng 🍇 Lưu lại để nhớ mình đã ước gì.",
-   [
-    "12quanho",
-    "giaothua",
-    "newyear"
-   ]
-  ],
-  "yt": [
-   "Video dọc kể nguồn gốc tục ăn nho, cuối video thử ăn thật.",
-   "Vì sao nhiều người ăn 12 quả nho lúc giao thừa?",
-   [
-    "giaothua",
-    "12quanho",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Hỏi một câu dễ trả lời.",
-   "Nếu chỉ được một quả nho, một điều ước cho năm mới, bạn ước gì?",
-   [
-    "Giao thừa"
    ]
   ]
  },
@@ -691,6 +517,184 @@
    "Miền Bắc mặc áo phao đón năm mới, Sài Gòn mặc áo thun mà vẫn đổ mồ hôi.",
    [
     "Sài Gòn"
+   ]
+  ]
+ },
+ "Nghỉ Tết Dương lịch đi đâu chơi ở TP.HCM": {
+  "tt": [
+   "Quay một ngày đi chơi bằng metro, mỗi nơi 3 giây, chữ lớn ghi tên ga và tên điểm.",
+   "Nghỉ lễ 1/1 đến 3/1 mà chưa biết đi đâu? Đường sách, Bưu điện, bến Bạch Đằng đều không mất vé vào. Riêng ngày 1/1 metro số 1 miễn phí. Lưu lại rồi rủ bạn đi nhé!",
+   [
+    "dichoisaigon",
+    "tetduonglich",
+    "saigon",
+    "metroso1"
+   ]
+  ],
+  "fb": [
+   "Danh sách ngắn theo từng nơi, hợp nhóm gia đình và nhóm khu phố.",
+   "Nghỉ Tết Dương lịch ở TP.HCM, đi chơi gần trung tâm:\n• Đường sách Nguyễn Văn Bình: hội sách tới 4/1\n• Bưu điện Trung tâm, bến Bạch Đằng: không mất vé\n• Thảo Cầm Viên: triển lãm kiểng lá tới 3/1, vé 40.000–60.000đ\nMetro số 1 miễn phí riêng ngày 1/1. Nhà mình chọn nơi nào?",
+   [
+    "dichoisaigon",
+    "tetduonglich"
+   ]
+  ],
+  "ig": [
+   "Ảnh trượt 5 trang, mỗi trang một nơi, trang cuối là câu hỏi.",
+   "Ba ngày nghỉ, ba góc Sài Gòn 📮📚🌿\nLưu lại rồi gắn tên người sẽ đi cùng bạn.",
+   [
+    "saigon",
+    "dichoisaigon",
+    "tetduonglich",
+    "hochiminhcity"
+   ]
+  ],
+  "yt": [
+   "Video dọc 30 giây, mỗi điểm một câu, ghi địa chỉ trên màn hình.",
+   "Nghỉ Tết Dương lịch ở Sài Gòn: 3 nơi chơi không mất vé ngay trung tâm",
+   [
+    "saigon",
+    "dichoisaigon",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Hỏi một câu để mọi người mách nhau chỗ chơi.",
+   "Ba ngày nghỉ ở Sài Gòn, bạn đi dạo trung tâm hay ngủ bù cho đã?",
+   [
+    "Sài Gòn"
+   ]
+  ]
+ },
+ "Xe buýt TP.HCM miễn phí cả năm 2027": {
+  "tt": [
+   "Quay từ lúc bước lên xe tới lúc quét thẻ, chữ lớn ghi từng bước.",
+   "Xe buýt TP.HCM miễn phí vé tới hết 31/12/2027. Lên xe nhớ quét thẻ ngân hàng, ví điện tử hoặc mã QR trên căn cước. Tuyến liên tỉnh thì xem giá trước nhé!",
+   [
+    "xebuyt",
+    "tphcm",
+    "saigon"
+   ]
+  ],
+  "fb": [
+   "Ghi rõ từng ý, dễ chia sẻ cho cha mẹ và sinh viên.",
+   "Xe buýt TP.HCM miễn 100% vé trong cả năm 2027:\n• Áp dụng cho người dân và du khách\n• Các tuyến chạy trọn trong thành phố\n• Lên xe quét thẻ ngân hàng, ví điện tử hoặc mã QR trên căn cước\n• Tuyến đi tỉnh khác: xem giá vé trước\nBạn hay đi tuyến số mấy?",
+   [
+    "xebuyt",
+    "tphcm"
+   ]
+  ],
+  "ig": [
+   "Ảnh góc ghế cạnh cửa sổ xe buýt, chữ nhỏ ghi số tuyến.",
+   "Một vòng Sài Gòn qua cửa sổ xe buýt, vé 0 đồng 🚌 Bạn muốn mình đi thử tuyến nào?",
+   [
+    "saigon",
+    "xebuyt",
+    "dichoisaigon"
+   ]
+  ],
+  "yt": [
+   "Video dọc làm mẫu một chuyến đi thật, từ trạm tới nơi.",
+   "Cách đi xe buýt miễn phí ở TP.HCM năm 2027",
+   [
+    "xebuyt",
+    "tphcm",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Mời mọi người mách tuyến ngắm phố đẹp.",
+   "Xe buýt miễn vé cả năm. Tuyến nào ngồi ngắm Sài Gòn đẹp nhất, mách mình với?",
+   [
+    "Sài Gòn"
+   ]
+  ]
+ },
+ "Lời chúc năm mới": {
+  "tt": [
+   "Quay tay viết thiệp, hiện từng câu chúc theo nhịp nhạc.",
+   "3 câu chúc năm mới ngắn mà ấm: “Năm mới bình an nhé.” “Chúc bạn đủ sức khỏe để làm điều mình thích.” “Cảm ơn vì đã ở đây.” Bạn gửi câu nào cho ai?",
+   [
+    "chucmungnammoi",
+    "loichucnammoi",
+    "nammoi2027"
+   ]
+  ],
+  "fb": [
+   "Viết lời chúc riêng cho từng nhóm người, dễ chép lại.",
+   "Vài câu chúc năm mới để bạn chép gửi:\n• Cha mẹ: Con chúc ba mẹ khỏe, ăn ngon, ngủ yên.\n• Bạn thân: Năm mới bớt lo, bớt thức khuya nhé.\n• Người yêu: Thêm một năm nữa, vẫn là mình với nhau.\nBạn thêm câu nào?",
+   [
+    "chucmungnammoi",
+    "loichucnammoi"
+   ]
+  ],
+  "ig": [
+   "Ảnh tấm thiệp viết tay, để người xem chụp lại hoặc chia sẻ vào tin.",
+   "Gửi tấm này cho người bạn muốn chúc đầu tiên 💌",
+   [
+    "chucmungnammoi",
+    "nammoi2027",
+    "happynewyear"
+   ]
+  ],
+  "yt": [
+   "Video dọc đọc 5 câu chúc, mỗi câu hiện trên màn hình đủ lâu để chép.",
+   "5 lời chúc năm mới ngắn gọn gửi người thân",
+   [
+    "loichucnammoi",
+    "nammoi2027",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Một câu chúc nhỏ rồi mời mọi người chúc nhau.",
+   "Chúc bạn một năm ít phải cố tỏ ra ổn. Để lại một câu chúc cho người đọc sau bạn nhé.",
+   [
+    "Năm mới"
+   ]
+  ]
+ },
+ "Trend “Vẫn ở bên người gặp năm 2017”": {
+  "tt": [
+   "Ảnh 2017 hiện trước 2 giây, chuyển sang ảnh bây giờ đúng nhịp nhạc.",
+   "Gặp nhau năm 2017, sang 2027 vẫn ở cạnh nhau. Gắn tên người bạn đã quen mười năm nhé!",
+   [
+    "2017",
+    "2027",
+    "banthan"
+   ]
+  ],
+  "fb": [
+   "Kể một kỷ niệm nhỏ kèm hai tấm ảnh.",
+   "Ảnh bên trái là năm 2017, ảnh bên phải là bây giờ. Mười năm, đổi kiểu tóc mấy lần mà người ngồi cạnh vẫn vậy. Bạn còn giữ ảnh nào năm 2017 không?",
+   [
+    "2017",
+    "2027"
+   ]
+  ],
+  "ig": [
+   "Bài hai ảnh trượt, cùng dáng đứng càng vui.",
+   "2017 và 2027, vẫn là tụi mình 🤍",
+   [
+    "2017",
+    "2027",
+    "banthan"
+   ]
+  ],
+  "yt": [
+   "Video dọc chụp lại đúng tấm ảnh cũ, cùng chỗ, cùng dáng.",
+   "Chụp lại tấm ảnh năm 2017 sau mười năm",
+   [
+    "2017",
+    "2027",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Hỏi chuyện mười năm.",
+   "Ai bước vào đời bạn năm 2017 mà tới giờ vẫn còn ở đó?",
+   [
+    "Bạn thân"
    ]
   ]
  }

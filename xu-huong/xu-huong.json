@@ -1,23 +1,28 @@
 {
- "cap_nhat": "2026-12-31T05:28:00+07:00",
+ "cap_nhat": "2027-01-01T05:30:00+07:00",
  "chu_de": [
   {
-   "ten": "Pháo hoa đêm 31/12 ở TP.HCM",
+   "ten": "Nghỉ Tết Dương lịch đi đâu chơi ở TP.HCM",
    "tu_khoa": [
-    "pháo hoa TP.HCM bắn ở đâu",
-    "metro số 1 miễn phí"
+    "Tết Dương lịch đi đâu chơi",
+    "metro số 1 miễn phí",
+    "chơi miễn phí ở Sài Gòn"
    ],
-   "vi_sao": "Thành phố bắn pháo hoa ở 8 điểm, từ 0:00 đến 0:15 ngày 1/1. Gần trung tâm có đầu hầm sông Sài Gòn (tầm cao) và tòa Saigon Marina IFC (tầm thấp). Metro số 1 chạy thêm từ 0:30 đến 2:00 và miễn phí vé cả ngày 1/1.",
-   "anh": "phao-hoa",
-   "den": "2027-01-01",
+   "vi_sao": "Kỳ nghỉ rơi vào thứ Sáu nên nối liền cuối tuần, từ 1/1 đến 3/1. Metro số 1 miễn phí vé trong ngày 1/1, tàu chạy từ 5:00 đến 23:00. Trung tâm có Đường sách, Bưu điện, bến Bạch Đằng không mất vé, Thảo Cầm Viên có triển lãm kiểng lá tới 3/1.",
+   "anh": "buu-dien",
+   "den": "2027-01-03",
    "nguon": [
     [
-     "Tiền Phong",
-     "https://tienphong.vn/lich-ban-phao-hoa-giao-thua-2027-tai-tphcm-va-nam-bo-post1906759.tpo"
+     "Bnews, 10 điểm miễn phí",
+     "https://bnews.vn/tet-duong-lich-2027-di-dau-choi-10-diem-tham-quan-mien-phi-tai-tp-hcm/469292.html"
     ],
     [
-     "Nhân Dân",
-     "https://nhandan.vn/metro-so-1-tang-chuyen-mien-phi-ve-phuc-vu-nguoi-dan-don-nam-moi-2027-post1014230.html"
+     "Bnews, metro",
+     "https://bnews.vn/metro-tp-hcm-mien-phi-ngay-1-1-2027-lich-chay-tau-va-5-cach-nhan-ve/469397.html"
+    ],
+    [
+     "VTV",
+     "https://vtv.vn/tet-duong-lich-2027-o-tp-ho-chi-minh-di-dau-de-don-nam-moi-100261229213849818.htm"
     ]
    ]
   },
@@ -45,17 +50,44 @@
    "anh": "thien-hau"
   },
   {
-   "ten": "Ăn 12 quả nho đêm giao thừa",
+   "ten": "Xe buýt TP.HCM miễn phí cả năm 2027",
    "tu_khoa": [
-    "ăn 12 quả nho đêm giao thừa",
-    "ăn nho dưới gầm bàn"
+    "xe buýt miễn phí TP.HCM",
+    "cách đi xe buýt miễn phí"
    ],
-   "vi_sao": "Giới trẻ đang tập ăn 12 quả nho trong 36 giây, mỗi tiếng chuông một quả, vừa ăn vừa ước. Tục này có từ Tây Ban Nha, còn ngồi dưới gầm bàn là quan niệm ở vài nước Mỹ Latinh. Có người suýt nghẹn, nên chọn nho nhỏ, không hạt và ăn từ tốn.",
-   "den": "2027-01-01",
+   "vi_sao": "Thành phố miễn 100% vé xe buýt từ 1/1 đến hết 31/12/2027, cho cả người dân và du khách. Áp dụng với tuyến chạy trọn trong thành phố, còn tuyến liên tỉnh phải xem giá trước. Lên xe vẫn phải quét thẻ ngân hàng, ví điện tử hoặc mã QR trên căn cước.",
    "nguon": [
     [
-     "24h, dẫn VTC News",
-     "https://www.24h.com.vn/ban-tre-cuoc-song/gioi-tre-dua-nhau-tap-an-12-qua-nho-trong-36-giay-de-chuan-bi-giao-thua-2027-c64a1823502.html"
+     "Bnews",
+     "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
+    ],
+    [
+     "Báo Xây dựng",
+     "https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Lời chúc năm mới",
+   "tu_khoa": [
+    "lời chúc năm mới",
+    "lời chúc năm mới cho người yêu",
+    "thiệp chúc mừng năm mới 2027"
+   ],
+   "vi_sao": "Đầu năm ai cũng cần một câu để nhắn. Trên Google, “ngày đầu năm mới” có hơn 50.000 lượt tìm, riêng lời chúc cho người yêu hơn 5.000 lượt. Tết Nguyên đán chỉ còn hơn một tháng nên lời chúc còn được tìm tiếp.",
+   "muc": [
+    "len",
+    "Hơn 50.000 lượt tìm trên Google sáng 1/1"
+   ],
+   "den": "2027-01-03",
+   "nguon": [
+    [
+     "Google Xu hướng",
+     "https://trends.google.com/trending?geo=VN"
+    ],
+    [
+     "VietNamNet",
+     "https://vietnamnet.vn/30-loi-chuc-tet-duong-lich-2027-cho-khach-hang-hay-va-y-nghia-2587695.html"
     ]
    ]
   },
@@ -63,9 +95,9 @@
    "ten": "Thời tiết TP.HCM dịp Tết Dương lịch",
    "tu_khoa": [
     "thời tiết TP.HCM",
-    "thời tiết đêm giao thừa"
+    "thời tiết Tết Dương lịch"
    ],
-   "vi_sao": "Từ 31/12 đến 3/1, Nam Bộ ngày nắng, đêm không mưa, hợp để đi xem pháo hoa và dạo phố. Cao nhất phần lớn 31–34 độ, thấp nhất 23–26 độ, có nơi ở miền Đông trên 34 độ. Trưa nắng gắt, nên đi chơi ngoài trời sáng sớm hoặc chiều tối.",
+   "vi_sao": "Từ 31/12 đến 3/1, Nam Bộ ngày nắng, đêm không mưa, hợp để dạo phố buổi tối. Cao nhất phần lớn 31–34 độ, thấp nhất 23–26 độ, có nơi ở miền Đông trên 34 độ. Trưa nắng gắt, nên đi chơi ngoài trời sáng sớm hoặc chiều tối.",
    "den": "2027-01-03",
    "nguon": [
     [
@@ -77,7 +109,7 @@
   {
    "ten": "Miền Bắc rét đậm dịp Tết Dương lịch",
    "tu_khoa": [
-    "thời tiết Tết Dương lịch",
+    "miền Bắc rét đậm",
     "Hà Nội mấy độ"
    ],
    "vi_sao": "Không khí lạnh về từ đêm 31/12, Hà Nội có mưa nhỏ và thấp nhất 12–14 độ, vùng núi có nơi dưới 8 độ. Từ 2/1 lạnh thêm một đợt, thấp nhất vào đêm 2 rạng sáng 3/1. Nam Bộ ít mưa, ngày nắng ráo. Ai bay ra Bắc chơi lễ nhớ mang áo ấm và ô.",
@@ -107,6 +139,24 @@
    ]
   },
   {
+   "ten": "Giá vàng",
+   "tu_khoa": [
+    "giá vàng hôm nay",
+    "vàng SJC"
+   ],
+   "vi_sao": "Sáng 1/1, vàng miếng SJC mua vào 129,1 và bán ra 133,1 triệu đồng một lượng, giảm 100.000đ so với sáng 31/12. Giá thế giới lại tăng 1,3%, lên 3.567 USD một ounce, nên nhiều người muốn xem giá trong nước năm mới ra sao.",
+   "nguon": [
+    [
+     "Công Thương",
+     "https://congthuong.vn/gia-vang-hom-nay-01-01-vang-don-nam-moi-day-song-gio-485674.html"
+    ],
+    [
+     "Báo Đà Nẵng",
+     "https://baodanang.vn/gia-vang-hom-nay-1-1-2027-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363355.html"
+    ]
+   ]
+  },
+  {
    "ten": "Tết này vắng Táo Quân",
    "tu_khoa": [
     "Táo Quân 2027",
@@ -123,37 +173,6 @@
     [
      "Báo Văn Hóa",
      "https://baovanhoa.vn/tet-2027-khong-co-tao-quan-vtv-se-phat-song-chuong-trinh-gi.html"
-    ]
-   ]
-  },
-  {
-   "ten": "Thưởng Tết",
-   "tu_khoa": [
-    "thưởng Tết TP.HCM bao nhiêu"
-   ],
-   "vi_sao": "Doanh nghiệp vừa báo kế hoạch thưởng. Ở TP.HCM, thưởng Tết Nguyên đán bình quân khoảng 12,08 triệu đồng một người, gần bằng năm trước. Thưởng Tết Dương lịch khoảng 3,04 triệu đồng, tăng hơn 50%.",
-   "nguon": [
-    [
-     "Dân trí",
-     "https://dantri.com.vn/lao-dong-viec-lam/thuong-tet-duong-lich-tai-tphcm-tang-50-thuong-tet-nguyen-dan-tang-nhe-20261209172922354.htm"
-    ]
-   ]
-  },
-  {
-   "ten": "Giá vàng",
-   "tu_khoa": [
-    "giá vàng hôm nay",
-    "vàng SJC"
-   ],
-   "vi_sao": "Sáng 31/12, vàng miếng SJC bán ra 133,2 triệu đồng một lượng, giảm 1,2 triệu đồng so với sáng 30/12. Giá thế giới vừa chạm mức thấp nhất hơn một tháng vì đồng USD mạnh lên và nhiều người đoán Mỹ còn tăng lãi suất.",
-   "nguon": [
-    [
-     "Công Thương",
-     "https://congthuong.vn/gia-vang-hom-nay-31-12-cu-roi-kep-khep-lai-nam-2026-486457.html"
-    ],
-    [
-     "CafeF",
-     "https://cafef.vn/gia-vang-mieng-vang-nhan-tron-sang-ngay-31-12-tai-sjc-pnj-doji-bao-tin-minh-chau-188261231013733213.chn"
     ]
    ]
   },
@@ -175,100 +194,124 @@
  ],
  "tin": [
   {
-   "ngay": "2026-12-30",
-   "nhom": "Giao thông",
-   "ten": "Metro Bến Thành – Cần Giờ sau một năm thi công",
-   "ngan": "Metro đi Cần Giờ",
-   "tom": "Tuyến dài 54 km, tàu chạy tối đa 350 km/h nên đi hết chỉ khoảng 13 phút. Dự kiến xong cuối năm 2028, đón khách từ năm 2029.",
+   "ngay": "2027-01-01",
+   "nhom": "Năm mới",
+   "ten": "TP.HCM rực pháo hoa đón năm mới ở 8 điểm",
+   "ngan": "Pháo hoa mừng năm mới",
+   "tom": "Hàng chục nghìn người chờ ở bến Bạch Đằng, nhiều gia đình trải bạt ngồi từ sớm. Pháo hoa bắn 15 phút, từ 0:00 ngày 1/1.",
+   "nguon": [
+    [
+     "Công an TP.HCM",
+     "https://congan.com.vn/doi-song/nhip-song/tphcm-ruc-sang-phao-hoa-don-chao-nam-moi-2027_201867.html"
+    ]
+   ],
+   "anh": "phao-hoa"
+  },
+  {
+   "ngay": "2026-12-31",
+   "nhom": "Công nghệ",
+   "ten": "Trực thăng do Việt Nam chế tạo bay thử thành công",
+   "ngan": "Trực thăng Việt bay thử",
+   "tom": "VT-H1 do Viettel phát triển, bay chuyến đầu sáng 30/12. Sau đó còn nhiều đợt đánh giá và thử nghiệm nữa.",
    "nguon": [
     [
      "VnExpress",
-     "https://vnexpress.net/metro-xuyen-rung-ngap-man-can-gio-sau-mot-nam-thi-cong-5160781.html"
+     "https://vnexpress.net/truc-thang-do-viet-nam-che-tao-lan-dau-bay-thu-thanh-cong-5162040.html"
     ]
-   ],
-   "anh": "can-gio"
+   ]
+  },
+  {
+   "ngay": "2026-12-31",
+   "nhom": "Gia đình",
+   "ten": "Sinh đủ hai con trước 35 tuổi được hỗ trợ tiền",
+   "ngan": "Hỗ trợ sinh đủ hai con",
+   "tom": "Từ 1/1, mức chung ít nhất 2 triệu đồng, riêng TP.HCM là 5 triệu đồng theo điều kiện của thành phố.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/phu-nu-sinh-du-2-con-truoc-35-tuoi-duoc-ho-tro-2-trieu-dong-tu-1-1-2027-5161841.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-31",
+   "nhom": "Giao thông",
+   "ten": "Hà Nội mở rộng vùng phát thải thấp từ 1/1",
+   "ngan": "Vùng phát thải thấp Hà Nội",
+   "tom": "Vùng rộng 3,6 km². Xe máy xăng chạy dịch vụ qua ứng dụng và ô tô dưới chuẩn khí thải mức 4 không được vào.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/xe-nao-bi-cam-vao-vung-phat-thai-thap-ha-noi-tu-1-1-2027-5162280.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-31",
+   "nhom": "Âm nhạc",
+   "ten": "Nhạc sĩ Phạm Tuyên qua đời ở tuổi 96",
+   "ngan": "Tạm biệt nhạc sĩ Phạm Tuyên",
+   "tom": "Ông viết “Như có Bác trong ngày đại thắng” và nhiều bài thiếu nhi quen thuộc như “Chiếc đèn ông sao”.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/nhac-si-pham-tuyen-qua-doi-5162111.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-31",
+   "nhom": "Giải trí",
+   "ten": "Jun Vũ vào top gương mặt đẹp nhất thế giới",
+   "ngan": "Jun Vũ vào top mặt đẹp",
+   "tom": "Nữ diễn viên đứng hạng 29 trong bảng năm 2026 của TC Candler, công bố ngày 27/12.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/jun-vu-dien-vien-vao-top-guong-mat-dep-nhat-the-gioi-5161946.html"
+    ]
+   ]
   },
   {
    "ngay": "2026-12-30",
    "nhom": "Chi tiêu",
    "ten": "Thuế GTGT trở lại 10% từ ngày 1/1",
    "ngan": "Thuế GTGT về lại 10%",
-   "tom": "Các mặt hàng đang được giảm còn 8% sẽ tính lại 10%. Một bữa ăn 500.000đ tăng từ 540.000đ lên 550.000đ sau thuế.",
+   "tom": "Các mặt hàng từng được giảm còn 8% nay tính lại 10%. Một bữa ăn 500.000đ tăng từ 540.000đ lên 550.000đ sau thuế.",
    "nguon": [
     [
      "Tiền Phong",
      "https://tienphong.vn/ap-dung-lai-thue-vat-10-doanh-nghiep-nguoi-dan-chiu-tac-dong-ra-sao-post1907682.tpo"
     ]
    ]
-  },
-  {
-   "ngay": "2026-12-30",
-   "nhom": "Xe cộ",
-   "ten": "Ô tô không còn dán tem kiểm định từ 1/1",
-   "ngan": "Bỏ tem kiểm định ô tô",
-   "tom": "Xe vẫn phải kiểm định đúng hạn và vẫn được cấp giấy chứng nhận, chỉ bỏ tem trên kính trước.",
-   "nguon": [
-    [
-     "Thanh Niên",
-     "https://thanhnien.vn/nhung-chinh-sach-noi-bat-co-hieu-luc-tu-thang-12027-185261230094006073.htm"
-    ]
-   ]
-  },
-  {
-   "ngay": "2026-12-30",
-   "nhom": "Tuyển sinh",
-   "ten": "17 đại học công bố cách quy đổi IELTS",
-   "ngan": "Quy đổi IELTS vào đại học",
-   "tom": "Có trường nhận từ 4.0, có trường đòi từ 5.5. Ở nhiều trường, IELTS 7.0 được tính 10 điểm tiếng Anh.",
-   "nguon": [
-    [
-     "VnExpress",
-     "https://vnexpress.net/gan-20-dai-hoc-cong-bo-muc-quy-doi-ielts-nam-2027-5161503.html"
-    ]
-   ]
-  },
-  {
-   "ngay": "2026-12-30",
-   "nhom": "Sức khỏe",
-   "ten": "Nên tầm soát đái tháo đường từ 35 tuổi",
-   "ngan": "Tầm soát tiểu đường từ 35",
-   "tom": "Bộ Y tế khuyến cáo sớm hơn trước 10 năm. Kết quả bình thường thì ít nhất ba năm kiểm tra lại một lần.",
-   "nguon": [
-    [
-     "VnExpress",
-     "https://vnexpress.net/bo-y-te-khuyen-cao-tam-soat-dai-thao-duong-tu-35-tuoi-5161588.html"
-    ]
-   ]
-  },
-  {
-   "ngay": "2026-12-31",
-   "nhom": "Bóng đá",
-   "ten": "Man United thắng Sunderland 2-0",
-   "ngan": "Man United thắng 2-0",
-   "tom": "Trận cuối năm 2026 của Man United, có hơn 50.000 lượt tìm trên Google.",
-   "nguon": [
-    [
-     "ESPN",
-     "https://www.espn.com/futbol/partido/_/juegoId/401879188/sunderland-manchester-united"
-    ]
-   ]
-  },
-  {
-   "ngay": "2026-12-30",
-   "nhom": "Chuyện ấm lòng",
-   "ten": "30 cây sưởi trong đêm rét ở Bệnh viện Bạch Mai",
-   "ngan": "30 cây sưởi ở Bạch Mai",
-   "tom": "Cây sưởi gas được bật từ 18:00 cho người nhà bệnh nhân đỡ lạnh giữa đợt rét ở Hà Nội.",
-   "nguon": [
-    [
-     "VnExpress",
-     "https://vnexpress.net/hoi-am-trong-dem-gia-ret-ben-30-cay-suoi-o-vien-bach-mai-5161260.html"
-    ]
-   ]
   }
  ],
  "trend": {
   "bang": [
+   {
+    "ten": "Trend “Vẫn ở bên người gặp năm 2017”",
+    "tren": "TikTok",
+    "tom": "Khoe một mối quan hệ bền mười năm với người yêu, bạn thân hoặc người nhà, bằng hai tấm ảnh năm 2017 và bây giờ.",
+    "cach": "Đặt ảnh chụp chung năm 2017 cạnh ảnh hiện tại, ghi “Sắp sang 2027, tôi vẫn ở bên người gặp năm 2017”.",
+    "nguon": [
+     [
+      "24h, dẫn VTC News",
+      "https://www.24h.com.vn/ban-tre-cuoc-song/trao-luu-sap-sang-2027-toi-van-o-ben-nguoi-gap-nam-2017-gay-sot-mang-xa-hoi-c64a1823870.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Vision Board 2027",
+    "tren": "Mạng xã hội",
+    "tom": "Bảng ảnh ghi lại điều muốn làm trong năm mới: tiền bạc, công việc, sức khỏe, du lịch. Hợp để làm trong mấy ngày nghỉ lễ.",
+    "cach": "Chọn 6–9 ảnh, mỗi ảnh một mục tiêu, ghép thành một tấm, ghi “2027” ở giữa. Đặt làm hình nền điện thoại để nhớ.",
+    "nguon": [
+     [
+      "Tuổi Trẻ",
+      "https://tuoitre.vn/dan-mang-ran-ran-voi-trend-dua-hau-no-tung-ai-tim-con-vat-giong-minh-con-trend-nao-hot-nua-100261225005546366.htm"
+     ]
+    ]
+   },
    {
     "ten": "Ngồi hàng ghế đầu show thời trang",
     "tren": "TikTok, CapCut",
@@ -282,34 +325,6 @@
      [
       "Tuổi Trẻ Cười",
       "https://cuoi.tuoitre.vn/lisa-mo-man-trend-ai-ngoi-hang-ghe-dau-show-thoi-trang-100261230105334682.htm"
-     ]
-    ]
-   },
-   {
-    "ten": "Bài hát tiễn năm 2026",
-    "tren": "TikTok",
-    "tom": "Mỗi người có một bài hát khép lại năm 2026. Nhiều người để ô tìm kiếm của TikTok chọn giúp, ra bài nào dùng bài đó.",
-    "cach": "Gõ “My 2026 exit song” vào ô tìm kiếm TikTok, lấy bài hiện ra rồi ghép với ảnh, clip trong năm. Thích bài nào hơn thì tự chọn.",
-    "nguon": [
-     [
-      "Tuổi Trẻ",
-      "https://tuoitre.vn/dan-mang-ran-ran-voi-trend-dua-hau-no-tung-ai-tim-con-vat-giong-minh-con-trend-nao-hot-nua-100261225005546366.htm"
-     ],
-     [
-      "Fast Company",
-      "https://www.fastcompany.com/91663078/tiktok-users-are-discovering-their-2026-exit-song-heres-how-to-find-yours"
-     ]
-    ]
-   },
-   {
-    "ten": "Vision Board 2027",
-    "tren": "Mạng xã hội",
-    "tom": "Bảng ảnh ghi lại điều muốn làm trong năm mới: tiền bạc, công việc, sức khỏe, du lịch. Hợp để làm trong mấy ngày nghỉ lễ.",
-    "cach": "Chọn 6–9 ảnh, mỗi ảnh một mục tiêu, ghép thành một tấm, ghi “2027” ở giữa. Đặt làm hình nền điện thoại để nhớ.",
-    "nguon": [
-     [
-      "Tuổi Trẻ",
-      "https://tuoitre.vn/dan-mang-ran-ran-voi-trend-dua-hau-no-tung-ai-tim-con-vat-giong-minh-con-trend-nao-hot-nua-100261225005546366.htm"
      ]
     ]
    },
@@ -400,36 +415,36 @@
    },
    {
     "ten": "Tìm nhiều trên Google",
-    "moc": "Lượt tìm, lúc 5:27 ngày 31/12",
+    "moc": "Lượt tìm, lúc 5:27 ngày 1/1",
     "nguon": [
      "Google Xu hướng",
      "https://trends.google.com/trending?geo=VN"
     ],
     "bang": [
      [
-      "Man United – Sunderland",
+      "ngày đầu năm mới",
       50000,
       "hơn 50.000"
      ],
      [
-      "giao thừa",
-      20000,
-      "hơn 20.000"
+      "vùng phát thải thấp",
+      10000,
+      "hơn 10.000"
      ],
      [
-      "Aston Villa – Liverpool",
+      "Hoài Linh",
+      10000,
+      "hơn 10.000"
+     ],
+     [
+      "nhạc sĩ Phạm Tuyên",
+      10000,
+      "hơn 10.000"
+     ],
+     [
+      "lời chúc năm mới cho người yêu",
       5000,
       "hơn 5.000"
-     ],
-     [
-      "Ipswich – Chelsea",
-      5000,
-      "hơn 5.000"
-     ],
-     [
-      "gió mùa đông bắc",
-      2000,
-      "hơn 2.000"
      ]
     ]
    },
@@ -471,66 +486,66 @@
   ]
  },
  "bai_hat": {
-  "den_ngay": "2026-12-28",
+  "den_ngay": "2026-12-30",
   "nguon": [
    "Kworb, số liệu Spotify Việt Nam",
    "https://kworb.net/spotify/country/vn_daily.html"
   ],
   "bang": [
    {
-    "ten": "Seven",
-    "ai": "Jung Kook, Latto",
-    "luot": 1156956,
-    "ghi": "Hơn ba năm trong bảng"
-   },
-   {
     "ten": "Tìm Em",
     "ai": "Hngle, Bảo Anh",
-    "luot": 1153677,
-    "ghi": "Đứng đầu riêng ngày 28/12"
+    "luot": 1156868,
+    "ghi": "Vừa lên hạng nhất cả tuần"
+   },
+   {
+    "ten": "Seven",
+    "ai": "Jung Kook, Latto",
+    "luot": 1099011,
+    "ghi": "Hơn ba năm trong bảng"
    },
    {
     "ten": "để dành cho em",
     "ai": "Dangrangto, DONAL",
-    "luot": 1074413
+    "luot": 1070756
    },
    {
     "ten": "xương rồng (intro)",
     "ai": "Dangrangto, DONAL",
-    "luot": 977022,
+    "luot": 988440,
     "ghi": "Lan nhanh nhờ TikTok"
    },
    {
     "ten": "Không Buông",
     "ai": "Hngle, Ari",
-    "luot": 928204
+    "luot": 932224
    },
    {
     "ten": "dự báo thời tiết hôm nay mưa",
     "ai": "GREY D",
-    "luot": 804161,
+    "luot": 808435,
     "ghi": "Hơn bốn năm trong bảng"
-   },
-   {
-    "ten": "Love is Blind",
-    "ai": "CODE KUNST, Jung Kook",
-    "luot": 760914,
-    "ghi": "Mới vào bảng 26 ngày"
    },
    {
     "ten": "vết thương",
     "ai": "Fishy",
-    "luot": 744194
+    "luot": 752371
+   },
+   {
+    "ten": "Love is Blind",
+    "ai": "CODE KUNST, Jung Kook",
+    "luot": 730135,
+    "ghi": "Mới vào bảng 28 ngày"
    },
    {
     "ten": "Exit Sign",
     "ai": "HIEUTHUHAI, marzuz",
-    "luot": 658822
+    "luot": 658669
    },
    {
     "ten": "In Love",
     "ai": "Low G, JustaTee",
-    "luot": 637739
+    "luot": 650518
    }
   ],
   "youtube": {
@@ -574,7 +589,7 @@
   }
  },
  "nghe_si": {
-  "den_ngay": "2026-12-28",
+  "den_ngay": "2026-12-30",
   "nguon": [
    "Kworb, số liệu Spotify Việt Nam",
    "https://kworb.net/spotify/country/vn_daily.html"
@@ -582,8 +597,8 @@
   "bang": [
    {
     "ten": "Dangrangto",
-    "luot": 3277979,
-    "bai": 5,
+    "luot": 3652847,
+    "bai": 6,
     "vi_sao": "Bài “xương rồng (intro)” lan trên TikTok, kéo cả album đi lên. “để dành cho em” lên hạng nhất cuối tháng 11, dù ra mắt từ tháng 2.",
     "nguon": [
      [
@@ -594,15 +609,15 @@
    },
    {
     "ten": "JustaTee",
-    "luot": 2509987,
+    "luot": 2589868,
     "bai": 5,
     "vi_sao": "Các bài quen thuộc như “She Neva Knows”, “Đã Lỡ Yêu Em Nhiều”, “Bâng Khuâng” vẫn được nghe đều mỗi ngày."
    },
    {
     "ten": "Hngle",
-    "luot": 2081881,
+    "luot": 2089092,
     "bai": 2,
-    "vi_sao": "“Tìm Em” hát cùng Bảo Anh là bài được nghe nhiều nhất ngày 28/12. Bài này giữ hạng nhất Làn Sóng Xanh 15 tuần.",
+    "vi_sao": "“Tìm Em” hát cùng Bảo Anh là bài được nghe nhiều nhất ngày 30/12. Bài này giữ hạng nhất Làn Sóng Xanh 15 tuần.",
     "nguon": [
      [
       "Hoa Học Trò",
@@ -612,7 +627,7 @@
    },
    {
     "ten": "HIEUTHUHAI",
-    "luot": 1558513,
+    "luot": 1591278,
     "bai": 3,
     "vi_sao": "Dẫn đầu đề cử Làn Sóng Xanh với 6 đề cử. Sắp hát ở lễ trao giải Hàn Quốc Golden Disc Awards.",
     "dien": {
@@ -631,25 +646,9 @@
     ]
    },
    {
-    "ten": "SOOBIN",
-    "luot": 1286414,
-    "bai": 3,
-    "vi_sao": "Có tên trong đêm nhạc đếm ngược trên phố đi bộ Nguyễn Huệ, được VTV truyền hình trực tiếp.",
-    "dien": {
-     "chu": "31/12, phố đi bộ Nguyễn Huệ",
-     "den": "2026-12-31"
-    },
-    "nguon": [
-     [
-      "24h",
-      "https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"
-     ]
-    ]
-   },
-   {
     "ten": "Sơn Tùng M-TP",
-    "luot": 1226398,
-    "bai": 3,
+    "luot": 1512820,
+    "bai": 4,
     "vi_sao": "Ra MV “Supercar” ngày 3/12, rồi bất ngờ lên sân khấu chính Tomorrowland Thái Lan ngày 13/12.",
     "nguon": [
      [
@@ -663,14 +662,26 @@
     ]
    },
    {
+    "ten": "SOOBIN",
+    "luot": 1275124,
+    "bai": 3,
+    "vi_sao": "“Nếu Ngày Ấy” và “Anh Đã Quen Với Cô Đơn” vẫn được nghe đều. Có tên trong dàn nghệ sĩ của đêm nhạc đếm ngược 31/12 ở Nguyễn Huệ.",
+    "nguon": [
+     [
+      "24h",
+      "https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"
+     ]
+    ]
+   },
+   {
     "ten": "Vũ.",
-    "luot": 1223383,
+    "luot": 1224611,
     "bai": 4,
     "vi_sao": "Bốn bài cùng trong bảng: “Bình Yên”, “Nếu Những Tiếc Nuối”, “Không Yêu Em Thì Yêu Ai?” và “Những Lời Hứa Bỏ Quên”."
    },
    {
     "ten": "GREY D",
-    "luot": 1083129,
+    "luot": 1096069,
     "bai": 2,
     "vi_sao": "“dự báo thời tiết hôm nay mưa” ra từ năm 2022 nhưng hay được ghép vào video ngắn quay cảnh mưa. Năm nay GREY D có album đầu tay.",
     "nguon": [
@@ -686,7 +697,7 @@
    },
    {
     "ten": "YoungPuppy",
-    "luot": 982997,
+    "luot": 1000175,
     "bai": 2,
     "vi_sao": "“Wrong Times” hát cùng Dangrangto đã có hơn 84 triệu lượt nghe, cả bản gốc lẫn bản làm lại đều đang trong bảng.",
     "nguon": [
@@ -698,7 +709,7 @@
    },
    {
     "ten": "Low G",
-    "luot": 973596,
+    "luot": 994935,
     "bai": 2,
     "vi_sao": "“In Love” hát cùng JustaTee vẫn đứng trong 10 bài được nghe nhiều nhất tuần."
    }
@@ -1118,18 +1129,50 @@
   ]
  },
  "phim": {
-  "ngay": "2026-12-29",
+  "ngay": "2026-12-31",
   "nguon": [
    "MoMo Cinema",
    "https://www.momo.vn/cinema/doanh-thu"
   ],
   "chieu": [
    {
+    "ten": "Độc Phụ",
+    "loai": "Kinh dị Thái Lan, T18",
+    "tom": "Người bà mất tích nửa thế kỷ trở về với gương mặt trẻ, kéo theo lời nguyền. Mai Davika đóng chính.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/doc-phu-25242"
+     ],
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ],
+    "ngay_thu": 3980
+   },
+   {
+    "ten": "Người Mẹ Xấu",
+    "viet": true,
+    "loai": "Hành động, gia đình, T18",
+    "tom": "Con trai muốn hoàn lương, người mẹ lại kéo con về đường cũ. Hồng Đào đóng cùng Steven Nguyễn.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/nguoi-me-xau-25092"
+     ],
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ],
+    "ngay_thu": 3550
+   },
+   {
     "ten": "Avengers: Ngày Tận Thế",
-    "ngay_thu": 2590,
-    "tong": 153.5,
+    "ngay_thu": 2960,
     "loai": "Siêu anh hùng, T13",
-    "tom": "Anh hùng từ ba vũ trụ cùng đối đầu Doctor Doom. Phim ra rạp từ 18/12, tới nay vẫn đứng đầu.",
+    "tom": "Anh hùng từ ba vũ trụ cùng đối đầu Doctor Doom. Phim ra rạp từ 18/12, vừa nhường hai vị trí đầu cho phim mới.",
     "nguon": [
      [
       "MoMo Cinema",
@@ -1138,23 +1181,8 @@
     ]
    },
    {
-    "ten": "Huyết Thống",
-    "ngay_thu": 1810,
-    "tong": 19.5,
-    "viet": true,
-    "loai": "Kinh dị, T18, 106 phút",
-    "tom": "Bác sĩ và thầy pháp hợp sức cứu một bé gái khỏi lời nguyền của gia đình. Có Quách Ngọc Ngoan, Quang Tuấn, Lan Phương.",
-    "nguon": [
-     [
-      "MoMo Cinema",
-      "https://www.momo.vn/cinema/huyet-thong-25175"
-     ]
-    ]
-   },
-   {
     "ten": "Jumanji: Thế Giới Đảo Chiều",
-    "ngay_thu": 1390,
-    "tong": 13.3,
+    "ngay_thu": 1180,
     "loai": "Phiêu lưu, hài, T13, 121 phút",
     "tom": "Lần này trò chơi tràn ra thế giới thực. Dwayne Johnson, Kevin Hart và Jack Black trở lại.",
     "nguon": [
@@ -1166,8 +1194,7 @@
    },
    {
     "ten": "Dune: Hành Tinh Cát – Phần Ba",
-    "ngay_thu": 812,
-    "tong": 32.1,
+    "ngay_thu": 876,
     "loai": "Khoa học viễn tưởng, T16",
     "tom": "Gần 20 năm sau khi lên ngôi, Paul Atreides day dứt vì cuộc chiến mình gây ra, còn một âm mưu lật đổ đang thành hình.",
     "nguon": [
@@ -1178,36 +1205,21 @@
     ]
    },
    {
-    "ten": "Con Mắt Thứ Ba",
-    "ngay_thu": 129,
-    "tong": 59,
+    "ten": "Huyết Thống",
+    "ngay_thu": 712,
     "viet": true,
-    "loai": "Kinh dị, T18, 125 phút",
-    "tom": "Người dẫn podcast tâm linh vô tình kích động một kẻ cuồng tín có con mắt thứ ba.",
+    "loai": "Kinh dị, T18, 106 phút",
+    "tom": "Bác sĩ và thầy pháp hợp sức cứu một bé gái khỏi lời nguyền của gia đình. Có Quách Ngọc Ngoan, Quang Tuấn, Lan Phương.",
     "nguon": [
      [
       "MoMo Cinema",
-      "https://www.momo.vn/cinema/soi-chi-do-24932"
-     ]
-    ]
-   },
-   {
-    "ten": "Trại Giam Hạnh Phúc",
-    "ngay_thu": 80,
-    "tong": 306.5,
-    "viet": true,
-    "loai": "Tâm lý, hài, 123 phút",
-    "tom": "Thầy giáo hiền lành vào tù vì bảo vệ em gái, rồi làm cả buồng giam thay đổi. Tổng thu cao nhất trong các phim đang chiếu.",
-    "nguon": [
-     [
-      "MoMo Cinema",
-      "https://www.momo.vn/cinema/trai-giam-hanh-phuc-25162"
+      "https://www.momo.vn/cinema/huyet-thong-25175"
      ]
     ]
    },
    {
     "ten": "David Cậu Bé Chăn Cừu",
-    "ngay_thu": 65,
+    "ngay_thu": 76,
     "loai": "Hoạt hình, gia đình, 109 phút",
     "tom": "Từ cậu bé chăn cừu tới vị vua, có trận đấu nổi tiếng với người khổng lồ Goliath.",
     "nguon": [
@@ -1218,59 +1230,24 @@
     ]
    },
    {
-    "ten": "Mẹ Mìn",
-    "ngay_thu": 30,
-    "tong": 49.9,
-    "viet": true,
-    "loai": "Giật gân, kỳ ảo, T18, 125 phút",
-    "tom": "Một thực thể bí ẩn ban điều ước cho người tuyệt vọng, đổi lại là cái giá rất đắt.",
-    "nguon": [
-     [
-      "MoMo Cinema",
-      "https://www.momo.vn/cinema/me-min-25096"
-     ]
-    ]
-   }
-  ],
-  "sap": [
-   {
-    "ten": "Người Mẹ Xấu",
-    "tu": "2026-12-31",
-    "viet": true,
-    "loai": "Hành động, gia đình, T18",
-    "tom": "Con trai muốn hoàn lương, người mẹ lại kéo con về đường cũ. Hồng Đào đóng cùng Steven Nguyễn.",
-    "nguon": [
-     [
-      "Dân Việt",
-      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
-     ]
-    ]
-   },
-   {
     "ten": "Trên Con Đường Mới",
-    "tu": "2027-01-01",
     "viet": true,
     "loai": "Hành động, xã hội, T18",
     "tom": "Hai anh em mồ côi rẽ hai hướng: anh vào thế giới ngầm, em muốn làm lại cuộc đời. Trần Bảo Sơn vừa đạo diễn vừa đóng.",
     "nguon": [
      [
-      "Dân Việt",
-      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
-     ]
-    ]
-   },
-   {
-    "ten": "Độc Phụ",
-    "tu": "2027-01-01",
-    "loai": "Kinh dị Thái Lan, T18",
-    "tom": "Người bà mất tích nửa thế kỷ trở về với gương mặt trẻ, kéo theo lời nguyền. Mai Davika đóng chính.",
-    "nguon": [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/tren-con-duong-moi-25177"
+     ],
      [
       "Dân Việt",
       "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
      ]
-    ]
-   },
+    ],
+    "ngay_thu": 52
+   }
+  ],
+  "sap": [
    {
     "ten": "Angry Birds 3",
     "tu": "2027-01-01",
@@ -1347,7 +1324,10 @@
     10.78855,
     106.69136
    ],
-   "google": ["ChIJh3yZmIEvdTERfkj7PYXEOF0", "Vui Balcony - Eatery&Bar"],
+   "google": [
+    "ChIJh3yZmIEvdTERfkj7PYXEOF0",
+    "Vui Balcony - Eatery&Bar"
+   ],
    "gia": "xem menu tại quán",
    "tom": "Ban công nhìn sang nhà thờ hồng Tân Định, nổi lên từ một clip TikTok. Đông nhất lúc hoàng hôn, khi nhà thờ lên đèn, có khi chờ gần nửa tiếng để chụp ảnh.",
    "nguon": [
@@ -1373,7 +1353,10 @@
     10.79249,
     106.6914
    ],
-   "google": ["ChIJuzU_xr4pdTERpHLONBHLCgo", "Bánh mì Cô Út Trâm"],
+   "google": [
+    "ChIJuzU_xr4pdTERpHLONBHLCgo",
+    "Bánh mì Cô Út Trâm"
+   ],
    "gia": "25.000–30.000đ từ 1/1",
    "tom": "Xe bánh mì hơn 60 năm, được nhắc nhiều vì dán giấy xin phép khách trước khi tăng giá 5.000đ.",
    "nguon": [
@@ -1399,7 +1382,10 @@
     10.76962,
     106.69027
    ],
-   "google": ["ChIJM9y6mRgvdTER825e9bYaUVg", "Cơm Tấm số 1 Nguyễn Trãi"],
+   "google": [
+    "ChIJM9y6mRgvdTER825e9bYaUVg",
+    "Cơm Tấm số 1 Nguyễn Trãi"
+   ],
    "gia": "50.000–80.000đ",
    "tom": "Quán có từ năm 1968, nổi tiếng vì mỗi năm chỉ bán khoảng 6 tháng rồi bà chủ sang Úc thăm con cháu. Vừa mở lại trong tháng 11.",
    "nguon": [
@@ -1429,7 +1415,10 @@
     10.76296,
     106.68668
    ],
-   "google": ["ChIJY8RruwIvdTERvMSLoGNumHg", "OANH CUA"],
+   "google": [
+    "ChIJY8RruwIvdTERvMSLoGNumHg",
+    "OANH CUA"
+   ],
    "gia": "cua hấp từ 69.000đ",
    "tom": "Quán cua đang nổi trên Douyin và Xiaohongshu, nhiều khách Trung Quốc cầm ảnh tới tìm. Khách khen cua tươi, chắc thịt.",
    "nguon": [
@@ -1459,7 +1448,10 @@
     10.76721,
     106.69443
    ],
-   "google": ["ChIJ_ZtFQAAvdTERxyvnwYegmwQ", "Phở Phát Tài"],
+   "google": [
+    "ChIJ_ZtFQAAvdTERxyvnwYegmwQ",
+    "Phở Phát Tài"
+   ],
    "gia": "79.000–109.000đ",
    "tom": "Phở Bắc mở khuya cạnh phố Tây Bùi Viện, khoảng một nửa khách là người nước ngoài. Nước dùng bò ninh chừng 16 tiếng.",
    "nguon": [
@@ -1485,7 +1477,10 @@
     10.7907,
     106.69695
    ],
-   "google": ["ChIJOSZ8FwApdTERS9vHXoMBPmM", "Bánh Cuốn Tây Hồ 127"],
+   "google": [
+    "ChIJOSZ8FwApdTERS9vHXoMBPmM",
+    "Bánh Cuốn Tây Hồ 127"
+   ],
    "gia": "56.000–72.000đ",
    "tom": "Có tên trong danh sách ngon, giá phải chăng (Bib Gourmand) của Michelin 2026. Bánh tráng tại chỗ, có cả nhân chay.",
    "nguon": [
@@ -1507,20 +1502,19 @@
  ],
  "su_kien": [
   {
-   "ten": "Tiger Remix ở phố đi bộ Nguyễn Huệ",
-   "tu": "2026-12-31",
-   "den": "2026-12-31",
-   "noi": "Phố đi bộ Nguyễn Huệ",
-   "mien_phi": true,
-   "vi_sao": "Đêm nhạc đếm ngược ngay giữa trung tâm, có SOOBIN, Tóc Tiên, Trúc Nhân. Chỉ dành cho người từ 18 tuổi.",
+   "ten": "Fan meeting Duy Khánh Zhou Zhou",
+   "tu": "2027-01-03",
+   "den": "2027-01-03",
+   "noi": "Nhà hát Bến Thành",
+   "vi_sao": "Buổi gặp fan đầu năm ngay trung tâm, từ 15:00 đến 21:00. Vé từ 795.000đ.",
    "nguon": [
     [
-     "24h",
-     "https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"
+     "Sự kiện 360",
+     "https://sukien.lmx.vn/su-kien/k-rease-63a5fc81ca309b28"
     ],
     [
-     "Thể thao & Văn hóa",
-     "https://thethaovanhoa.vn/tiger-remix-2027-den-4-tinh-thanh-lan-dau-gop-mat-trong-cau-truyen-hinh-chao-nam-moi-2026121810403964.htm"
+     "ConcertCheck",
+     "https://concertcheck.vn/lich-concert"
     ]
    ],
    "gan": true
@@ -1553,6 +1547,20 @@
    ]
   },
   {
+   "ten": "Hài kịch “Ai Chồng Ai Vợ” có Hoài Linh",
+   "tu": "2027-01-09",
+   "den": "2027-01-09",
+   "noi": "Nhà hát Trần Hữu Trang",
+   "vi_sao": "Hoài Linh đang được tìm nhiều trên Google. Diễn cùng Mạc Văn Khoa, vé 250.000–400.000đ.",
+   "nguon": [
+    [
+     "Discover Saigon, dẫn Ticketbox",
+     "https://www.discoversaigon.vn/en/events/ai-chong-ai-vo-tran-huu-trang-theatre"
+    ]
+   ],
+   "gan": true
+  },
+  {
    "ten": "Lễ trao giải Mai Vàng",
    "tu": "2027-01-14",
    "den": "2027-01-14",
@@ -1562,6 +1570,23 @@
     [
      "SGGP",
      "https://www.sggp.org.vn/suc-nong-sau-21-ngay-bau-chon-cua-giai-mai-vang-lan-thu-32-nam-2026-post888504.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Concert “Tuấn Tour” của Jack - J97",
+   "tu": "2027-01-16",
+   "den": "2027-01-16",
+   "noi": "Nhà thi đấu Phú Thọ",
+   "vi_sao": "Đêm nhạc riêng với bản phối mới và tiết mục diễn lần đầu. Vé từ 497.000đ.",
+   "nguon": [
+    [
+     "Thế giới Điện ảnh",
+     "https://thegioidienanh.vn/jack-j97-noi-thang-ly-do-lam-tuan-tour-khong-lam-tour-dien-de-chung-minh-dieu-gi-khang-dinh-am-nhac-la-tat-ca-91092.html"
+    ],
+    [
+     "CityGuide",
+     "https://cityguide.vn/en/ho-chi-minh/events/musical/concerts/concert-tuan-tour-the-jack-odyssey-1e1df693-303e-4782-869b-956d6fd03701"
     ]
    ]
   },
