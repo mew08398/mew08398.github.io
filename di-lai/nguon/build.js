@@ -1,7 +1,7 @@
 // Kiểm tra di-lai.json rồi tạo di-lai/index.html, ghi ngày vào sitemap.xml. Chạy từ thư mục gốc của kho: node di-lai/nguon/build.js
 // Mọi giờ, giá, tuyến nằm ở di-lai/di-lai.json; quãng đi bộ ở nguon/di-bo.json.
 const menu=require('../../nguon/menu.js'),{D:B,met,phut}=require('../../nguon/toi-do.js');
-const fs=require('fs'),d=JSON.parse(fs.readFileSync('di-lai/di-lai.json')),TD=JSON.parse(fs.readFileSync('nguon/toa-do.json')),U='https://meo08398.github.io/di-lai/';
+const fs=require('fs'),d=JSON.parse(fs.readFileSync('di-lai/di-lai.json')),TD=JSON.parse(fs.readFileSync('nguon/toa-do.json')),U='https://mew08398.github.io/di-lai/';
 const T='Đi lại ở trung tâm Sài Gòn: metro, xe buýt, buýt sông, đi bộ',MT='Đi metro, xe buýt, buýt sông, xe đạp công cộng và đi bộ ở trung tâm TP Hồ Chí Minh: giá vé, giờ chạy, cách từ sân bay vào, ga gần từng điểm tham quan.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('di-lai/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -44,7 +44,7 @@ const nav=[['#tuyen','Đi bộ','M13 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12.500 8l-1.
 require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b4a34"><meta name="description" content="${MT}">
-<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://meo08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://mew08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('dl.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="dl-trang">
 <a class="skip" href="#tuyen">Tới tuyến đi bộ</a>
 <nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,c],i)=>`<a${i>1?' class="sau"':''} href="${a}">${svg(c)}<span>${b}</span></a>`).join('')}</div></nav>
@@ -73,6 +73,6 @@ require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2><p>Giờ chạy và giá vé soát lại ngày ${ngay}. Dịp Tết các tuyến có thể đổi giờ.</p>${require('../../nguon/do-luong.js').ghiChu}<p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
 ${menu.bang('di-lai/')}
 <script src="${s('dl.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
-const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${d.soat}</lastmod></url>`,cu=/<url><loc>https:\/\/meo08398\.github\.io\/di-lai\/<\/loc>.*?<\/url>/;
+const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${d.soat}</lastmod></url>`,cu=/<url><loc>https:\/\/mew08398\.github\.io\/di-lai\/<\/loc>.*?<\/url>/;
 fs.writeFileSync('sitemap.xml',cu.test(sm)?sm.replace(cu,dong):sm.replace('</urlset>',dong+'\n</urlset>'));
 console.log('OK, trang đi lại,',Object.keys(B.bo).length,'nơi có quãng đi bộ');

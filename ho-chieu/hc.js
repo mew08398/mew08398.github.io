@@ -69,7 +69,7 @@ $('#o-day').onclick=e=>{const b=e.currentTarget,p=$('#bao'),u=$('#gan');u.hidden
     e2=>xong(e2.code===1?t('Bạn chưa cho phép xem vị trí. Không sao, bạn chọn từ danh sách bên dưới nhé.','Location access is off. No problem, pick from the list below.'):t('Chưa tìm được vị trí. Bạn thử lại hoặc chọn từ danh sách nhé.','Couldn’t find your location. Try again or pick from the list.')),{enableHighAccuracy:true,maximumAge:30000,timeout:12000})};
 
 // ---- Khoe hộ chiếu: ảnh vẽ ngay trên máy. Không có cảm nhận, không có ngày giờ
-const URLK='https://meo08398.github.io'+t('/ho-chieu/','/en/passport/');
+const URLK='https://mew08398.github.io'+t('/ho-chieu/','/en/passport/');
 const veAnh=async(c,oNick2,oMap)=>{const W=1080,Hh=1350,g=c.getContext('2d'),dau=H.doc().dau,hc=H.HuyChuong.tinh(dau),F='Fraunces, Georgia, serif',B='"Be Vietnam Pro", system-ui, sans-serif';c.width=W;c.height=Hh;
   try{await Promise.all([document.fonts.load('700 60px Fraunces','Hộ chiếu'),document.fonts.load('700 30px "Be Vietnam Pro"','dấu')])}catch{}
   const P=(d,x,y,s,f,st,lw)=>{g.save();g.translate(x,y);g.scale(s,s);const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p,'evenodd')}if(st){g.strokeStyle=st;g.lineWidth=lw;g.lineCap=g.lineJoin='round';g.stroke(p)}g.restore()};
@@ -87,7 +87,7 @@ const veAnh=async(c,oNick2,oMap)=>{const W=1080,Hh=1350,g=c.getContext('2d'),dau
   const nS=hc.reduce((a,x)=>a+x.sao,0);[[dau.length,t('dấu đã đóng','stamps')],[nS,t('sao trên '+hc.length*3,'of '+hc.length*3+' stars')],[hc.filter(x=>x.sao).length,t('huy chương','medals')]].forEach(([n,c2],i)=>{const y=600+i*132;chuV(String(n),770,y,'800 92px '+F,'#ffd34f','right');chuV(c2,796,y-12,vua(c2,'700 {}px '+B,33,240),'#fff')});
   // Huy chương đã có, tối đa 5
   const co=hc.filter(x=>x.sao).sort((a,b)=>b.sao-a.sao).slice(0,5),MU=['','#f0b27c','#e3eaee','#ffd34f'],y0=1086;co.forEach((x,i)=>{const x0=W/2+(i-(co.length-1)/2)*192;g.beginPath();g.moveTo(x0-46,y0-20);g.lineTo(x0-50,y0-66);g.lineTo(x0-12,y0-44);g.moveTo(x0+46,y0-20);g.lineTo(x0+50,y0-66);g.lineTo(x0+12,y0-44);g.fillStyle=MU[x.sao];g.fill();g.beginPath();g.arc(x0,y0,54,0,7);g.fill();g.beginPath();g.arc(x0,y0,42,0,7);g.fillStyle='#fff';g.fill();const h=hinh[x.hinh]||[H.SAO,''];P(h[0],x0-30,y0-30,2.5,'#12385a33','#12385a',1.6);if(h[1])P(h[1],x0-30,y0-30,2.5,'','#12385a',1.6);for(let j=0;j<3;j++)P(H.SAO,x0-48+j*33,y0+62,1.25,j<x.sao?'#ffc93c':'#0c2944','#3a6c97',.8)});
-  chuV('meo08398.github.io'+t('/ho-chieu','/en/passport'),W/2,1292,'700 32px '+B,'#fff','center')};
+  chuV('mew08398.github.io'+t('/ho-chieu','/en/passport'),W/2,1292,'700 32px '+B,'#fff','center')};
 const moKhoe=()=>{const h=el('dialog','hcd hc-khoe');h.setAttribute('aria-labelledby','kh-ten');const x=el('button','hcd-dong');x.type='button';x.setAttribute('aria-label',t('Đóng','Close'));x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';x.onclick=()=>h.close();
   const c=el('canvas');c.setAttribute('role','img');c.setAttribute('aria-label',t('Ảnh hộ chiếu: số dấu, số sao, huy chương và bản đồ','Passport picture: stamps, stars, medals and map'));const o=(chu,co)=>{const l=el('label','hc-am'),i=el('input');i.type='checkbox';i.checked=co;l.append(i,' '+chu);i.onchange=ve;return[l,i]};
   const ve=()=>veAnh(c,n[1].checked,m[1].checked),n=o(t('Hiện nick','Show my nickname'),true),m=o(t('Hiện nơi đã đến trên bản đồ','Show my places on the map'),true);

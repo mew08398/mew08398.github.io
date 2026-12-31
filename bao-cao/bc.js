@@ -23,7 +23,7 @@ const lay=async mk=>{
 };
 
 const TRANG={'/':'Trang du lịch','/index.html':'Trang du lịch','/su-kien/':'Trang sự kiện','/su-kien/index.html':'Trang sự kiện','/xu-huong/':'Trang xu hướng','/xu-huong/index.html':'Trang xu hướng'};
-const NGUON={'(direct)':'Mở thẳng link','(not set)':'Chưa rõ',google:'Google','facebook.com':'Facebook','m.facebook.com':'Facebook (điện thoại)','l.facebook.com':'Facebook','lm.facebook.com':'Facebook (điện thoại)','zalo.me':'Zalo','meo08398.github.io':'Chính trang này'};
+const NGUON={'(direct)':'Mở thẳng link','(not set)':'Chưa rõ',google:'Google','facebook.com':'Facebook','m.facebook.com':'Facebook (điện thoại)','l.facebook.com':'Facebook','lm.facebook.com':'Facebook (điện thoại)','zalo.me':'Zalo','mew08398.github.io':'Chính trang này','meo08398.github.io':'Link cũ của trang'};
 const NOI={'Ho Chi Minh City':'TP Hồ Chí Minh',Hanoi:'Hà Nội','Da Nang':'Đà Nẵng','Can Tho':'Cần Thơ','Hai Phong':'Hải Phòng','(not set)':'Chưa rõ'};
 const MAY={mobile:'Điện thoại',desktop:'Máy tính',tablet:'Máy tính bảng','smart tv':'Tivi'};
 const MOI={new:'Xem lần đầu',returning:'Quay lại xem tiếp'};
@@ -81,7 +81,7 @@ const ve=d=>{
   bam('#bam-dd','dia-diem');bam('#bam-sk','su-kien');bam('#bam-xh','xu-huong');bam('#bam-loc','bo-loc');bam('#bam-duong','chi-duong');
   xep('#cach-chia',d.chia_se,x=>chua(CHIA,x[0]),'lần');
   xep('#bai',(d.bai||[]).filter(x=>!/^\(|^$/.test(x.t[0])).slice(0,10),x=>{const[a,...b]=x[0].split('-');return NEN[a]&&b.length?`${b.join(' ')} (${NEN[a]})`:x[0]},'lần ghé',giu,'Chưa có ai vào từ link riêng. Tạo link ở khung bên dưới rồi dán vào bài đăng.');
-  xep('#dan',(d.dan||[]).filter(x=>x.t[0]&&x.t[0]!=='(not set)'&&!x.t[0].includes('meo08398.github.io')).slice(0,10),x=>x[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),'lượt');
+  xep('#dan',(d.dan||[]).filter(x=>x.t[0]&&x.t[0]!=='(not set)'&&!x.t[0].includes('mew08398.github.io')&&!x.t[0].includes('meo08398.github.io')).slice(0,10),x=>x[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),'lượt');
   xep('#thu',(d.thu||[]).slice().sort((a,b)=>(+a.t[0]+6)%7-(+b.t[0]+6)%7),x=>THU[x[0]]||x[0],'lượt');xep('#hanh-dong',d.hanh_dong,x=>chua(HD,x[0]),'lần');xep('#truc-tiep',d.truc_tiep_trang,x=>chua({},x[0]),'lượt');theoGio(d);
   $('#hang-gio').replaceChildren(...(d.gio||[]).map(([a,b,e])=>{const r=tao('tr');r.append(tao('td','',`${a}h đến ${a+1}h`),tao('td','',so(b)),tao('td','',so(e)));return r}));
   $('#hang').replaceChildren(...[...d.ngay].reverse().map(([a,b,e])=>{const r=tao('tr');r.append(tao('td','',`${ngayChu(a)}/${a.slice(0,4)}`),tao('td','',so(b)),tao('td','',so(e)));return r}));
@@ -90,7 +90,7 @@ const ve=d=>{
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#mk').value.trim();if(!v){$('#bao').textContent='Hãy nhập mật khẩu.';return}lay(v)});
 $('#ky').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ngay=+b.dataset.n;for(const x of $('#ky').children)x.setAttribute('aria-pressed',x===b);lay()});
 // Tạo link riêng cho từng bài đăng, để biết bài nào kéo khách về
-const link=()=>{const t=$('#ten-bai').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'');$('#link').value=t?`https://meo08398.github.io${$('#toi').value}?b=${$('#nen').value}-${t}`:'';$('#chep').disabled=!t};
+const link=()=>{const t=$('#ten-bai').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'');$('#link').value=t?`https://mew08398.github.io${$('#toi').value}?b=${$('#nen').value}-${t}`:'';$('#chep').disabled=!t};
 $('#tao').addEventListener('input',link);$('#tao').addEventListener('submit',e=>e.preventDefault());link();
 $('#chep').addEventListener('click',async()=>{const b=$('#chep');$('#link').select();try{await navigator.clipboard.writeText($('#link').value);b.textContent='Đã chép'}catch{b.textContent='Hãy chép tay'}setTimeout(()=>b.textContent='Chép link',2500)});
 $('#thoat').addEventListener('click',()=>{luot++;kho.set(null);cong();$('#mo').disabled=false;$('#mo').textContent='Xem báo cáo';$('#mk').focus()});

@@ -6,7 +6,7 @@ const sao=require('../../nguon/sao.js'),menu=require('../../nguon/menu.js');
 const bai=JSON.parse(fs.readFileSync('xu-huong/bai-dang.json'));
 // Nền tảng: mã, tên, lưu ý, số hashtag ít nhất và nhiều nhất. TikTok và Instagram chỉ nhận tối đa 5, Threads chỉ gắn một chủ đề mỗi bài
 const NEN=[['tt','TikTok','Tối đa 5 hashtag',2,5],['fb','Facebook','1–2 hashtag là đủ',1,3],['ig','Instagram','Tối đa 5 hashtag',2,5],['yt','YouTube Shorts','Dùng làm tiêu đề, dưới 100 ký tự',2,3],['th','Threads','Mỗi bài chỉ gắn được một chủ đề',1,1]];
-const GOC='https://meo08398.github.io/',U=GOC+'xu-huong/';
+const GOC='https://mew08398.github.io/',U=GOC+'xu-huong/';
 const T='Top xu hướng hiện tại: từ khóa, bài hát, ca sĩ, phim, show, quán hot',H='Top xu hướng hiện tại',D='Từ khóa hot, tin nổi bật, trend mạng xã hội, top bài hát, ca sĩ được fan quan tâm, show, phim chiếu rạp, món và quán hot gần trung tâm TP.HCM. Có lý do vì sao hot, bài mẫu và hashtag cho TikTok, Facebook, Instagram, YouTube, Threads.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('xu-huong/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);

@@ -1,6 +1,6 @@
 // Kiểm tra bi-quyet.json rồi tạo bi-quyet/index.html, ghi ngày vào sitemap.xml. Chạy từ thư mục gốc của kho: node bi-quyet/nguon/build.js
 const menu=require('../../nguon/menu.js');
-const fs=require('fs'),d=JSON.parse(fs.readFileSync('bi-quyet/bi-quyet.json')),U='https://meo08398.github.io/bi-quyet/';
+const fs=require('fs'),d=JSON.parse(fs.readFileSync('bi-quyet/bi-quyet.json')),U='https://mew08398.github.io/bi-quyet/';
 const H='Bí quyết xây kênh',T='Bí quyết xây kênh TikTok, Facebook, Instagram, YouTube, Threads',D='Nên đăng mấy bài một tuần, giờ nào, bao nhiêu hashtag và khung bài mẫu cho từng nền tảng. Chọn từ hướng dẫn chính thức và khảo sát hàng triệu bài đăng, có nguồn và ngày.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('bi-quyet/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);

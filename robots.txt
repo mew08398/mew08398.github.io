@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meo08398.github.io/sitemap.xml
+Sitemap: https://mew08398.github.io/sitemap.xml

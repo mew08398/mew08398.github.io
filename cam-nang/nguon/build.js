@@ -1,7 +1,7 @@
 // Kiểm tra cam-nang.json rồi tạo cam-nang/index.html và en/guide/index.html. Chạy từ thư mục gốc của kho: node cam-nang/nguon/build.js
 // Mỗi câu trong cam-nang.json là một cặp [tiếng Việt, tiếng Anh]. Cách dùng: README, phần Mẹo cho khách.
 const menu=require('../../nguon/menu.js');
-const fs=require('fs'),d=JSON.parse(fs.readFileSync('cam-nang/cam-nang.json','utf8')),U='https://meo08398.github.io/cam-nang/';
+const fs=require('fs'),d=JSON.parse(fs.readFileSync('cam-nang/cam-nang.json','utf8')),U='https://mew08398.github.io/cam-nang/';
 const T='Mẹo cho khách tới Sài Gòn: sân bay, tiền, an toàn, qua đường',MT='Mẹo từ Mèo Siêu Quậy cho khách ở trung tâm TP Hồ Chí Minh: từ sân bay vào phố, tiền bạc, tránh bị chặt chém, qua đường, vào chùa, trời mưa, ngày đóng cửa và số khẩn cấp.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('cam-nang/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -32,7 +32,7 @@ const cau=`<!--en<section id="cau-noi"><div class="in"><div class="cn-dau"><i>${
 require('../../ngon-ngu/dich.js').ghi('cam-nang/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffc93c"><meta name="description" content="${MT}">
-<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://meo08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://mew08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('cn.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="cn-trang">
 <a class="skip" href="#san-bay">Tới các mẹo</a>
 <nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,c],i)=>`<a${i>1?' class="sau"':''} href="${a}">${svg(c)}<span>${b}</span></a>`).join('')}</div></nav>
@@ -57,5 +57,5 @@ ${muc(M['can-gap'],1)}
 <!--en<dialog id="to-chu" aria-label="Show this"><button type="button" class="dong" aria-label="Close">${svg('M6 6l12 12M18 6L6 18')}</button><p class="tc" lang="vi"></p><p class="tn"></p><button type="button" class="nut doc" hidden>Play it aloud</button></dialog>en-->
 ${menu.bang('cam-nang/')}
 <script src="${s('cn.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
-for(const u of[U,'https://meo08398.github.io/en/guide/']){const x=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${u}</loc><lastmod>${d.soat}</lastmod></url>`,cu=new RegExp('<url><loc>'+u.replace(/\./g,'\\.')+'</loc>.*?</url>');fs.writeFileSync('sitemap.xml',cu.test(x)?x.replace(cu,dong):x.replace('</urlset>',dong+'\n</urlset>'))}
+for(const u of[U,'https://mew08398.github.io/en/guide/']){const x=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${u}</loc><lastmod>${d.soat}</lastmod></url>`,cu=new RegExp('<url><loc>'+u.replace(/\./g,'\\.')+'</loc>.*?</url>');fs.writeFileSync('sitemap.xml',cu.test(x)?x.replace(cu,dong):x.replace('</urlset>',dong+'\n</urlset>'))}
 console.log('OK, mẹo cho khách,',d.muc.reduce((n,m)=>n+m.the.length,0),'mẹo');

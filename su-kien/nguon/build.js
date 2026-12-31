@@ -3,7 +3,7 @@
 const sao=require('../../nguon/sao.js'),menu=require('../../nguon/menu.js');
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json'));
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
-const s=f=>f+'?v='+h('su-kien/'+f),g=f=>'../'+f+'?v='+h(f),U='https://meo08398.github.io/su-kien/';
+const s=f=>f+'?v='+h('su-kien/'+f),g=f=>'../'+f+'?v='+h(f),U='https://mew08398.github.io/su-kien/';
 const T='Sự kiện Sài Gòn cùng Mèo Siêu Quậy',D='Hôm nay và cuối tuần này Sài Gòn có gì chơi? Hòa nhạc, triển lãm, sự kiện miễn phí ở TP Hồ Chí Minh trong 10 ngày tới, cùng lịch lễ hội hàng năm.',
 // Tiêu đề hiện trên Google, viết theo cách người ta hay tìm
 TG='Sự kiện Sài Gòn hôm nay, cuối tuần này | Mèo Siêu Quậy';

@@ -8,4 +8,10 @@ const ma=()=>{let x=0;const h=async e=>{const t=e.target,n=e.filename||t&&t.tagN
   const c=document.documentElement.outerHTML;if((s.match(/\?v=\w{8}/g)||[]).every(v=>c.includes(v)))return;
   sessionStorage.setItem(k,Date.now());location.reload()}catch{}};
  addEventListener('error',h,true);addEventListener('unhandledrejection',h)};
-module.exports='<script>('+ma.toString().replace(/\n\s*/g,'')+')()</script>';
+// Từ 31/12/2026 địa chỉ là mew08398.github.io. Trang chuyển hướng ở địa chỉ cũ gửi kèm dấu Hộ chiếu và ngôn ngữ đã chọn sau dấu ~cu= (phần sau # không gửi lên máy chủ).
+// Chỉ nhận từ địa chỉ cũ, nhận một lần, không đè dấu đã có ở đây. nut.js dọn lại dữ liệu khi đọc.
+const nhan=()=>{const i=location.hash.indexOf('~cu=');if(i<0)return;const s=location.hash.slice(i+4),g=location.hash.slice(0,i);history.replaceState(null,'',location.pathname+location.search+(g.length>1?g:''));
+ try{if(!document.referrer.startsWith('https://meo08398.github.io'))return;const o=JSON.parse(decodeURIComponent(s)),L=localStorage;if(o.nn&&!L.getItem('ngon-ngu'))L.setItem('ngon-ngu',o.nn==='en'?'en':'vi');
+  if(!o.hc||L.getItem('ho-chieu-cu'))return;const c=JSON.parse(o.hc),m=JSON.parse(L.getItem('ho-chieu')||'null')||{v:1,dau:[]},co=new Set(m.dau.map(x=>x.k));
+  L.setItem('ho-chieu',JSON.stringify({...c,...m,nick:m.nick||c.nick,dau:[...m.dau,...c.dau.filter(x=>x&&!co.has(x.k))]}));L.setItem('ho-chieu-cu','1')}catch{}};
+module.exports='<script>'+[nhan,ma].map(f=>'('+f.toString().replace(/\n\s*/g,'')+')()').join(';')+'</script>';

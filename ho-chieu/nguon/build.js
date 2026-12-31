@@ -1,7 +1,7 @@
 // Tạo ho-chieu/noi.json (danh sách nơi đóng dấu được) rồi ho-chieu/index.html và en/passport/index.html.
 // Chạy từ thư mục gốc của kho, sau nguon/build.js: node ho-chieu/nguon/build.js. Cách dùng: README, phần Hộ chiếu Sài Gòn.
 const fs=require('fs'),R=f=>JSON.parse(fs.readFileSync(f,'utf8')),menu=require('../../nguon/menu.js'),{HC}=require('../dau.js');
-const A=require('../../ngon-ngu/en-trang.js'),loi=[],bao=x=>loi.push(x),U='https://meo08398.github.io/ho-chieu/';
+const A=require('../../ngon-ngu/en-trang.js'),loi=[],bao=x=>loi.push(x),U='https://mew08398.github.io/ho-chieu/';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('ho-chieu/'+f);
 
 // ---- Danh sách nơi. Nhãn: tt gần trung tâm, vh lịch sử và văn hóa, toi buổi tối, xa ngoài trung tâm, an quán ăn, le sự kiện, di phương tiện
@@ -40,7 +40,7 @@ const nav=[['#ban-do','Bản đồ','M12 21.500s7.500-6.500 7.500-12a7.500 7.500
 require('../../ngon-ngu/dich.js').ghi('ho-chieu/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12385a"><meta name="description" content="${D}">
-<meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://meo08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://mew08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('hc.css')}"><link rel="stylesheet" href="${s('dau.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="hc-trang">
 <a class="skip" href="#ban-do">Tới bản đồ</a>
 <nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,c],i)=>`<a${i>1?' class="sau"':''} href="${a}">${svg(c)}<span>${b}</span></a>`).join('')}</div></nav>
@@ -58,5 +58,5 @@ require('../../ngon-ngu/dich.js').ghi('ho-chieu/index.html',`<!DOCTYPE html>
 <noscript><p class="in">${hai('Hộ chiếu cần JavaScript để lưu dấu trên máy bạn.','The passport needs JavaScript to keep stamps on your device.')}</p></noscript>
 ${menu.bang('ho-chieu/')}
 <script src="../su-kien/lich.js?v=${h('su-kien/lich.js')}"></script><script src="../su-kien/le-hoi.js?v=${h('su-kien/le-hoi.js')}"></script><script src="${s('nut.js')}" defer></script><script src="${s('dau.js')}" defer></script><script src="${s('hc.js')}" defer></script></body></html>`);
-{const x=fs.readFileSync('sitemap.xml','utf8');for(const u of[U,'https://meo08398.github.io/en/passport/']){const y=fs.readFileSync('sitemap.xml','utf8');if(!y.includes('<loc>'+u+'</loc>'))fs.writeFileSync('sitemap.xml',y.replace('</urlset>',`<url><loc>${u}</loc></url>\n</urlset>`))}}
+{const x=fs.readFileSync('sitemap.xml','utf8');for(const u of[U,'https://mew08398.github.io/en/passport/']){const y=fs.readFileSync('sitemap.xml','utf8');if(!y.includes('<loc>'+u+'</loc>'))fs.writeFileSync('sitemap.xml',y.replace('</urlset>',`<url><loc>${u}</loc></url>\n</urlset>`))}}
 console.log('OK, hộ chiếu,',noi.length,'nơi,',HC.length,'huy chương');

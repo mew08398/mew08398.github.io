@@ -1,6 +1,8 @@
 # Mèo Siêu Quậy – Mew08398 | Sài Gòn Đẹp Lắm
 
-Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả phí. Địa chỉ: https://meo08398.github.io/
+Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả phí. Địa chỉ: https://mew08398.github.io/
+
+Từ 31/12/2026 kho này thay cho meo08398/meo08398.github.io. Kho cũ chỉ còn trang chuyển hướng, không sửa ở đó. Phần nhận dấu Hộ chiếu từ địa chỉ cũ nằm ở hàm `nhan` trong `nguon/giu-khop.js`.
 
 - `index.html`: toàn bộ nội dung
 - `style.css`: màu sắc, bố cục
@@ -39,7 +41,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 
 ## Trang đi lại (`di-lai/`)
 
-Địa chỉ: https://meo08398.github.io/di-lai/. Viết cho khách ở trung tâm, đi bộ và đi phương tiện công cộng.
+Địa chỉ: https://mew08398.github.io/di-lai/. Viết cho khách ở trung tâm, đi bộ và đi phương tiện công cộng.
 
 - `di-lai/di-lai.json`: toàn bộ chữ, giờ, giá, nguồn. Sửa xong chạy `node di-lai/nguon/build.js`. `soat` là ngày soát lại nguồn, chỉ đổi khi đã mở lại nguồn
 - `nguon/di-bo.json`: quãng đi bộ từ ga metro tới từng nơi và đường đi của tuyến đi bộ, tính bằng mét, đo bằng OSRM trên dữ liệu OpenStreetMap. Không ước chừng: nơi mới thì đo lại bằng `https://routing.openstreetmap.de/routed-foot/route/v1/foot/KINH,VI;KINH,VI?overview=false`. `xe` là cách đi xe buýt tới nơi xa. Dòng "Tới đó" của từng địa điểm ở trang du lịch cũng lấy từ đây (`nguon/toi-do.js`)
@@ -49,7 +51,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 
 ## Trang mẹo cho khách (`cam-nang/`)
 
-Địa chỉ: https://meo08398.github.io/cam-nang/ và https://meo08398.github.io/en/guide/. Chủ trang yêu cầu (30/12/2026): hữu ích hơn cả hướng dẫn viên lâu năm.
+Địa chỉ: https://mew08398.github.io/cam-nang/ và https://mew08398.github.io/en/guide/. Chủ trang yêu cầu (30/12/2026): hữu ích hơn cả hướng dẫn viên lâu năm.
 
 - `cam-nang/cam-nang.json`: toàn bộ nội dung, mỗi câu là cặp `[tiếng Việt, tiếng Anh]`. Sửa xong chạy `node cam-nang/nguon/build.js`
 - Thẻ trong `the`: `[tên, lời khuyên, link, chữ của link, "en" nếu chỉ dành cho khách nước ngoài, ngày hết hạn]`. Qua ngày hết hạn thì trang tự ẩn thẻ đó
@@ -167,7 +169,7 @@ Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở 
 
 ## Trang sự kiện (`su-kien/`)
 
-Địa chỉ: https://meo08398.github.io/su-kien/
+Địa chỉ: https://mew08398.github.io/su-kien/
 
 - `su-kien.json`: danh sách sự kiện. Đây là tệp duy nhất cần sửa khi cập nhật hằng ngày
 - `sk.js`: mỗi lần mở trang, chỉ hiện sự kiện đang và sắp diễn ra trong 10 ngày tới (giờ Việt Nam)
@@ -216,7 +218,7 @@ Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt đ�
 
 ## Trang xu hướng (`xu-huong/`)
 
-Địa chỉ: https://meo08398.github.io/xu-huong/
+Địa chỉ: https://mew08398.github.io/xu-huong/
 
 - `xu-huong.json`: toàn bộ nội dung. Sửa xong chạy `node xu-huong/nguon/build.js`: lệnh này kiểm tra dữ liệu, tạo lại `index.html` và ghi ngày vào `sitemap.xml`. Nội dung nằm sẵn trong HTML để Google đọc được, nên quên chạy thì trang không đổi
 - `chu_de`: 5–12 chủ đề, mục đứng trước là hạng cao hơn. Mỗi mục có `ten`, `tu_khoa` (1–3 cụm người ta hay tìm), `vi_sao`, `nguon`, tùy chọn `anh` (mã trong `nguon/anh.json` hoặc `phao-hoa`; chỉ dùng cho hai mục đầu) và `den` (qua ngày này thì tự ẩn)
@@ -245,7 +247,7 @@ Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt đ�
 
 ## Trang bí quyết xây kênh (`bi-quyet/`)
 
-Địa chỉ: https://meo08398.github.io/bi-quyet/, mở từ trang xu hướng. Thêm `#tiktok`, `#facebook`, `#instagram`, `#youtube`, `#threads` để mở thẳng một nền tảng.
+Địa chỉ: https://mew08398.github.io/bi-quyet/, mở từ trang xu hướng. Thêm `#tiktok`, `#facebook`, `#instagram`, `#youtube`, `#threads` để mở thẳng một nền tảng.
 
 - `bi-quyet.json`: toàn bộ nội dung. Sửa xong chạy `node bi-quyet/nguon/build.js` để kiểm tra và tạo lại `index.html`, ghi ngày vào `sitemap.xml`
 - Mỗi mẹo là `[tên, nội dung, [mã nguồn]]`, mã nguồn khai báo trong `nguon` kèm ngày của nguồn. Chỉ nhận hướng dẫn chính thức của nền tảng hoặc khảo sát nêu rõ cỡ mẫu, và phải mở được trang nguồn để đối chiếu số
@@ -258,7 +260,7 @@ Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng 
 
 ## Trang báo cáo (`bao-cao/`)
 
-Địa chỉ: https://meo08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.
+Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.
 
 - Trang chỉ hiển thị. Mật khẩu được kiểm tra trên Google Apps Script của chủ trang (dự án "Bao cao luot xem - Meo Sieu Quay" ở script.google.com), đúng mới trả số liệu Google Analytics về
 - Kho này công khai: không ghi mật khẩu vào mã, README hay ghi chú commit

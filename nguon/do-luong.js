@@ -3,7 +3,7 @@
 const MA='G-8Y5FKGYDS3';
 // Chạy trong trang: đếm lượt mở trang, lượt bấm và nguồn của link riêng cho từng bài đăng.
 const chay=function(MA){
-  if(location.hostname!=='meo08398.github.io')return;
+  if(location.hostname!=='mew08398.github.io')return;
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;document.head.append(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
   const cd={allow_google_signals:false,allow_ad_personalization_signals:false};

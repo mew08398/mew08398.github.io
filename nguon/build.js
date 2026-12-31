@@ -1,7 +1,7 @@
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json','utf8'));
 // Mã phiên bản, để trình duyệt tải lại khi tệp đổi
 const v=f=>f+'?v='+require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
-const U='https://meo08398.github.io/';
+const U='https://mew08398.github.io/';
 const M='https://www.google.com/maps/dir/?api=1&destination=';
 // Điểm đến cho nút Chỉ đường, khi tên và địa chỉ trên trang chưa đủ rõ cho bản đồ
 const to={'duc-ba':'Nhà thờ Đức Bà Sài Gòn','nha-hat':'Nhà hát Thành phố, 7 Công trường Lam Sơn','thao-cam-vien':'Thảo Cầm Viên, 2 Nguyễn Bỉnh Khiêm','bach-dang':'Ga tàu thủy Bạch Đằng, Tôn Đức Thắng','landmark-81':'Landmark 81','cu-chi':'Địa đạo Củ Chi Bến Đình','can-gio':'Đảo Khỉ Cần Giờ','vung-tau':'Tượng Chúa Kitô Vua Vũng Tàu','con-dao':'Nhà tù Côn Đảo'};
