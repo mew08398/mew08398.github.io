@@ -12,7 +12,7 @@ const bao=(b,x)=>{const cu=b.dataset.cu??=b.textContent;b.textContent=x;setTimeo
 document.querySelectorAll('.chep-k').forEach(b=>b.addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);bao(b,'Đã chép')}catch{bao(b,'Chưa chép được, hãy chọn chữ rồi chép')}
   if(window.gtag)gtag('event','select_content',{content_type:'bi-quyet',content_id:'Khung bài '+b.dataset.ten})}));
-const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten)')],secs=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten):not([href="#top"])')],secs=[...document.querySelectorAll('section')];
 const mark=()=>{let id='';for(const x of secs)if(x.getBoundingClientRect().top<innerHeight*.4)id=x.id;for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
 addEventListener('scroll',mark,{passive:true});mark();
 const U=location.origin+location.pathname;

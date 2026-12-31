@@ -10,7 +10,7 @@ if(hop){const chu=hop.querySelector('.tc'),nghia=hop.querySelector('.tn'),doc=ho
   document.querySelectorAll('[data-cau]').forEach(b=>b.addEventListener('click',()=>{chu.textContent=b.dataset.cau;nghia.textContent=b.dataset.nghia;xem();hop.showModal()}));
   doc.addEventListener('click',()=>{const v=giong();if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(chu.textContent);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)});
   hop.querySelector('.dong').addEventListener('click',()=>hop.close());hop.addEventListener('click',e=>{if(e.target===hop)hop.close()})}
-const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten)')],secs=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten):not([href="#top"])')],secs=[...document.querySelectorAll('section')];
 const mark=()=>{let id='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id;for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
 addEventListener('scroll',mark,{passive:true});mark();
 }

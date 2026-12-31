@@ -10,7 +10,7 @@ const toi=o.find(x=>p(x.dataset.g)>=phut),bao=document.querySelector('#chuyen-to
 if(toi){toi.classList.add('ke');const k=p(toi.dataset.g)-phut;bao.textContent=k<60?T('Chuyến tới: {g}, còn {n} phút',{g:gon(toi.dataset.g),n:k}):T('Chuyến tới: {g}',{g:gon(toi.dataset.g)})}
 else bao.textContent=T('Hôm nay đã hết chuyến. Sáng mai chạy từ {g}.',{g:gon(o[0].dataset.g)});
 bao.hidden=false;
-const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten)')],secs=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten):not([href="#top"])')],secs=[...document.querySelectorAll('section')];
 const mark=()=>{let id='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id;for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
 addEventListener('scroll',mark,{passive:true});mark();
 }
