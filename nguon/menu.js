@@ -8,7 +8,8 @@ const NHOM=[
 ['Mẹo cho khách','vang',[['Vừa xuống sân bay','may-bay','cam-nang/','san-bay'],['Tiền bạc','the','cam-nang/','tien'],['Tránh bị chặt chém','khien','cam-nang/','tranh-mat-tien'],['Qua đường','di-bo','cam-nang/','qua-duong'],['Mưa, nắng gắt','bien','cam-nang/','theo-troi'],['Ngày đóng cửa','lich','cam-nang/','ngay-nghi'],['Số khẩn cấp','cuu','cam-nang/','khan-cap'],['Say it in Vietnamese','noi','cam-nang/','cau-noi','en']]],
 ['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Đêm nhạc','nhac','su-kien/?loai=am-nhac','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
 ['Lịch trình','lam',[['Đi bộ theo giờ','di-bo','','tuyen'],['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai'],['Hộ chiếu Sài Gòn','ho-chieu','ho-chieu/','']]],
-['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/','']],'vi']];
+['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/','']],'vi'],
+['Học AI cùng Mèo','lam',[['Trang Mew AI','bong-den','mew-ai/',''],['Xu hướng AI','lua','mew-ai/','xu-huong'],['Ứng dụng AI','tin','mew-ai/','ung-dung'],['Kiếm tiền','the','mew-ai/','kiem-tien'],['Kho prompt','noi','mew-ai/','kho-prompt']],'vi']];
 // Hình vẽ khung 24 x 24: [phần tô nhạt, phần nét]
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';
 const SONG='M2.500 21c1.600 0 1.600-1 3.200-1s1.600 1 3.200 1 1.600-1 3.100-1 1.600 1 3.200 1 1.600-1 3.200-1 1.600 1 3.100 1',tron=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
