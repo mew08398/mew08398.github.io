@@ -3,8 +3,7 @@
 .bia-bq{background:var(--sun)}.bia-bq .in{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-block:clamp(40px,5vw,72px)}
 .bia-bq h1{font-size:clamp(50px,7vw,104px);font-weight:800;line-height:1.02;white-space:normal}.bia-bq p{margin:20px 0 0;font-size:20px;line-height:1.5;max-width:28em}.bia-bq .luc{font-size:15.5px;font-weight:700}
 .bia-bq img{width:clamp(220px,27vw,360px);height:auto;transform:rotate(5deg);flex:none}
-.lk{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14.5px;margin:4px 0 0}.lk a{padding-block:8px;color:var(--mo)}.lk a:hover{color:var(--ink)}
-.bq li p{margin:6px 0 0;line-height:1.55}.bq .lk{margin-top:4px}
+.bq li p{margin:6px 0 0;line-height:1.55}
 .vach{display:block;height:12px;margin-top:8px;border-radius:0 4px 4px 0;background:#dfe6e9}.vach i{display:block;height:100%;border-radius:inherit;background:var(--do)}
 .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;margin-top:32px}.ba li{border-top:3px solid var(--ink);padding-top:16px}.ba h3,.tl h3{font:700 25px/1.2 Fraunces,Georgia,serif}
 .tl{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:center;margin-top:48px;padding:32px 36px;background:var(--xam);border-radius:var(--r)}.tl p{margin:8px 0 0}
@@ -27,6 +26,6 @@ tbody tr{background:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:
 }
 @media(max-width:640px){
 .bia-bq .in{flex-direction:column-reverse;align-items:flex-start;gap:14px;padding-block:22px 32px}.bia-bq img{width:128px}.bia-bq h1{font-size:clamp(44px,14vw,62px)}.bia-bq p{font-size:17px;margin-top:12px}
-.nen{scroll-margin-top:80px;margin-top:22px}.ba{margin-top:24px}.tl{margin-top:32px;padding:22px 20px}.khung{padding:20px 18px}.tuan{grid-template-columns:1fr;gap:20px}.lk a{padding-block:11px}
+.nen{scroll-margin-top:80px;margin-top:22px}.ba{margin-top:24px}.tl{margin-top:32px;padding:22px 20px}.khung{padding:20px 18px}.tuan{grid-template-columns:1fr;gap:20px}
 #nen-tang .loc{position:sticky;top:0;z-index:3;background:#fff;padding-block:10px}
 }

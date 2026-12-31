@@ -24,7 +24,7 @@ const mo=a=>{
   const b=document.createElement('button');b.type='button';b.className='nut sang';b.textContent=T('Chia sẻ nơi này');
   b.addEventListener('click',()=>gui(b,trang+'#'+a.id,h.textContent+' | '+goc));
   $('.go',more).append(b);
-  const sao=$('.sao',a);if(sao)khu.append(' ',sao.cloneNode(true));
+  const sao=$('.anh .sao',a);if(sao)khu.append(' ',sao.cloneNode(true)); // trang bản cũ để nhãn sao trên ảnh
   ruot.replaceChildren(img,khu,h,more);
   document.title=h.textContent+' | '+goc;
   if(!hop.open)hop.showModal();
@@ -73,15 +73,6 @@ const xem=()=>{mui[0].disabled=bang.scrollLeft<8;mui[1].disabled=bang.scrollLeft
 mui.forEach(b=>b.addEventListener('click',()=>bang.scrollBy({left:b.dataset.d*bang.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
 bang.addEventListener('scroll',xem,{passive:true});addEventListener('resize',xem);xem();
 
-// Đánh dấu mục đang xem trên thanh chuyển mục
-const links=$$('nav a:not(.ten)'),secs=$$('section');
-const mark=()=>{
-  let id='';
-  for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id;
-  for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current');
-};
-addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(document.body);mark();
-
 // Tuyến đi bộ theo thời gian: hiện một tuyến, mở sẵn tuyến hợp với giờ này
 const tns=$$('.tn-nut button'),chonTuyen=id=>{tns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tuyen===id));$$('.tn-the').forEach(x=>x.hidden=x.id!=='tuyen-'+id)};
 {const d=new Date(Date.now()+7*36e5),q=new URL(location.href).searchParams.get('luc'),p=q?+q.slice(11,13)*60+ +q.slice(14,16):d.getUTCHours()*60+d.getUTCMinutes();
@@ -93,12 +84,14 @@ tns.forEach(b=>b.addEventListener('click',()=>chonTuyen(b.dataset.tuyen)));
 if(x&&x.matches('section,.nay')&&(performance.getEntriesByType('navigation')[0]||{}).type!=='back_forward'){
   const ve=()=>x.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(ve),thoi=()=>ro.disconnect();
   ro.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,thoi,{once:true,passive:true}));setTimeout(thoi,3000)}}
-// Lấy vài sự kiện nổi bật ở trung tâm cho khung mời xem trang sự kiện
+// Lấy vài sự kiện ở trung tâm, miễn phí trước, cho khung mời xem trang sự kiện
 fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);
-  const x=(window.NN?NN.suKien(d.su_kien):d.su_kien).filter(e=>(e.khu==='trung-tam'||e.gan)&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
-  if(x.length)$('#sk-tin').textContent=T('Trong 10 ngày tới: ')+x.map(e=>e.ten).join('; ')+'.';
+  const x=(window.NN?NN.suKien(d.su_kien):d.su_kien).filter(e=>(e.khu==='trung-tam'||e.gan)&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.mien_phi-!!a.mien_phi||!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
+  if(x.length)$('#sk-tin').textContent=(x.every(e=>e.mien_phi)?T('Miễn phí ở trung tâm: '):T('Trong 10 ngày tới: '))+x.map(e=>e.ten).join('; ')+'.';
 }).catch(()=>{});
+// Khung mời xem Hộ chiếu Sài Gòn: đã có dấu thì nói luôn bao nhiêu dấu (ho-chieu/nut.js giữ dữ liệu trên máy)
+addEventListener('load',()=>{const o=$('#hc-tin'),n=window.HoChieu?HoChieu.doc().dau.length:0;if(o&&n)o.textContent=T('Bạn đã có {n} dấu. Xem tiếp hành trình.',{n})});
 // Vài chủ đề đang hot cho khung mời xem trang xu hướng
 if($('#xh-tin'))fetch('/xu-huong/xu-huong.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10),x=d.chu_de.filter(c=>!c.den||c.den>=nay).slice(0,3);

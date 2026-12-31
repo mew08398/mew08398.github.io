@@ -30,7 +30,7 @@ const chay=function(MA){
     if(a.href.includes('facebook.com/sharer'))return gtag('event','share',{method:'facebook',content_type:'trang',item_id:location.pathname});
     if(a.matches('.gm'))return ghi('danh-gia',ten);
     if(a.href.includes('google.com/maps'))return ghi('chi-duong',ten);
-    if(a.closest('.lk'))return ghi(location.pathname.startsWith('/xu-huong')?'xu-huong':'su-kien',ten);
+    if(a.closest('.lk,.src'))return ghi(location.pathname.startsWith('/xu-huong')?'xu-huong':'su-kien',ten);
     if(a.hash&&a.pathname===location.pathname){const d=document.getElementById(a.hash.slice(1));if(d&&d.matches('article'))ghi('dia-diem',d.querySelector('h3').textContent)}
   },true);
 };

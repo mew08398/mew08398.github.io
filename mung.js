@@ -33,7 +33,7 @@ const hien=()=>{
   if(n===dang)return;dang=n;if(khung){khung.remove();khung=null}
   if(!l||kho('localStorage','mung')===n)return;
   const d=khung=document.createElement('aside');d.className='mung';d.setAttribute('aria-label',en?'Greeting':'Lời chúc');
-  d.innerHTML='<div class="mung-meo">'+(l.mu?MU:'')+'<img src="/anh/meo-sieu-quay.webp" width="720" height="707" alt=""></div><div class="mung-chu"><b></b><span></span></div><a class="nut sang"></a><button type="button" class="mung-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  d.innerHTML='<div class="mung-meo">'+(l.mu?MU:'')+'<img src="/anh/meo-sieu-quay-nho.webp" width="160" height="157" alt=""></div><div class="mung-chu"><b></b><span></span></div><a class="nut sang"></a><button type="button" class="mung-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   d.querySelector('b').textContent=l.to;d.querySelector('span').textContent=l.nho;
   const a=d.querySelector('a');a.textContent=l.nut;a.href=l.di;
   const x=d.querySelector('button');x.setAttribute('aria-label',en?'Close greeting':'Đóng lời chúc');x.onclick=()=>{kho('localStorage','mung',n);d.remove();khung=null};

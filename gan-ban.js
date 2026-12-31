@@ -56,8 +56,8 @@ const chon=(ds,luc,tu,bo,trong)=>{
     nhom[k]=[...nay,...them]}
   const thu=p<300?['an','choi','tham-quan']:p<570?['an','tham-quan','choi']:p<660?['tham-quan','an','choi']:p<840?['an','tham-quan','choi']:p<1050?['tham-quan','choi','an']:p<1200?['an','choi','tham-quan']:['choi','an','tham-quan'];
   return{xa,diem,quanh:diem===GOC?'goc':'ban',nhom:thu.map(k=>[k,nhom[k]]).filter(x=>x[1].length),mo:co.filter(x=>x.t.k!=='sap').length}};
-// Mỗi nhóm một chỗ hợp nhất lúc này, đi bộ được từ Nhà hát Thành phố, cho khung "Giờ này đi đâu?". mua: trời dễ mưa thì tránh chỗ ngoài trời
-const nhanh=(ds,luc,mua)=>{const p=luc.phut,diem=x=>x.km+(x.km>3?5:0)+(x.t.k==='sap'&&!(x.suKien&&(x.lon||x.t.a-p<=120))?3+(x.t.a-p)/120:0)+(x.t.luon?mua?6:p<1050?1:.6:0)-(x.suKien&&(x.t.k==='sap'||x.tu===x.den)&&x.t.a-p<=120?2:0)-(x.lon&&x.t.b-x.t.a<=360||x.lon&&x.t.k==='sap'?3:0)+(x.t.b&&!x.suat&&!x.suKien&&x.t.b-p<60?2:0);
+// Mỗi nhóm một chỗ hợp nhất lúc này, đi bộ được từ Nhà hát Thành phố, cho khung "Giờ này đi đâu?". mp: sự kiện miễn phí được cộng điểm. mua: trời dễ mưa thì tránh chỗ ngoài trời
+const nhanh=(ds,luc,mua)=>{const p=luc.phut,diem=x=>x.km+(x.km>3?5:0)+(x.t.k==='sap'&&!(x.suKien&&(x.lon||x.t.a-p<=120))?3+(x.t.a-p)/120:0)+(x.t.luon?mua?6:p<1050?1:.6:0)-(x.suKien&&(x.t.k==='sap'||x.tu===x.den)&&x.t.a-p<=120?2:0)-(x.lon&&x.t.b-x.t.a<=360||x.lon&&x.t.k==='sap'?3:0)+(x.t.b&&!x.suat&&!x.suKien&&x.t.b-p<60?2:0)-(x.suKien&&x.mp?1:0);
   return chon(ds,luc,null).nhom.map(([k,xs])=>[k,[...xs].sort((a,b)=>diem(a)-diem(b))[0]])};
 // Giờ nên xem quanh một sự kiện chưa tới ngày: trước giờ bắt đầu 90 phút, không rõ giờ thì 18:00
 const lucSK=(x,luc)=>{if(!x.tu||x.tu<=luc.ngay)return luc;const k=khung(x.gio,x.tu)[0],d=new Date(x.tu+'T00:00:00Z');
@@ -94,7 +94,7 @@ const taiVe=async()=>{
   // Bản tiếng Anh: chỉ lấy mục đã có trường en, giờ vẫn đọc từ trường gio gốc. goc: tên tiếng Việt, để nút data-quanh tìm đúng nơi ở cả hai bản
   if(EN){g.noi=g.noi.filter(a=>a.en).map(a=>({...a,goc:a.ten,...a.en}));x.mon=EN.quan(x.mon).map((m,i)=>({...x.mon.find(a=>a.ten===m.ten),mon:m.mon,gia:m.gia}));s.su_kien=s.su_kien.filter(e=>!EN.THIEU(e).length)}
   ds=[...g.noi,...x.mon.map(m=>({nhom:'an',ten:m.ten,tom:m.mon+', '+m.gia,gio:m.gio,td:m.toa_do,hinh:m.hinh,dich:m.ten+', '+m.dc})),
-   ...s.su_kien.filter(e=>e.trang_thai!=='huy'&&!e.chua_ro_noi).map(e=>({nhom:'choi',suKien:true,...(e.noi_bat?{lon:true}:{}),...(/ngoài trời/i.test(e.gio||'')?{luon:true}:{}),ten:EN?e.en.ten:e.ten,goc:e.ten,tom:(EN?e.en.dia_diem||EN.noi(e.dia_diem):e.dia_diem).split(',')[0]+(e.mien_phi?', '+T('miễn phí'):''),gio:e.gio,tu:e.tu,den:e.den,het:e.het,td:timNoi(n,e)||null,hinh:'su-kien',dich:e.ban_do||e.dia_diem}))];
+   ...s.su_kien.filter(e=>e.trang_thai!=='huy'&&!e.chua_ro_noi).map(e=>({nhom:'choi',suKien:true,...(e.noi_bat?{lon:true}:{}),...(e.mien_phi?{mp:true}:{}),...(/ngoài trời/i.test(e.gio||'')?{luon:true}:{}),ten:EN?e.en.ten:e.ten,goc:e.ten,tom:(EN?e.en.dia_diem||EN.noi(e.dia_diem):e.dia_diem).split(',')[0]+(e.mien_phi?', '+T('miễn phí'):''),gio:e.gio,tu:e.tu,den:e.den,het:e.het,td:timNoi(n,e)||null,hinh:'su-kien',dich:e.ban_do||e.dia_diem}))];
   ds.hinh=g.hinh;ds.metro=g.metro};
 const banDo=x=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(x.dich+', TP Hồ Chí Minh')+'&travelmode='+(x.km<=2.5?'walking':'transit');
 const chuMetro=luc=>{const m=metro(ds.metro,luc),g=x=>EN?EN.doi(x):x;if(!m)return'';const d=m.dem?' '+T('Sau giao thừa có thêm tàu {a} – {b}, miễn vé.',{a:g(m.dem[0]),b:g(m.dem[1])}):'';

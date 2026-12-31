@@ -1,5 +1,4 @@
 /* Phần riêng của trang sự kiện, dùng chung màu và chữ với ../style.css */
-@media(max-width:640px){.sk-trang nav .in{grid-template-columns:repeat(5,1fr)}}
 .bia-sk{position:relative;background:#150303;color:#fff;overflow:hidden;min-height:clamp(480px,74svh,720px);display:grid;align-items:center}
 .bia-sk>img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:50% 22%}
 .bia-sk::after{content:"";position:absolute;inset:0 auto 0 44%;width:26%;background:linear-gradient(90deg,#150303,#15030300)}
@@ -16,7 +15,6 @@
 .nd p{margin:4px 0 0;font-size:15.5px;line-height:1.5}.nd h3{font-size:20px;margin-top:4px}.nd .tag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0;font-size:14px;color:var(--mo)}
 .nd .tt{color:var(--do);font-weight:700}.nd .mp{color:#0b6b43;font-weight:700}.nd .bao{color:#8a4b00;font-weight:700}
 .nd .khi{font-weight:700}.nd .mt{color:var(--mo);max-width:44em}
-.nd .lk{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14.5px;margin-top:6px}.lk a{padding-block:8px}.lk a:first-child{font-weight:700}
 /* Trung tâm: ba thẻ ảnh lớn, thẻ đầu rộng gấp đôi */
 .to-luoi{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .to-luoi .to{grid-column:span 1;display:block;position:relative;background:#fff;border-radius:var(--r);box-shadow:0 1px 3px #14252e33;overflow:hidden}
@@ -45,7 +43,7 @@
 .ngay{scroll-margin-top:88px}.ngay>h3{font:700 27px/1.2 Fraunces,Georgia,serif}.ngay p{margin:4px 0 0}.ngay .ph{color:var(--mo)}
 .tomtat{margin-top:12px}.tomtat li{border-top:1px solid var(--vien)}.tomtat summary{cursor:pointer;padding:12px 28px 12px 0;list-style:none;position:relative}.tomtat summary::-webkit-details-marker{display:none}
 .tomtat summary::after{content:"";position:absolute;right:6px;top:20px;width:9px;height:9px;border:solid var(--mo);border-width:0 2px 2px 0;transform:rotate(45deg)}.tomtat [open]>summary::after{transform:rotate(225deg);top:25px}
-.tomtat article{padding:0;background:none;box-shadow:none;border-radius:0}.tomtat h3{font-size:17px}.tomtat p{font-size:15px;line-height:1.5}.tomtat summary p{color:var(--mo)}.tomtat .mp{color:#0b6b43;font-weight:700;white-space:nowrap}.tomtat .sao{margin-right:6px}.tomtat .lk{display:flex;flex-wrap:wrap;gap:0 20px;padding-bottom:10px}
+.tomtat article{padding:0;background:none;box-shadow:none;border-radius:0}.tomtat h3{font-size:17px}.tomtat p{font-size:15px;line-height:1.5}.tomtat summary p{color:var(--mo)}.tomtat .mp{color:#0b6b43;font-weight:700;white-space:nowrap}.tomtat .sao{margin-right:6px}.tomtat details>.src{padding-bottom:12px}
 .mo-dai{border-top:1px solid var(--vien);margin-top:16px}.mo-dai>summary{cursor:pointer;font-weight:700;padding-block:12px}
 .dang-bai{margin-top:24px;padding:20px 22px;background:var(--xam);border-radius:var(--r)}.dang-bai h4{margin:0;font-size:18px}
 .nt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.nt button{min-height:44px;padding:6px 16px;border:1.5px solid #b9c6cb;border-radius:99px;background:#fff;font-weight:700;font-size:14.5px;white-space:nowrap}.nt button:hover{border-color:var(--ink)}.nt [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -71,7 +69,7 @@
 #sap-toi,#lich{padding-top:36px}.lich{margin-top:18px}.dt h3{font-size:23px;white-space:nowrap}.tuan,.o-lich{gap:4px}.o-lich>*{min-height:52px;padding:4px 0}.o-lich b{font-size:17px}.nt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px;margin-inline:-18px;padding-inline:18px}.nt button{flex:none}.dang-bai{padding:18px}.dang-bai .nut{flex:1 1 100%;text-align:center}.kv{margin-top:34px}
 .to-luoi,.gon-ds{grid-template-columns:1fr}.to-luoi .to,.to-luoi .to:first-child,.to-luoi[data-n="1"] .to:first-child,.to-luoi[data-n="2"] .to{grid-column:auto}
 .to .hinh{height:210px}.to:first-child .hinh{height:260px}.to:first-child .nd h3{font-size:22px}
-.sk.vua,.lh{grid-template-columns:72px 1fr;gap:14px}.o b{font-size:29px}.o small{font-size:12.5px}.nd h3{font-size:18px}.lk a{padding-block:11px}
+.sk.vua,.lh{grid-template-columns:72px 1fr;gap:14px}.o b{font-size:29px}.o small{font-size:12.5px}.nd h3{font-size:18px}
 }
 /* Chỉ có một sự kiện nổi bật: ảnh bên trái, chữ bên phải */
 @media(min-width:641px){.to-luoi[data-n="1"] .to{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.to-luoi[data-n="1"] .to .hinh{position:relative;height:auto;min-height:300px}.to-luoi[data-n="1"] .hinh img{position:absolute;inset:0}}

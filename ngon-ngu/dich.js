@@ -54,6 +54,8 @@ const dichTrang=(html,duong,nn)=>{
  const di=n=>{
   if(n.chu!=null){const a=n.cha;if(!/\p{L}/u.test(n.chu)){if(lay(a,'data-g')===null)n.chu=require('./en.js').doi(n.chu);return}
    if(a.ten==='a'&&/commons\.wikimedia|creativecommons/.test(lay(a,'href')||''))return;
+   // Tên nguồn trong dòng nguồn (nguon/khung.js): dịch bằng cùng bảng với “Nguồn: ...”
+   if(a.ten==='a'&&lay(a,'class')!=='gm'&&/\b(src|cr)\b/.test(lay(a.cha,'class')||'')){n.chu=tra('Nguồn: '+n.chu.replace(/&amp;/g,'&')).replace('Source: ','').replace(/&(?!\w+;)/g,'&amp;');return}
    const r=tra(n.chu.replace(/&amp;/g,'&'));if(r===null){thieu.push(n.chu.trim());const k=khoi(a,['li','button','a','dt','dd','p','h3','summary','article','option']);an.push(k)}else n.chu=r.replace(/&(?!\w+;)/g,'&amp;');return}
   if(n.tho!=null)return;
   if(n.ma!=null){const s=lay(n,'src');if(s!==null){const r=sua(s);dat(n,'src',r);if(lay(n,'data-goc')!==null)dat(n,'data-goc','/');return}
@@ -73,7 +75,7 @@ const dichTrang=(html,duong,nn)=>{
  let r=viet(goc).replace(/<!--chen(\d+)-->/g,(_,i)=>chen[+i]);
  // Địa chỉ gốc, chia sẻ, dữ liệu cho máy tìm kiếm
  const vi=U+duong,en=U+EN[duong];
- r=r.replace(/(<link rel="canonical" href=")[^"]*/,(_,a)=>a+en).replace(/(<meta property="og:url" content=")[^"]*/,(_,a)=>a+en).replace('content="vi_VN"','content="en_US"')
+ r=r.replace(/(<link rel="canonical" href=")[^"]*/,(_,a)=>a+en).replace(/(<meta property="og:url" content=")[^"]*/,(_,a)=>a+en).replace('content="vi_VN"','content="en_US"').replace(/(<meta property="og:image" content=")[^"]*/,(_,a)=>a+U+en+'chia-se.jpg')
   .split('u='+encodeURIComponent(vi)+'"').join('u='+encodeURIComponent(en)+'"').replace(/"inLanguage":"vi"/g,'"inLanguage":"en"').replace(/("@type":"WebSite"[^}]*"url":")[^"]*/,(_,a)=>a+en).replace(/hl=vi"/g,'hl=en"');
  return{html:r,thieu:[...new Set(thieu)]}};
 
@@ -90,15 +92,15 @@ const SAN=()=>require('./en-trang.js').san;
 const gan=(html,duong,ma)=>{
  if(!SAN())return chan(html,ma);
  const coEn=EN[duong],kia=coEn||'/en/',ds=coEn?`<link rel="alternate" hreflang="vi" href="${U+duong}"><link rel="alternate" hreflang="en" href="${U+coEn}"><link rel="alternate" hreflang="x-default" href="${U+coEn}">`:'';
- const dau=ds+(ma==='en'?`<script src="/ngon-ngu/en.js?v=${h('ngon-ngu/en.js')}"></script>`:'')+`<script src="/ngon-ngu/nn.js?v=${h('ngon-ngu/nn.js')}" data-kia="${kia}"${coEn?'':' data-chi-vi="1"'}></script>`;
+ const dau=ds+`<link rel="manifest" href="${ma==='en'?'/en':''}/manifest.webmanifest">`+(ma==='en'?`<script src="/ngon-ngu/en.js?v=${h('ngon-ngu/en.js')}"></script>`:'')+`<script src="/ngon-ngu/nn.js?v=${h('ngon-ngu/nn.js')}" data-kia="${kia}"${coEn?'':' data-chi-vi="1"'}></script>`;
  const di=ma==='en'?nut('vi',duong):nut('en',kia);
  html=html.replace(/(<meta name="viewport"[^>]*>)/,(_,a)=>a+dau);
  if(!html.includes('/ngon-ngu/nn.js'))throw Error('dich: '+duong+' thiếu thẻ viewport để gắn phần ngôn ngữ');
- // Trên thanh điều hướng: ngay sau nút Menu. Trong bảng Menu: cạnh tiêu đề
- const a=html.replace(/(<button type="button" class="mn-mo"[^>]*>[\s\S]*?<\/button>)/,(_,x)=>x+di);if(a===html)throw Error('dich: '+duong+' không thấy nút Menu');
+ // Trên thanh chính: ngay trước nút Menu. Trong bảng Menu: cạnh tiêu đề
+ const a=html.replace(/(<button type="button" class="mn-mo"[^>]*>[\s\S]*?<\/button>)/,(_,x)=>di+x);if(a===html)throw Error('dich: '+duong+' không thấy nút Menu');
  const b=a.replace(/(<h2 id="mn-ten">[^<]*<\/h2>)/,(_,x)=>x+di.replace('class="nn"','class="nn nn-lon"'));if(b===a)throw Error('dich: '+duong+' không thấy bảng Menu');
- // Trên điện thoại thanh điều hướng nằm dưới đáy, nên nút đổi ngôn ngữ nằm ở góc trên của trang
- let c=b.replace(/(<a class="skip"[^>]*>[^<]*<\/a>)/,(_,x)=>x+`<div class="nn-tren">${di}</div>`);if(c===b)throw Error('dich: '+duong+' thiếu link .skip');
+ // Trên điện thoại thanh chính nằm dưới đáy, nên đầu trang có thêm một thanh mỏng: tên trang và nút đổi ngôn ngữ
+ let c=b.replace(/(<a class="skip"[^>]*>[^<]*<\/a>)/,(_,x)=>x+`<div class="dau-dt" role="navigation" aria-label="Mèo Siêu Quậy"><a class="ten" href="${ma==='en'?'/en/':'/'}"><img src="/anh/meo-sieu-quay-nho.webp?v=${h('anh/meo-sieu-quay-nho.webp')}" width="160" height="157" alt=""><span>Mèo Siêu Quậy</span></a>${di}</div>`);if(c===b)throw Error('dich: '+duong+' thiếu link .skip');
  return chan(c,ma)};
 const ghi=(tep,html)=>{
  const duong='/'+tep.replace(/index\.html$/,''),g=viet(doc(html));

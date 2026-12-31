@@ -4,7 +4,7 @@ const T=window.T||((s,v)=>v?s.replace(/\{(\w+)\}/g,(_,k)=>v[k]):s),EN=window.NN;
 const the=document.currentScript,goc=the.dataset.goc,trang=['su-kien/','xu-huong/'].find(x=>location.pathname.includes('/'+x));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const chamTay=matchMedia('(pointer:coarse)').matches;
-const logo=()=>{const i=el('img');i.src=goc+'anh/meo-sieu-quay.webp';i.width=720;i.height=707;i.alt='';return i};
+const logo=()=>{const i=el('img');i.src=goc+'anh/meo-sieu-quay-nho.webp';i.width=160;i.height=157;i.alt='';return i};
 const nut=(c,nhan,d)=>{const b=el('button',c);b.type='button';b.setAttribute('aria-label',nhan);if(d)b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;return b};
 
 const mo=nut('hm-mo',T('Hỏi Mèo Siêu Quậy'));mo.append(logo(),el('span','',T('Hỏi Mèo')));mo.setAttribute('aria-expanded','false');
@@ -83,7 +83,7 @@ const moRa=()=>{
   (chamTay?tat:o).focus({preventScroll:true});
 };
 const dong=(tra=true)=>{hop.hidden=true;mo.hidden=false;mo.setAttribute('aria-expanded','false');if(tra)mo.focus({preventScroll:true})};
-mo.addEventListener('click',moRa);tat.addEventListener('click',()=>dong());
+mo.addEventListener('click',moRa);{const gon=()=>mo.classList.toggle('gon',scrollY>240);addEventListener('scroll',gon,{passive:true});gon()}tat.addEventListener('click',()=>dong());
 // Chọn một mục trong Menu thì thu khung chat lại trên điện thoại
 document.addEventListener('menu-di',()=>{if(!hop.hidden&&innerWidth<=640)dong(false)});
 hop.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});

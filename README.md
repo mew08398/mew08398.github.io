@@ -29,6 +29,22 @@ GitHub Pages cho máy người xem giữ HTML khoảng 10 phút, còn `?v=` ch�
 - `nguon/giu-khop.js` được `ngon-ngu/dich.js` gắn vào đầu mọi trang: mã của trang báo lỗi lúc mới mở thì tải HTML mới, khác bản đang xem thì tự mở lại một lần. Đây là lưới đỡ, vẫn phải giữ hai quy tắc trên
 - Thử trước khi đăng: mở HTML của lần đăng trước (`git show HEAD~1:su-kien/index.html`) với các tệp hiện tại, lịch và danh sách phải đủ
 
+## Khung chung (`nguon/khung.js`, phần “Khung chung” cuối `style.css`)
+
+Chủ trang yêu cầu (31/12/2026): các trang phải thật xịn xò và chuyên nghiệp. Mọi trang công khai của phần du lịch dùng chung một khung, không trang nào tự vẽ riêng.
+
+- `khung.thanh('su-kien/')`: thanh chính. Máy tính ở trên cùng, điện thoại ở đáy với đúng bốn mục và nút Menu ở giữa. Các mục nằm ở `MUC`, số 1 ở cuối dòng là mục hiện trên điện thoại (lớp `o5`)
+- `khung.mucLuc([...])`: dải mục lục dính trên cùng của trang dài. `menu.js` tự tô mục đang đọc
+- `khung.chan('su-kien/',{ghi,anh})`: chân trang bốn cột. `khung.nguon([[tên, link]])`: dòng “Nguồn: …” đặt dưới hàng nút, không trộn với nút
+- Thanh tên trang và nút ngôn ngữ trên điện thoại (`.dau-dt`) do `ngon-ngu/dich.js` gắn vào
+- Hàng nút `.lk`: Chỉ đường (nền hồng), Gần đó có gì? (viền), rồi con dấu hộ chiếu. Nguồn và Đánh giá Google ở dòng `.src` bên dưới
+- Tiêu đề bìa cùng một cỡ ở mọi trang, đặt ở `style.css`, không đặt lại trong css của từng trang
+- Trang chủ có ba ô dẫn sang Sự kiện, Hộ chiếu, Mẹo cho khách (`.loi3`) ngay sau tuyến đi bộ
+- `nguon/loi-404.js` tạo `404.html` hai thứ tiếng, chạy cùng `nguon/build.js`
+- Ảnh chia sẻ: mỗi trang một `chia-se.jpg` khổ 1200×630, bản tiếng Anh nằm trong `en/…/chia-se.jpg`. Khuôn vẽ là `nguon/anh-chia-se.html`
+- `manifest.webmanifest`, `en/manifest.webmanifest`: tên và hình khi khách thêm trang ra màn hình chính
+- Ảnh có tệp `ten-vua.webp` (1080 px) thì `nguon/build.js` tự dùng cho điện thoại. Ảnh bìa trang chủ cần tệp này để mở nhanh
+
 ## Menu (mọi trang công khai)
 
 Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ và đi phương tiện công cộng, tra được mọi phần chính từ một nút Menu ở bất cứ đâu trên trang.
@@ -36,7 +52,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 - `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn và chơi, đi lại, sự kiện, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 18 ký tự để vừa ô trên điện thoại. Hàng tiêu đề của bảng để dành chỗ cho nút đổi ngôn ngữ
 - `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
 - Sửa xong chạy lại cả bảy tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `di-lai/nguon/`, `cam-nang/nguon/`, `nguon/`, rồi `ho-chieu/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
-- Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
+- Thêm trang công khai mới thì dùng `khung.thanh('ten-trang/')` (đã có sẵn nút Menu) và `menu.bang('ten-trang/')` sau chân trang, xem “Khung chung”. Không đưa `bao-cao/` vào Menu
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
 
 ## Trang đi lại (`di-lai/`)
@@ -171,6 +187,7 @@ Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở 
 
 Địa chỉ: https://mew08398.github.io/su-kien/
 
+- **Thứ tự (chủ trang yêu cầu 31/12/2026: “ưu tiên sự kiện miễn phí tại trung tâm cho khách du lịch tiết kiệm chi phí”):** sự kiện `mien_phi` ở trung tâm (`khu: trung-tam` hoặc `gan: true`) luôn đứng trước ở trang Sự kiện, trong lịch, trong bài đăng sẵn và ở khung sự kiện trên trang chủ; sự kiện có bán vé xếp sau. Trang tự xếp, chỉ cần ghi đúng `mien_phi`. Khi tìm sự kiện mới cũng tìm loại này trước
 - `su-kien.json`: danh sách sự kiện. Đây là tệp duy nhất cần sửa khi cập nhật hằng ngày
 - `sk.js`: mỗi lần mở trang, chỉ hiện sự kiện đang và sắp diễn ra trong 10 ngày tới (giờ Việt Nam)
 - `le-hoi.js`: lễ hội và ngày lễ tôn giáo hàng năm. `lich.js` tự đổi âm lịch, lễ Phục sinh và Hồi lịch sang ngày dương cho mọi năm
@@ -260,7 +277,7 @@ Chủ trang yêu cầu (31/12/2026): dẫn từ trang du lịch về TikTok, Thr
 
 ## Chân trang
 
-Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn), nút và link. Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở trang công khai. Dưới tiêu đề mỗi mục chỉ viết một câu ngắn khi người xem thật sự cần. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
+Chân trang do `nguon/khung.js` vẽ: tên, kênh mạng xã hội, bốn cột link, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn). Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở trang công khai. Dưới tiêu đề mỗi mục chỉ viết một câu ngắn khi người xem thật sự cần. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
 
 ## Trang báo cáo (`bao-cao/`)
 

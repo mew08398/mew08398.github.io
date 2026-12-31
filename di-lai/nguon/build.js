@@ -1,6 +1,6 @@
 // Kiểm tra di-lai.json rồi tạo di-lai/index.html, ghi ngày vào sitemap.xml. Chạy từ thư mục gốc của kho: node di-lai/nguon/build.js
 // Mọi giờ, giá, tuyến nằm ở di-lai/di-lai.json; quãng đi bộ ở nguon/di-bo.json.
-const menu=require('../../nguon/menu.js'),{D:B,met,phut}=require('../../nguon/toi-do.js');
+const menu=require('../../nguon/menu.js'),khung=require('../../nguon/khung.js'),{D:B,met,phut}=require('../../nguon/toi-do.js');
 const fs=require('fs'),d=JSON.parse(fs.readFileSync('di-lai/di-lai.json')),TD=JSON.parse(fs.readFileSync('nguon/toa-do.json')),U='https://mew08398.github.io/di-lai/';
 const T='Đi lại ở trung tâm Sài Gòn: metro, xe buýt, buýt sông, đi bộ',MT='Đi metro, xe buýt, buýt sông, xe đạp công cộng và đi bộ ở trung tâm TP Hồ Chí Minh: giá vé, giờ chạy, cách từ sân bay vào, ga gần từng điểm tham quan.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('di-lai/'+f);
@@ -18,8 +18,10 @@ if(loi.length){console.error(loi.join('\n'));process.exit(1)}
 
 // --- Dựng trang
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,ngay=d.soat.split('-').reverse().map(Number).join('/');
-const ng=x=>`<p class="lk">${x.nguon.map(([a,u])=>`<a href="${e(u)}" target="_blank" rel="noopener">Nguồn: ${e(a)}</a>`).join('')}</p>`;
+const ng=x=>khung.nguon(x.nguon.map(([a,u])=>[e(a),e(u)]));
 const y=ds=>`<dl>${ds.map(([a,b])=>`<dt>${e(a)}</dt><dd>${e(b)}</dd>`).join('')}</dl>`;
+// Ảnh nền của ảnh chia sẻ (di-lai/chia-se.jpg)
+const A1=JSON.parse(fs.readFileSync('nguon/anh.json','utf8'))['bach-dang'],ANH_CR=`Ảnh chia sẻ: <a href="${e(A1.page)}" rel="noopener">${e(A1.tg)}</a>, <a href="${e(A1.lu)}" rel="license noopener">${e(A1.L)}</a>`;
 const dau=(x,i)=>`<div class="dl-dau"><i>${menu.hinh(i)}</i><div><h2>${e(x.ten)}</h2><p class="lead">${e(x.tom)}</p></div></div>`;
 const NOI=JSON.parse(fs.readFileSync('hoi-meo/du-lieu.json')).dia,tenNoi=Object.fromEntries([...NOI.map(x=>[x.id,x.ten]),...d.toi_noi.them,...TU.diem.map(x=>[x,d.tuyen.diem[x][0]])]);
 const duong=(id,them)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((tenNoi[id]||id)+', TP Hồ Chí Minh')+(them||'&travelmode=walking');
@@ -40,15 +42,14 @@ const caTuyen='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=
 const quanh=ga=>Object.entries(B.bo).filter(([id,x])=>x[0]===ga&&x[1]<=1700).sort((a,b)=>a[1][1]-b[1][1]);
 const xe=(x,i)=>`<li><b class="so-xe">${e(x.so)}</b><div><h3>${e(x.ten)}</h3>${x.y?y(x.y):`<p>${e(x.di)}</p>${y([['Giờ chạy',x.gio],['Vé',x.gia]])}`}</div></li>`;
 const nhay=[['di-bo','Đi bộ','tuyen'],['ghim','Tới từng điểm','toi-noi'],['metro','Metro','metro'],['may-bay','Từ sân bay','san-bay'],['buyt','Xe buýt','xe-buyt'],['tau','Buýt sông','buyt-song'],['xe-dap','Xe đạp','xe-dap'],['the','Trả tiền','tra-tien']];
-const nav=[['#tuyen','Đi bộ','M13 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12.500 8l-1.800 6 3.300 2.500 1.500 5M10.700 14l-1.200 3.500-3 4M12.500 8l-4 2-1 3.500M12.500 8l2 3 3.500 1.200'],['#metro','Metro','M4.500 11.500h15V15a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3zM4.500 11.500v-6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v6M9 18l-2 3M15 18l2 3'],['../su-kien/','Sự kiện','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
 require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b4a34"><meta name="description" content="${MT}">
-<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://mew08398.github.io/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="${MT}">
+<meta property="og:title" content="${T}"><meta property="og:description" content="${MT}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="https://mew08398.github.io/di-lai/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('dl.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="dl-trang">
 <a class="skip" href="#tuyen">Tới tuyến đi bộ</a>
-<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,c],i)=>`<a${i>1?' class="sau"':''} href="${a}">${svg(c)}<span>${b}</span></a>`).join('')}</div></nav>
-<div class="bia-dl"><div class="in"><div><h1>${e(d.tieu_de)}</h1><p>${e(d.mo_dau)}</p></div><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div>
+${khung.thanh('di-lai/')}
+<div class="bia-dl" role="banner"><div class="in"><div><h1>${e(d.tieu_de)}</h1><p>${e(d.mo_dau)}</p></div><img src="${g('anh/meo-sieu-quay-vua.webp')}" width="480" height="471" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div>
 <div class="in"><ul class="nhay">${nhay.map(([i,a,b])=>`<li><a href="#${b}"><i>${menu.hinh(i)}</i>${a}</a></li>`).join('')}</ul></div></div>
 <main>
 <section id="tuyen"><div class="in">${dau(d.tuyen,'di-bo')}
@@ -61,7 +62,7 @@ require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
 <ul class="toi xa">${Object.entries(B.xe).map(([id,[c,p]])=>`<li><h3>${lien(id,tenNoi[id])}</h3><p>${e(c)}</p></li>`).join('')}</ul>
 <p class="ghi">Quãng đi bộ đo theo bản đồ OpenStreetMap từ giữa ga, số phút tính 75 m mỗi phút.</p></div></section>
 <section id="metro"><div class="in">${dau(d.metro,'metro')}
-<p class="bao" data-het="${d.metro.bao.den}">${e(d.metro.bao.chu)} <a href="${e(d.metro.bao.nguon[1])}" target="_blank" rel="noopener">Nguồn: ${e(d.metro.bao.nguon[0])}</a></p>
+<p class="bao" data-het="${d.metro.bao.den}">${e(d.metro.bao.chu)} <span class="src">Nguồn: <a href="${e(d.metro.bao.nguon[1])}" target="_blank" rel="noopener">${e(d.metro.bao.nguon[0])}</a></span></p>
 <div class="hai-cot"><ol class="tau">${d.metro.ga.map(([t,id])=>{const q=id?quanh(id):[];return`<li${q.length?' class="chinh"':''}><b>${e(t)}</b>${q.length?`<ul>${q.map(([x,[,m]])=>`<li>${lien(x,tenNoi[x])} <span>${met(m)}</span></li>`).join('')}</ul>`:''}</li>`}).join('')}</ol><div>${y(d.metro.y)}${ng(d.metro)}</div></div></div></section>
 <section id="san-bay" class="xam"><div class="in">${dau(d.san_bay,'may-bay')}<ul class="xe">${d.san_bay.xe.map(xe).join('')}</ul><p class="ghi">${e(d.san_bay.ghi)}</p>${ng(d.san_bay)}</div></section>
 <section id="xe-buyt"><div class="in">${dau(d.xe_buyt,'buyt')}<ul class="xe">${d.xe_buyt.xe.map(xe).join('')}</ul>${ng(d.xe_buyt)}</div></section>
@@ -69,8 +70,8 @@ require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
 <div class="hai-cot"><div class="gio-tau"><p class="toi-day" id="chuyen-toi" aria-live="polite" hidden></p><h3>Từ Bến Bạch Đằng, mỗi ngày</h3><p class="o-gio">${d.buyt_song.di.map(x=>`<span data-g="${x}">${x.replace(/^0/,'')}</span>`).join('')}</p><h3>Thêm vào thứ Bảy, Chủ nhật, ngày lễ</h3><p class="o-gio" data-ct="1">${d.buyt_song.cuoi_tuan.map(x=>`<span data-g="${x}">${x.replace(/^0/,'')}</span>`).join('')}</p></div><div>${y(d.buyt_song.y)}${ng(d.buyt_song)}</div></div></div></section>
 <section id="xe-dap"><div class="in">${dau(d.xe_dap,'xe-dap')}<div class="mot">${y(d.xe_dap.y)}${ng(d.xe_dap)}</div></div></section>
 <section id="tra-tien" class="xam"><div class="in">${dau(d.tra_tien,'the')}<div class="mot">${y(d.tra_tien.dong)}${ng(d.tra_tien)}</div></div></section>
-<section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Đi xa hơn thành phố</h2><p class="lead">Phà sang Vũng Tàu, tàu bay ra Côn Đảo và nên đi tháng mấy.</p><p class="nuts"><a class="nut" href="../#di-lai">Xem cách đi</a></p></div></div></section></main>
-<footer><div class="in"><h2>Mèo Siêu Quậy</h2><p>Giờ chạy và giá vé soát lại ngày ${ngay}. Dịp Tết các tuyến có thể đổi giờ.</p>${require('../../nguon/do-luong.js').ghiChu}<p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
+<section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay-vua.webp')}" width="480" height="471" alt="" loading="lazy"><div><h2>Đi xa hơn thành phố</h2><p class="lead">Phà sang Vũng Tàu, tàu bay ra Côn Đảo và nên đi tháng mấy.</p><p class="nuts"><a class="nut" href="../#di-lai">Xem cách đi</a></p></div></div></section></main>
+${khung.chan('di-lai/',{ghi:`<p>Giờ chạy và giá vé soát lại ngày ${ngay}. Dịp Tết các tuyến có thể đổi giờ.</p>`,anh:`<p>${ANH_CR}</p>`})}
 ${menu.bang('di-lai/')}
 <script src="${s('dl.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
 const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${d.soat}</lastmod></url>`,cu=/<url><loc>https:\/\/mew08398\.github\.io\/di-lai\/<\/loc>.*?<\/url>/;

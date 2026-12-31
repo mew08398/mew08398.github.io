@@ -20,6 +20,12 @@ m.addEventListener('click',e=>{
   // Cùng trang: đóng bảng trước rồi trình duyệt mới cuộn. Khung chat đang mở thì cũng thu lại
   if(a.getAttribute('href')[0]==='#'){m.close();document.dispatchEvent(new Event('menu-di'))}
 });
+// Mục lục dính ở trên (nguon/khung.js, mucLuc): đánh dấu phần đang xem và tự trượt tới mục đó
+{const ml=document.querySelector('.ml .in'),links=ml?[...ml.children]:[];if(links.length){let cu='';
+const danh=()=>{let id='';for(const l of links){const x=document.getElementById(l.hash.slice(1));if(x&&!x.hidden&&x.getBoundingClientRect().top<innerHeight*.4)id=x.id}
+  if(id===cu)return;cu=id;for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current');
+  const a=links.find(l=>l.hash==='#'+id);ml.scrollTo({left:a?a.offsetLeft-ml.clientWidth/2+a.offsetWidth/2:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+addEventListener('scroll',danh,{passive:true});danh()}}
 // Quay lại bằng nút Back từ trang khác thì bảng không còn mở
 addEventListener('pageshow',e=>{if(e.persisted&&m.open)m.close()});
 nut().forEach(x=>x.setAttribute('aria-expanded','false'));

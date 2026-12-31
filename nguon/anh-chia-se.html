@@ -1,0 +1,8 @@
+<!DOCTYPE html><!-- Khuôn ảnh chia sẻ 1200×630 (chia-se.jpg của từng trang). Mở với ?t=Dòng+lớn&s=Dòng+nhỏ&n=ảnh+nền+hoặc+mã+màu&c=màu+chữ rồi chụp đúng khổ 1200×630, lưu JPG dưới 120 KB -->
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="../style.css"><style>
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
+#k{position:relative;width:1200px;height:630px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 70px;color:#fff}
+#nen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#k.co-anh::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(75deg,#07141ce8 20%,#07141c99 52%,#07141c00 82%)}
+#k>b,#k>p,#k>img.meo,#k>small{position:relative;z-index:2}#k b{font:800 92px/1.04 Fraunces,Georgia,serif;max-width:8.6em;text-wrap:balance}#k p{margin:20px 0 0;font-size:34px;line-height:1.35;max-width:21em}#k small{margin-top:34px;font-size:26px;font-weight:700}
+#k img.meo{position:absolute;right:56px;top:50px;width:236px;rotate:7deg}</style></head><body><div id="k"><img id="nen" hidden><img class="meo" src="../anh/meo-sieu-quay-vua.webp"><b></b><p></p><small>mew08398.github.io</small></div>
+<script>const q=new URLSearchParams(location.search),k=document.querySelector('#k'),n=q.get('n')||'#0b5e3b';k.querySelector('b').textContent=q.get('t');k.querySelector('p').textContent=q.get('s');k.style.color=q.get('c')||'#fff';if(n[0]==='#')k.style.background=n;else{k.className='co-anh';const i=document.querySelector('#nen');i.src='../'+n;i.hidden=false}</script></body></html>
