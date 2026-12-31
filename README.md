@@ -254,6 +254,10 @@ Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt đ�
 - `soat` là ngày soát lại toàn bộ nguồn, chỉ đổi khi đã soát thật
 - Sửa `style.css`, `hoi-meo/` hoặc `nguon/do-luong.js` thì chạy lại cả tệp build này
 
+## Kênh mạng xã hội (`nguon/kenh.js`)
+
+Chủ trang yêu cầu (31/12/2026): dẫn từ trang du lịch về TikTok, Threads, Instagram (@mew08398) và Facebook (mew8398, không có số 0), lời mời viết sao cho người xem muốn bấm và theo dõi. Khung `#kenh` nằm sau mục Buổi tối, hàng biểu tượng ở chân trang. Lời mời chỉ nói điều kênh thật sự có. Sửa xong chạy `node nguon/build.js`, đổi chữ thì sửa cả `ngon-ngu/en-trang.js`.
+
 ## Chân trang
 
 Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn), nút và link. Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở trang công khai. Dưới tiêu đề mỗi mục chỉ viết một câu ngắn khi người xem thật sự cần. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
