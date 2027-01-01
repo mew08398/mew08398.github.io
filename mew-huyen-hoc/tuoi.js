@@ -262,7 +262,7 @@
     const q=read(person,dest);
     concerns+=Number(q.conflict)+Number(q.risk)+Number(q.hard);
     support+=Number(q.canText==='Ngũ hợp'||(!q.conflict&&[1,4].includes(q.sr.d)))+Number([1,2].includes(q.branch))+Number([1,4].includes(q.r.d));
-    notes.push((i===2?person.label+' và con · ':'')+'Can '+q.canText.replace(/^Cùng thiên can/,'trùng nhau')+' · '+q.z+' · Nạp âm '+q.r.text.replace(/^Cùng/,'cùng'));
+    notes.push((i===2?person.label+' và con · ':'')+'Thiên can · '+q.canText+'. Địa chi · '+q.z+'. Nạp âm · '+q.r.text+'.');
    }
    if(i<2){
     const match=Dao.match(+args[0],+args[1]);
@@ -295,7 +295,7 @@
    const first=rows.slice(0,3),extra=rows.slice(3),out=$('found');
    const rule=i===3?'Tính riêng Tam Tai của từng người và Kim Lâu của cô dâu.':i===4?'Đối chiếu Kim Lâu, Tam Tai và ba cung Hoang Ốc thường kiêng khi làm nhà.':
     'Mỗi quan hệ khắc của thiên can hoặc nạp âm, lục xung hay lục hại của địa chi được tính một điểm cần lưu ý. '+(i<2?'Cung phi thuộc nhóm kém thuận tính thêm một điểm. ':i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp'+(i<2?' hay cung phi thuận':'')+'.';
-   const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','')+' '+v:'').filter(Boolean).join(' · ');
+   const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','').replace('của bạn','người sinh năm')+' '+v:'').filter(Boolean).join(' · ');
    out.innerHTML='<h3>'+findModes[i][0]+'</h3><p>Đã đối chiếu '+rows.length+' năm ('+low+'–'+high+') cho '+names+'. '+(rows[0].concerns?'Tất cả lựa chọn đều có điểm cần lưu ý. Các mục ít vướng hơn được đưa lên trước.':'Ưu tiên các năm không vướng tiêu chí đang xét.')+'</p>'+
     '<div class="matches">'+first.map(item).join('')+'</div>'+
     (extra.length?'<details><summary>Xem thêm '+extra.length+' năm còn lại</summary><div class="matches">'+extra.map(item).join('')+'</div></details>':'')+
