@@ -6,6 +6,8 @@ const dateOf=iso=>new Date(iso+'T00:00:00Z');
 const move=(s,n)=>dateString(new Date(+dateOf(s)+86400000*n));
 const get=s=>lunar(...s.split('-').map(Number));
 const formatHour=h=>pad(h.from)+'h–'+pad(h.to)+'h';
+const sampleBirth={date:'1992-01-17',time:'11:00'};
+const hourIndexAt=time=>time===''?'':String(Math.floor((Number(time.slice(0,2))+1)/2)%12);
 const weekdays='Chủ nhật|Thứ hai|Thứ ba|Thứ tư|Thứ năm|Thứ sáu|Thứ bảy'.split('|');
 let clock=now(),selected=clock.iso,good=true,follow=true;
 function render(){
@@ -171,16 +173,25 @@ function result(data){
  $('reset').onclick=()=>{resetPhoto();$('birth').reset();$('xem').scrollIntoView()};
 }
 $('birth').oninput=clearResult;
-$('birth').onsubmit=e=>{
- e.preventDefault();clearResult();
+$('birth').onsubmit=e=>{e.preventDefault();showBirth()};
+function showBirth(viewYear){
+ clearResult();
  const [d,m,y]=['dd','mm','yyyy'].map(id=>$(id).value.trim());
  const s=y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<first||s>now().iso||!Number.isFinite(+dateOf(s))||Lich.dateString(dateOf(s))!==s){
   $('error').textContent='Hãy nhập ngày có thật từ 01/01/1900 đến hôm nay, với năm đủ 4 chữ số.';return}
  result(Mew.birth(s,$('bornAt').value,now().iso));
- BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value);
-};
-$('example').onclick=()=>{$('dd').value='18';$('mm').value='10';$('yyyy').value='1973';$('bornAt').value='2';$('tvSex').value='m';$('birth').requestSubmit()};
+ BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value,viewYear);
+}
+function openBirth(iso,time,year,sample){
+ choose('birth');
+ const [y,m,d]=iso.split('-');
+ $('dd').value=d;$('mm').value=m;$('yyyy').value=y;
+ $('bornAt').value=hourIndexAt(time);
+ $('tvSex').value=sample?'m':'';
+ showBirth(year);
+}
+$('example').onclick=()=>openBirth(sampleBirth.date,sampleBirth.time,undefined,true);
 $('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){
@@ -315,26 +326,40 @@ function setupAge(){
  const bars=$('ageBars');
  bars.innerHTML=groups.map(([name],i)=>'<div class="ageCol"><strong></strong><svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="100" rx="5" fill="#ffffff12"/><rect class="ageFill" width="50" rx="5"/></svg><b>'+name+'</b></div>').join('');
  const cols=[...bars.children];
- const current=get(now().iso).year, sample=1992;
- const born=$('ageDate'),today=$('ageToday');
+ const born=$('ageDate'),time=$('ageTime'),today=$('ageToday'),chart=$('ageChartLink');
+ const current=get(now().iso).year;
  born.max=now().iso;
- let base=sample,example=true;
- const setBase=y=>{
-  base=y;year.value=String(y);
-  const diff=current-y;
-  today.disabled=diff<0||diff>120;
-  age.value=String(Math.min(120,Math.max(0,diff)));
+ let base,example,offset=1;
+ const target=()=>base+Number(age.value)-offset;
+ function setYear(y){
+  age.value=String(Math.min(120,Math.max(offset,y-base+offset)));
+ }
+ function setBase(y){
+  base=y;year.value=String(y);setYear(current);
   $('monthDetail').open=false;
- };
+ }
+ function units(n){
+  const y=target();
+  offset=n;
+  age.min=String(n);
+  $('ageMu').setAttribute('aria-pressed',String(n===1));
+  $('ageZero').setAttribute('aria-pressed',String(n===0));
+  $('ageLower').textContent=String(n);
+  setYear(y);draw();
+ }
  const wave=(x,period)=>Math.sin(2*Math.PI*x/period);
  function draw(){
-  const a=Number(age.value),y=base+a;
+  const y=target(),a=y-base;
   const name=lunar(y,7,1).yearName;
-  $('ageError').textContent=Number(year.value)!==base||year.value.length!==4?'Nhập năm âm lịch từ 1899 đến '+current+'. Đang dùng năm '+base+'.':example?'Đang dùng năm sinh mẫu 1992. Thay năm để xem cho bạn.':'Sinh năm '+lunar(base,7,1).yearName+' · Mốc 0 là năm sinh âm lịch.';
-  $('ageDisplay').textContent=a+' tuổi';
+  const valid=year.value===String(base);
+  const label=(a+offset)+(offset?' tuổi mụ':' tuổi');
+  $('ageError').textContent=!valid?'Nhập năm âm lịch từ 1899 đến '+current+'. Đang dùng năm '+base+'.':
+   (example?'Mẫu · ':'Sinh năm ')+lunar(base,7,1).yearName+' '+base+(example?' · '+short(born.value)+' · '+time.value+' (giờ '+chi[+hourIndexAt(time.value)]+')':'');
+  $('ageDisplay').textContent=label;
   $('ageCaption').textContent=name+' '+y;
-  age.setAttribute('aria-valuetext',a+' tuổi, năm '+name+' '+y);
-  minus.disabled=a===0;plus.disabled=a===120;
+  age.setAttribute('aria-valuetext',label+', năm '+name+' '+y);
+  minus.disabled=a===0;plus.disabled=Number(age.value)===120;
+  today.disabled=!valid||current-base+offset>120;
   const scores=groups.map(([,fast,slow],i)=>{
    const t=a+(base-1900)*(i+2)+i*7;
    const points=Math.round(71+17*wave(t,fast)+11*wave(t+4,slow));
@@ -349,29 +374,44 @@ function setupAge(){
   const best=groups[scores.indexOf(Math.max(...scores))];
   renderYear(y,a,best,groups);
  }
+ function updateBirth(){
+  chart.disabled=true;
+  const info=$('ageDateInfo');
+  if(!born.value||born.value<first||born.value>born.max){
+   info.textContent='Chọn ngày từ 01/01/1900 đến hôm nay. Biểu đồ vẫn dùng năm '+base+'.';
+   draw();return;
+  }
+  const d=get(born.value),h=hourIndexAt(time.value);
+  if(d.year!==base||year.value!==String(base))setBase(d.year);
+  const text=short(born.value)+' → '+pad(d.day)+'/'+pad(d.month)+(d.leap?' nhuận':'')+' năm '+d.yearName+' ('+d.year+')';
+  if(h===''){
+   info.textContent=text+'. Chọn giờ để lập lá số.';
+  }else{
+   const slot=d.hours[+h],destiny=TuVi.chart(d,+h);
+   info.textContent=text+' · Giờ '+slot.name+' ('+formatHour(slot)+') · Mệnh tại '+chi[destiny.menh]+', Thân tại '+chi[destiny.than]+'.';
+   chart.disabled=false;
+  }
+  draw();
+ }
  function reset(){
-  example=true;born.value='';$('ageDateInfo').textContent='';
-  setBase(sample);age.value='35';draw();
+  example=true;born.value=sampleBirth.date;time.value=sampleBirth.time;
+  setBase(get(born.value).year);units(1);updateBirth();
  }
  minus.onclick=()=>{age.stepDown();draw()};
  plus.onclick=()=>{age.stepUp();draw()};
- today.onclick=()=>{age.value=String(current-base);draw()};
+ today.onclick=()=>{setYear(current);draw()};
+ $('ageMu').onclick=()=>units(1);
+ $('ageZero').onclick=()=>units(0);
  age.oninput=draw;
  year.oninput=()=>{
-  born.value='';$('ageDateInfo').textContent='';
-  if(/^\d{4}$/.test(year.value)&&+year.value>=1899&&+year.value<=current){
-   example=false;setBase(+year.value);
-  }
+  example=false;born.value='';time.value='';chart.disabled=true;$('ageDateInfo').textContent='';
+  if(/^\d{4}$/.test(year.value)&&+year.value>=1899&&+year.value<=current)setBase(+year.value);
   draw();
  };
- born.onchange=()=>{
-  if(!born.value||born.value<born.min||born.value>born.max){
-   $('ageDateInfo').textContent='Chọn ngày sinh từ 01/01/1900 đến hôm nay.';return;
-  }
-  const d=get(born.value);
-  example=false;setBase(d.year);
-  $('ageDateInfo').textContent=short(born.value)+' → '+d.day+'/'+d.month+(d.leap?' nhuận':'')+' năm '+d.yearName+' ('+d.year+').';
-  draw();
+ born.onchange=time.onchange=()=>{example=false;updateBirth()};
+ chart.onclick=()=>{
+  updateBirth();
+  if(!chart.disabled)openBirth(born.value,time.value,target(),example);
  };
  $('resetAge').onclick=reset;
  addEventListener('pagehide',reset);

@@ -238,14 +238,14 @@ const BanSo=(()=>{
   print('Mèo Siêu Quậy    ·    mew08398.github.io/mew-huyen-hoc    ·    Tham khảo văn hóa',1080,2640,26,'#f8f1ff',2030);
   return canvas;
  }
- function mount(out,iso,h,sex){
+ function mount(out,iso,h,sex,viewYear){
   const l=Lich.lunar(...iso.split('-').map(Number)),house=home(out,l,sex);
   if(h==='')return;
   const root=out.querySelector('.chart'),render=root.querySelector('.tv-root');
   root.after(house);
   let current=TuVi.chart(l,+h).menh,m;
-  const min=l.year,max=Math.min(2099,l.year+124);
-  const year=Math.min(max,Math.max(min,+Lich.now().iso.slice(0,4)));
+  const min=l.year,max=l.year+124;
+  const year=Math.min(max,Math.max(min,viewYear??Lich.lunar(...Lich.now().iso.split('-').map(Number)).year));
   render.innerHTML='<div class="tv-head"><div><div class="over">TỬ VI ĐẨU SỐ</div><h3>Lá số 12 cung</h3></div><div class="tv-tools"><button type="button" id="tvZoom" aria-pressed="false">Phóng to</button><button type="button" id="tvSave">Tải ảnh PNG ↓</button></div></div>'+
    '<div class="tv-years"><button type="button" aria-label="Năm trước" id="tvBack">−</button><label>Năm âm lịch<select id="tvYear">'+Array.from({length:max-min+1},(_,i)=>'<option value="'+(min+i)+'">'+(min+i)+' · '+yearName(min+i)+'</option>').join('')+'</select></label><button type="button" aria-label="Năm sau" id="tvNext">+</button></div>'+
    '<div class="tv-short"><a href="#tvAnnual">Vận năm ↓</a><a href="#palaceText">Luận từng cung ↓</a><a href="#tvHouse">Xem hướng nhà ↓</a></div><p class="tv-help">Chạm một cung để đọc. Các ô xanh nhạt là tam hợp và đối cung. Năm xem tính từ Tết âm lịch. Phóng to để xem phụ tinh và kéo ngang. Bản PNG có ngày giờ sinh, chỉ lưu khi bạn muốn.</p><div class="tv-scroll" tabindex="0" aria-label="Sơ đồ 12 cung"><div class="tv-grid"></div></div>'+

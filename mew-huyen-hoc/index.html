@@ -12,17 +12,17 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=fbfeb1b0">
+<link rel="stylesheet" href="./dem.css?v=8e0fa280">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
 <script src="./le.js?v=4" defer></script>
 <script src="./dao.js?v=5" defer></script>
 <script src="./tuvi.js?v=50e00c16" defer></script>
-<script src="./ban.js?v=9109a01e" defer></script>
+<script src="./ban.js?v=2f1afcdf" defer></script>
 <script src="./luan.js?v=f763fe25" defer></script>
 
-<script src="./mew.js?v=c5227aab" defer></script>
+<script src="./mew.js?v=9d018e85" defer></script>
 <script src="./tuoi.js?v=87b276cd" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
@@ -60,25 +60,33 @@
 <h2 id="ageHeading">Vận mệnh nhanh</h2>
 <div class="birthLine">
  <label for="ageYear">Năm sinh âm lịch</label>
- <input id="ageYear" inputmode="numeric" maxlength="4" value="1992" autocomplete="off" aria-describedby="ageError">
+ <input id="ageYear" inputmode="numeric" maxlength="4" value="1991" autocomplete="off" aria-describedby="ageError">
  <button type="button" class="link" id="ageToday">Về năm nay</button>
 </div>
 <p id="ageError" role="status"></p>
 <details id="ageSettings">
- <summary>Đổi ngày sinh dương lịch sang năm âm lịch</summary>
- <div class="ageFields"><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="ageDate" autocomplete="off"></label>
- <button type="button" class="secondary" id="resetAge">Dùng mẫu</button></div>
+ <summary>Nhập đầy đủ ngày và giờ sinh</summary>
+ <div class="ageFields">
+  <label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="ageDate" autocomplete="off"></label>
+  <label>Giờ sinh tại Việt Nam<input type="time" step="60" id="ageTime" autocomplete="off"></label>
+ </div>
  <p id="ageDateInfo" role="status"></p>
- <p>Nếu sinh trước Tết, năm sinh âm lịch có thể là năm trước. Mốc 0 là năm sinh âm lịch, mỗi Tết tăng một tuổi. Đây là số năm âm lịch đã qua, không phải tuổi mụ.</p>
+ <div class="ageActions"><button type="button" class="secondary" id="resetAge">Dùng mẫu</button>
+ <button type="button" class="primary" id="ageChartLink">Xem lá số 12 cung →</button></div>
+ <p>Ngày sinh xác định năm âm lịch. Giờ sinh dùng để lập lá số, không thay đổi điểm minh họa theo năm.</p>
 </details>
 <div class="ageCard">
+  <div class="ageUnits" role="group" aria-label="Cách tính tuổi">
+   <button type="button" id="ageMu" aria-pressed="true">Tuổi mụ</button>
+   <button type="button" id="ageZero" aria-pressed="false">Từ 0 tuổi</button>
+  </div>
   <div class="agePicker">
     <button type="button" id="ageMinus" aria-label="Giảm một tuổi">−</button>
-    <div><label for="ageSlide" id="ageDisplay">35 tuổi</label><span id="ageCaption">Kéo để đổi tuổi</span></div>
+    <div><label for="ageSlide" id="ageDisplay">Tuổi mụ</label><span id="ageCaption">Kéo để đổi tuổi</span></div>
     <button type="button" id="agePlus" aria-label="Tăng một tuổi">+</button>
   </div>
-  <input id="ageSlide" type="range" min="0" max="120" step="1" value="35" aria-label="Tuổi muốn xem" aria-describedby="ageNote" autocomplete="off">
-  <div class="ageTicks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span></div>
+  <input id="ageSlide" type="range" min="1" max="120" step="1" value="36" aria-label="Tuổi muốn xem" aria-describedby="ageNote" autocomplete="off">
+  <div class="ageTicks" aria-hidden="true"><span id="ageLower">1</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span></div>
   <div class="ageChart" role="group" aria-label="Điểm minh họa trên thang 10">
     <div class="ageAxis" aria-hidden="true"><span>10</span><span>5</span><span>0</span></div>
     <div id="ageBars"></div>
@@ -94,7 +102,7 @@
 </div>
 <details id="ageMethod">
  <summary>Cách tính tuổi và điểm</summary>
- <p>Năm xem bằng năm sinh âm lịch cộng số tuổi đã kéo. Mốc 0 ứng với năm sinh. Mỗi Tết tăng một tuổi. Tên năm, nạp âm và tháng nhuận dựa trên lịch âm Việt Nam theo UTC+7. Lịch tương lai chỉ là ước tính.</p>
+ <p>Tuổi mụ bằng năm âm lịch đang xem trừ năm sinh âm lịch, cộng 1. Chọn “Từ 0 tuổi” để đếm số năm âm lịch đã qua kể từ năm sinh. Cả hai cách đều tăng một tuổi vào Tết Nguyên đán. Tên năm, nạp âm và tháng nhuận dựa trên lịch âm Việt Nam theo UTC+7. Lịch tương lai chỉ là ước tính.</p>
  <p>Mew tạo bốn đường điểm minh họa theo chu kỳ, mỗi đường có nhịp riêng. Năm sinh xác định điểm bắt đầu, tuổi xác định vị trí trên từng đường. Các điểm này không phải phép tính Tử Vi hay dự báo tuổi thọ.</p>
  <p>Lời luận gợi mở từ biểu tượng nạp âm của năm. Các lời nhắc do Mew biên soạn, luân phiên theo tuổi và con giáp của năm xem. Với trẻ nhỏ, gợi ý dành cho gia đình. Ngày sinh chỉ xử lý trên thiết bị.</p>
 </details>
@@ -193,7 +201,7 @@
 <label>Giờ sinh <small>· tùy chọn</small><select id="bornAt"><option value="">Không rõ giờ</option></select></label>
 </div>
 <label class="tv-sex">Bảng an hạn và cung phi <small>· tùy chọn</small><select id="tvSex"><option value="">Chưa chọn</option><option value="m">Nam</option><option value="f">Nữ</option></select></label>
-<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu · Quý Sửu</button><a class="link" href="#tu-sach">Tủ sách ↗</a></div>
+<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu · Tân Mùi</button><a class="link" href="#tu-sach">Tủ sách ↗</a></div>
 </form>
 <div id="palm" hidden>
   <div class="palmHead">
@@ -242,7 +250,7 @@
 <p><a href="https://tinhban.vn/thu-vien/quanshu?chuong=57" target="_blank" rel="noopener noreferrer">Tử Vi Đẩu Số Toàn Thư · Chương 57, bản đọc Tinh Bàn ↗</a><br>Đối chiếu phép an Mệnh, Thân. Ví dụ tháng Giêng, giờ Tý cho cả hai tại Dần. Đổi sang giờ Sửu thì Mệnh lùi về Sửu, Thân tiến tới Mão.</p></details>
 <details><summary>02 · Bảng an sao và ví dụ kiểm tra</summary>
 <p>Trang theo bộ bài học của Tử Vi Đẩu Số Toàn Thư cho <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/lap-cuc" target="_blank" rel="noopener noreferrer">Cục</a>, phụ tinh nhóm <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-a" target="_blank" rel="noopener noreferrer">A</a>, <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-b" target="_blank" rel="noopener noreferrer">B</a>, <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-c" target="_blank" rel="noopener noreferrer">C</a> và <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/dinh-huong-chieu-dai-han" target="_blank" rel="noopener noreferrer">phép an hạn</a>. Mew chọn một số bộ phụ tinh thường dùng, chưa bao gồm mọi dị bản. Tứ Hóa theo can năm sinh, riêng can Tân dùng Cự Môn, Thiên Lương, Văn Khúc và Văn Xương theo thứ tự Lộc, Quyền, Khoa, Kỵ của bảng này.</p>
-<p><a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/thuc-hanh-lap-la-so" target="_blank" rel="noopener noreferrer">Đối chiếu lá số mẫu Quý Sửu ↗</a> · Bấm “Thử lá số mẫu” để lập từ ngày 18/10/1973 dương lịch. Nam, ngày 23 tháng 9 âm lịch, giờ Dần. Kiểm tra Mệnh tại Thân, Thân tại Tý, Mộc tam cục, Tử Vi tại Thân và đại hạn đầu từ 3 đến 12 tuổi mụ.</p>
+<p><a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/thuc-hanh-lap-la-so" target="_blank" rel="noopener noreferrer">Đối chiếu lá số mẫu Quý Sửu ↗</a> · Để đối chiếu, nhập ngày 18/10/1973 dương lịch. Nam, ngày 23 tháng 9 âm lịch, giờ Dần. Kiểm tra Mệnh tại Thân, Thân tại Tý, Mộc tam cục, Tử Vi tại Thân và đại hạn đầu từ 3 đến 12 tuổi mụ.</p>
 <p><a href="https://thientue.vn/sao-mieu-vuong-dac-ham-la-gi.html" target="_blank" rel="noopener noreferrer">Bảng độ sáng Thiên Tuệ ↗</a> · Tra từng chính tinh theo địa chi. Độ sáng là cách phân loại trong một trường phái, không phải thang điểm đánh giá con người.</p>
 <p>Năm xem 2027 là năm Đinh Mùi, tính từ Tết âm lịch. Để xem giai đoạn đầu năm dương lịch trước Tết, hãy chọn năm âm lịch trước đó. Đổi năm xem chỉ thay phần hạn trên lá số, không thay năm cá nhân của thần số học.</p></details>
 <details><summary>03 · Sách phong thủy và tám hướng</summary>

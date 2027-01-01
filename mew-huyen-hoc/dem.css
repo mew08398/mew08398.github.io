@@ -468,3 +468,23 @@ footer.flex{flex-wrap:wrap}
  #ageError{font-size:12px}
  #ageSettings summary{font-size:13px}
 }
+.ageUnits{display:inline-flex;background:#12102780;border-radius:24px;padding:3px;margin-bottom:15px}
+.ageUnits button{font-size:14px;color:#f1eafb;font-weight:600;border-radius:24px;min-height:40px;padding:6px 17px}
+.ageUnits button[aria-pressed=true]{background:var(--gold);color:#2a2144}
+#ageSettings .ageFields{align-items:stretch;flex-wrap:nowrap}
+#ageSettings input{min-width:0;max-width:100%}
+#ageDateInfo{font-weight:600;color:var(--purple)}
+.ageActions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#ageDisplay{font-size:clamp(26px,4vw,36px)}
+#ageError{color:var(--sub)}
+@media(max-width:520px){
+ #ageSettings .ageFields{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px}
+ #ageSettings .ageFields label{font-size:12px}
+ #ageSettings input{padding-inline:4px;font-size:15px}
+ .ageActions button{font-size:13px;padding-inline:12px}
+}
+@media(max-width:370px){
+ #ageSettings .ageFields{grid-template-columns:1fr}
+ .agePicker>div{min-width:126px}
+ #ageDisplay{font-size:23px}
+}
