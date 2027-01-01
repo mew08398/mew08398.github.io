@@ -114,3 +114,20 @@ header{font-size:14px;padding:10px 15px}header img{width:34px;height:auto}main{m
 #bulk .batch-submit{position:sticky;bottom:0;background:white;padding:12px 0 max(env(safe-area-inset-bottom),12px);border-top:1px solid var(--line)}
 #batch-save{flex:1}
 @media(max-width:640px){#club #bulk{padding:16px}#bulk .actions button{flex:auto}}
+
+#club .facet-box{margin:12px 0 14px;padding:10px 14px 14px;background:white;border-radius:18px;border:1px solid var(--line)}
+#club .facet-top,#club .facet-top b,#club .facets,#club .facets button{display:flex;align-items:center;gap:8px}
+#club .facet-top{justify-content:space-between;font-size:15px}
+#club .facet-top button{background:transparent;color:#14624c;border:0;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+#club .facet-top button:disabled{opacity:.55;text-decoration:none}
+#club .facets{flex-wrap:wrap;margin:3px 0 10px}
+#club .facets button{flex:1 1 auto;border-radius:14px;justify-content:center;padding:9px 12px}
+#club .facets button b{font-size:12px;line-height:1.6;background:var(--mint);border-radius:15px;color:var(--forest);padding:1px 7px}
+#club .facets button[aria-pressed=true] b{background:var(--gold)}
+#club .facet-box small{font-size:13px}
+#club .facet-tags{color:#14624c;font-weight:700}
+@media(max-width:520px){
+ #club .facet-box{padding:5px 9px 10px}
+ #club .facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #club .facets button{flex-direction:column;gap:4px;padding:7px 2px;font-size:13px;align-self:stretch}
+}
