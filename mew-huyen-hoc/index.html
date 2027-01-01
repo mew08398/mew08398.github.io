@@ -12,16 +12,16 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=4">
+<link rel="stylesheet" href="./dem.css?v=5">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <script src="./lich.js?v=1" defer></script>
 <script src="./le.js?v=4" defer></script>
-<script src="./dao.js?v=4" defer></script>
+<script src="./dao.js?v=5" defer></script>
 <script src="./tuvi.js?v=4" defer></script>
 <script src="./luan.js?v=4" defer></script>
 
 <script src="./mew.js?v=4" defer></script>
-<script src="./tuoi.js?v=4" defer></script>
+<script src="./tuoi.js?v=5" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 </head>
 <body>
@@ -51,7 +51,7 @@
 </div>
 </div>
 </section>
-<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#xem">Lập lá số 12 cung</a></div>
+<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#goi-y">Tìm tuổi &amp; chọn năm</a><a href="#xem">Lập lá số 12 cung</a></div>
 <section class="wrap reading" id="phong-tuc">
 <div class="over">✦ &nbsp; NẾP NHÀ VIỆT &nbsp; ✦</div>
 <h2>Phong tục &amp; Văn khấn</h2>
@@ -79,10 +79,39 @@
 <div id="convertYear" hidden><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="lookup"></label><p id="lookupResult" role="status"></p></div>
 <div class="row flex"><button class="primary" type="submit">Xem luận giải chi tiết <span>→</span></button><button type="button" class="link" id="quickDemo">Thử năm mẫu</button><button type="button" id="quickClear">Xóa</button></div>
 <p id="qError" role="alert"></p></form>
+<a class="jump" id="findFromQuick" href="#goi-y">Tìm tuổi &amp; chọn năm phù hợp →</a>
 <div id="qOut" hidden tabindex="-1"></div>
 <p class="fine">Tra cứu theo quan niệm dân gian. Tuổi không quyết định hạnh phúc, khả năng của trẻ hay thành công trong hợp tác. Năm sinh chỉ được xử lý trên thiết bị này.</p>
 </div>
 <a class="jump" href="#xem">Xem ngày sinh, chỉ tay và khuôn mặt ↓</a>
+</section>
+<section class="wrap reading" id="goi-y">
+<div class="over">✦ &nbsp; TRA CỨU THEO NHU CẦU &nbsp; ✦</div>
+<h2>Tìm tuổi &amp; chọn năm</h2>
+<p class="finderIntro">Chưa có năm cụ thể? Nhập năm sinh âm lịch để so sánh các lựa chọn và xem lý do gợi ý.</p>
+<div class="paper finder">
+<div id="findModes" role="group" aria-label="Bạn muốn tìm gì?">
+<button type="button" data-find="0">Tìm tuổi vợ</button>
+<button type="button" data-find="1">Tìm tuổi chồng</button>
+<button type="button" data-find="2">Chọn năm sinh con</button>
+<button type="button" data-find="3">Chọn năm cưới</button>
+<button type="button" data-find="4">Năm xây nhà</button>
+<button type="button" data-find="5">Tìm tuổi hợp tác</button>
+</div>
+<form id="findForm" autocomplete="off" novalidate>
+<p id="findHelp" class="brief"></p>
+<div class="findGrid">
+<label><span id="findLabel"></span><input id="findA" inputmode="numeric" maxlength="4"></label>
+<label id="otherField"><span id="otherLabel"></span><input id="findB" inputmode="numeric" maxlength="4"></label>
+<label><span id="rangeStart"></span><input id="findMin" inputmode="numeric" maxlength="4"></label>
+<label>Đến năm<input id="findMax" inputmode="numeric" maxlength="4"></label>
+</div>
+<div class="row flex"><button class="primary" type="submit">Tìm gợi ý <span>→</span></button><button class="link" type="button" id="findSample">Thử mẫu</button><button type="button" id="findClear">Xóa ô tìm</button></div>
+<p id="findError" role="alert"></p>
+</form>
+<div id="found" hidden tabindex="-1"></div>
+<p class="fine">Gợi ý theo quan niệm dân gian, chỉ để tham khảo. Hãy ưu tiên sự đồng thuận, sức khỏe, điều kiện gia đình và kế hoạch thực tế. Không trì hoãn việc chăm sóc sinh sản vì kết quả xem tuổi.</p>
+</div>
 </section>
 <section class="wrap reading" id="xem">
 <div class="over">✦ &nbsp; MEW HUYỀN HỌC &nbsp; ✦</div>

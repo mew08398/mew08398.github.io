@@ -124,7 +124,7 @@
  }
  function hide(){ $('qOut').hidden=true;$('qOut').replaceChildren();$('qError').textContent='' }
  function setup(i,prefill=true){
-  topic=i;hide();
+  openedFromList=false;topic=i;hide();
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   const [title,fields,sample]=guides[i];
   $('qTitle').textContent=title;
@@ -145,7 +145,7 @@
  }
  function show(){
    hide();
-   const [title,fields,sample,hint]=guides[topic],arr=inputs().map(f=>f.value.trim());
+   const [,fields,,hint]=guides[topic],arr=inputs().map(f=>f.value.trim());
    const family=topic===1||topic===2,plan=topic>=2&&topic<=4;
    const error=s=>{$('qError').textContent=s};
    const people=[];
@@ -185,7 +185,7 @@
      after=topic===0?marriage(...people):tension?fix(...exercises[topic]):lines('Việc có thể thử · '+exercises[topic][0],exercises[topic][1]);
    }
    const out=$('qOut');
-   out.innerHTML='<h3>'+tabs[topic].textContent.trim()+'</h3><div class="who">'+people.map(p=>'<div><small>'+p.label+' · '+p.y+'</small><b>'+p.name+'</b><span>'+p.nap+'</span></div>').join('')+'</div>'+summary+'<div class="pairs">'+text+'</div>'+after+'<p class="suggest">'+hint+'</p>'+
+   out.innerHTML=(openedFromList?'<a class="backFind" href="#found">← Quay lại danh sách gợi ý</a>':'')+'<h3>'+tabs[topic].textContent.trim()+'</h3><div class="who">'+people.map(p=>'<div><small>'+p.label+' · '+p.y+'</small><b>'+p.name+'</b><span>'+p.nap+'</span></div>').join('')+'</div>'+summary+'<div class="pairs">'+text+'</div>'+after+'<p class="suggest">'+hint+'</p>'+
     (plan?compare(parents,target,topic)+'<div class="compare"><button type="button" data-step="-1" '+(target.y<=Math.max(...parents.map(p=>p.y))+(topic===2?1:9)?'disabled':'')+'>← Năm trước</button><button type="button" data-step="1" '+(target.y>=2099?'disabled':'')+'>Năm sau →</button></div>':'');
    out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:'start'});
 
@@ -193,8 +193,8 @@
  tabs.forEach((b,i)=>b.onclick=()=>{if(i!==topic)setup(i);$('families').scrollIntoView({block:'nearest'})});
  $('qOut').onclick=e=>{const b=e.target.closest('button[data-step]');if(!b)return;const f=inputs().at(-1);f.value=+f.value+Number(b.dataset.step);refresh();show()};
  $('families').onsubmit=e=>{e.preventDefault();show()};
- $('qInputs').oninput=refresh;
- $('quickDemo').onclick=()=>{inputs().forEach((f,i)=>f.value=guides[topic][2][i]);refresh();show()};
+ $('qInputs').oninput=()=>{openedFromList=false;refresh()};
+ $('quickDemo').onclick=()=>{openedFromList=false;inputs().forEach((f,i)=>f.value=guides[topic][2][i]);refresh();show()};
  $('quickClear').onclick=()=>{setup(topic,false);inputs()[0].focus()};
  $('toggleCheck').onclick=()=>{const v=$('convertYear');v.hidden=!v.hidden;$('toggleCheck').setAttribute('aria-expanded',!v.hidden)};
  $('lookup').max=Lich.now().iso;
@@ -204,5 +204,131 @@
    const l=Lich.lunar(...iso.split('-').map(Number));
    $('lookupResult').textContent='Âm lịch '+l.day+'/'+l.month+(l.leap?' nhuận':'')+' · '+l.yearName+'. Hãy nhập năm '+l.year+' ở ô phía trên.';
  };
+ // Dùng chung tiêu chí với bản luận giải. Thứ tự chỉ là quy ước hiển thị.
+ const findModes=[
+  ['Tìm tuổi vợ','Năm sinh chồng','','vợ',0],
+  ['Tìm tuổi chồng','Năm sinh vợ','','chồng',0],
+  ['Chọn năm sinh con','Năm sinh bố','Năm sinh mẹ','con',2],
+  ['Chọn năm cưới hỏi','Năm sinh chú rể','Năm sinh cô dâu','lễ cưới',3],
+  ['Chọn năm xây nhà','Năm sinh gia chủ','','xây nhà',4],
+  ['Tìm tuổi hợp tác','Năm sinh của bạn','','đối tác',5]
+ ];
+ const lunarNow=()=>Lich.lunar(...Lich.now().iso.split('-').map(Number)).year;
+ const adultLimit=()=>lunarNow()-19;
+ let mode=0,manualRange=false,openedFromList=false;
+ const findingAge=()=>mode<2||mode===5;
+ function clearList(){
+  $('found').onclick=null;$('found').replaceChildren();$('found').hidden=true;$('findError').textContent='';
+  if(openedFromList){openedFromList=false;setup(topic,false)}
+ }
+ function defaults(){
+  const age=findingAge(),last=adultLimit(),pivot=+$('findA').value;
+  const y=pivot>=1899&&pivot<=last?pivot:Math.min(last,1991);
+  $('findMin').value=age?Math.max(1899,y-20):yearNow();
+  $('findMax').value=age?Math.min(last,y+20):Math.min(2099,yearNow()+9);
+ }
+ function chooseFind(i,values){
+  clearList();mode=i;manualRange=false;
+  const [,a,b,name]=findModes[i],age=findingAge();
+  document.querySelectorAll('[data-find]').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+  $('findLabel').textContent=a;$('otherLabel').textContent=b;$('otherField').hidden=!b;
+  $('findA').value=values?values[0]:(i===1?2007:1991);
+  $('findB').value=b?(values?values[1]:2007):'';
+  $('rangeStart').textContent=age?'Tìm từ năm sinh':'Từ năm';
+  $('findHelp').textContent=age?'Chọn khoảng năm sinh của '+name+'. Chỉ tìm tuổi người trưởng thành, tối đa năm '+adultLimit()+' vì chưa biết ngày sinh cụ thể.':
+   (i===2?'Có thể nhập một hoặc cả hai phụ huynh. ':'')+'Chọn khoảng năm âm lịch cho '+(i===2?'việc đón con':name)+'. Có thể đổi cả hai mốc để xem xa hơn.';
+  defaults();
+ }
+ function evaluateYear(i,vals,y){
+  const id=findModes[i][4],candidate=member('',y);
+  const args=i===0||i===5?[vals[0],y]:i===1?[y,vals[0]]:i===4?[vals[0],y]:[...vals,y];
+  const members=args.map((v,j)=>v?member(guides[id][1][j],+v):null).filter(Boolean);
+  let concerns=0,support=0,notes=[];
+  if(i===3||i===4){
+   for(const p of members.slice(0,-1)){
+    const {age,kl,tt,ho,bad}=terms(p,candidate),info=[];
+    if(p.label!=='Chú rể'){
+      info.push(kl?'Kim Lâu '+kl:'Không phạm Kim Lâu');
+      concerns+=Number(!!kl);
+    }
+    info.push(tt?'Tam Tai năm '+tt:'Ngoài Tam Tai');
+    concerns+=Number(!!tt);
+    if(i===4){info.push('Hoang Ốc · '+ho);concerns+=Number(bad)}
+    notes.push(p.label+' '+age+' tuổi mụ · '+info.join(' · '));
+   }
+  }else{
+   const dest=members.at(-1);
+   for(const person of members.slice(0,-1)){
+    const q=read(person,dest);
+    concerns+=Number(q.conflict)+Number(q.risk)+Number(q.hard);
+    support+=Number(q.canText==='Ngũ hợp'||(!q.conflict&&[1,4].includes(q.sr.d)))+Number([1,2].includes(q.branch))+Number([1,4].includes(q.r.d));
+    notes.push((i===2?person.label+' và con · ':'')+'Can '+q.canText.replace(/^Cùng thiên can/,'trùng nhau')+' · '+q.z+' · Nạp âm '+q.r.text.replace(/^Cùng/,'cùng'));
+   }
+   if(i<2){
+    const match=Dao.match(+args[0],+args[1]);
+    concerns+=Number(!match.good);support+=Number(match.good);
+    notes.push('Cung phi · '+match.name+(match.good?'':' (tên quẻ dân gian, không phải điềm báo)'));
+   }
+  }
+  return {y,args,notes,concerns,support,candidate,gap:Math.abs(+vals[0]-y)};
+ }
+ function search(){
+   clearList();
+   const i=mode,age=findingAge(),low=$('findMin').value.trim(),high=$('findMax').value.trim();
+   const vals=[$('findA').value.trim(),$('findB').value.trim()];
+   const error=m=>{$('findError').textContent=m};
+   const ok=(v,min,max)=>/^\d{4}$/.test(v)&&+v>=min&&+v<=max;
+   const last=adultLimit();
+   if(i===2&&!vals.some(Boolean))return error('Hãy nhập năm sinh của ít nhất một phụ huynh.');
+   for(const j of (findModes[i][2]?[0,1]:[0])){
+    if(i===2&&!vals[j])continue;
+    if(!ok(vals[j],1899,last))return error(findModes[i][j+1]+' · Nhập năm từ 1899 đến '+last+'.');
+   }
+   const min=age?1899:lunarNow(),max=age?last:2099;
+   if(!ok(low,min,max)||!ok(high,min,max))return error('Nhập đủ hai mốc năm từ '+min+' đến '+max+'.');
+   if(+low>+high)return error('Năm bắt đầu phải bằng hoặc trước năm kết thúc.');
+   const rows=[];
+   for(let y=+low;y<=+high;y++)rows.push(evaluateYear(i,vals,y));
+   rows.sort((a,b)=>a.concerns-b.concerns||b.support-a.support||(age?a.gap-b.gap:0)||a.y-b.y);
+   const item=({y,notes,candidate,concerns})=>'<button type="button" data-suggestion="'+y+'"><b>'+y+' · '+candidate.name+'</b><span>'+candidate.nap+'</span><strong class="'+(concerns?'mixed':'')+'">'+(concerns?concerns+' điểm cần lưu ý':'Không vướng mục đang xét')+'</strong>'+
+     notes.map(n=>'<span>'+n+'</span>').join('')+'<em>Xem luận giải'+(concerns?' &amp; hóa giải':'')+' →</em></button>';
+   const first=rows.slice(0,3),extra=rows.slice(3),out=$('found');
+   const rule=i===3?'Tính riêng Tam Tai của từng người và Kim Lâu của cô dâu.':i===4?'Đối chiếu Kim Lâu, Tam Tai và ba cung Hoang Ốc thường kiêng khi làm nhà.':
+    'Mỗi quan hệ khắc của thiên can hoặc nạp âm, lục xung hay lục hại của địa chi được tính một điểm cần lưu ý. '+(i<2?'Cung phi thuộc nhóm kém thuận tính thêm một điểm. ':i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp'+(i<2?' hay cung phi thuận':'')+'.';
+   const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','')+' '+v:'').filter(Boolean).join(' · ');
+   out.innerHTML='<h3>'+findModes[i][0]+'</h3><p>Đã đối chiếu '+rows.length+' năm ('+low+'–'+high+') cho '+names+'. '+(rows[0].concerns?'Tất cả lựa chọn đều có điểm cần lưu ý. Các mục ít vướng hơn được đưa lên trước.':'Ưu tiên các năm không vướng tiêu chí đang xét.')+'</p>'+
+    '<div class="matches">'+first.map(item).join('')+'</div>'+
+    (extra.length?'<details><summary>Xem thêm '+extra.length+' năm còn lại</summary><div class="matches">'+extra.map(item).join('')+'</div></details>':'')+
+    '<details><summary>Vì sao các năm này được gợi ý?</summary><p>Đây là cách sắp xếp của Mew, không phải tỷ lệ thành công. Ưu tiên ít điểm cần lưu ý. '+rule+' Nếu vẫn ngang nhau, xếp theo '+(age?'chênh lệch năm sinh gần nhất rồi năm sinh sớm hơn':'năm gần nhất trong khoảng đã chọn')+'. Nhấn từng năm để xem cách tính và gợi ý ứng xử.</p></details>';
+   out.onclick=e=>{
+    const b=e.target.closest('button[data-suggestion]');if(!b)return;
+    const row=rows.find(r=>r.y===+b.dataset.suggestion);if(!row)return;
+    setup(findModes[i][4],false);
+    inputs().forEach((field,j)=>field.value=row.args[j]);refresh();openedFromList=true;show();
+   };
+   out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:'start'});
+ }
+ $('findModes').onclick=e=>{const b=e.target.closest('[data-find]');if(!b||+b.dataset.find===mode)return;
+   const next=+b.dataset.find;
+   const both=n=>n===2||n===3;
+   chooseFind(next,both(mode)&&both(next)?[$('findA').value,$('findB').value]:undefined)};
+ $('findForm').onsubmit=e=>{e.preventDefault();search()};
+ $('findForm').oninput=e=>{
+   clearList();
+   if(e.target===$('findMin')||e.target===$('findMax'))manualRange=true;
+   if(e.target===$('findA')&&!manualRange&&findingAge()&&e.target.value.length===4)defaults();
+ };
+ $('findSample').onclick=()=>{chooseFind(mode);search()};
+ $('findClear').onclick=()=>{
+   clearList();manualRange=false;
+   for(const id of ['findA','findB','findMin','findMax'])$(id).value='';
+   $('findA').focus();
+ };
+ $('findFromQuick').onclick=()=>{
+   const v=inputs().map(f=>f.value.trim());
+   if(topic===0)chooseFind(!v[0]&&v[1]?1:0,[v[0]||v[1],'']);
+   else chooseFind(topic===1?2:topic,[v[0],topic<=3?v[1]:'']);
+ };
+ addEventListener('pagehide',()=>chooseFind(0));chooseFind(0);
  addEventListener('pagehide',()=>setup(0));setup(0);
 })();

@@ -69,10 +69,14 @@ const Dao=(()=>{
  function house(y){
   return '<details class="chapter"><summary>Phong thủy Bát Trạch · Bốn hướng theo tuổi '+y+'</summary><div class="inside"><p>Chọn dòng nam hoặc nữ theo bảng cung phi truyền thống. Sinh Khí gợi sự phát triển, Thiên Y gợi chăm sóc, Diên Niên gợi gắn bó, Phục Vị gợi sự tĩnh tâm.</p>'+office(y,false)+office(y,true)+fix('Khi phòng khó xoay hướng','Thử đổi vị trí ngồi hoặc hướng nhìn trước khi tính đến sửa nhà. Nếu xoay bàn gây chói mắt, vướng lối đi hoặc bí gió, hãy giữ cách bố trí thoải mái. Không cần mua đồ trấn trạch.')+'</div></details>';
  }
+ function match(a,b){
+  const i=map[phi(a,false)].indexOf(phi(b,true));
+  return {name:stars[i],good:i<4};
+ }
  function couple(a,b){
   const m=phi(a,false),f=phi(b,true),i=map[m].indexOf(f);
   const idea=['Cặp quẻ này gợi việc tạo cơ hội cho nhau. Chọn một dự định riêng của mỗi người và bàn xem người kia có thể hỗ trợ phần nào.','Chủ đề chính là sự chăm sóc. Cùng nói rõ khi mệt mình muốn được hỏi han hay muốn có không gian riêng.','Diên Niên gợi nghĩa bền lâu. Thống nhất một nếp sinh hoạt mà cả hai vẫn giữ được vào tuần bận nhất.','Cùng quẻ gợi sự thân thuộc. Thi thoảng đổi vai trong một việc quen để hiểu phần công sức ít thấy của người kia.','Tên quẻ gợi sự khác biệt lớn về ưu tiên. Mỗi người viết ba điều quan trọng nhất khi sống chung. Tìm một điểm cùng chọn rồi mới bàn phần khác biệt.','Khi nhiều chuyện cũ lẫn vào một cuộc tranh luận, chỉ chọn một việc để giải quyết. Hẹn giờ quay lại các việc còn lại.','Khi người thân hai bên có ý kiến trái nhau, hai người bàn riêng trước và cùng thống nhất một lời đáp.','Những hiểu lầm nhỏ thường bắt đầu từ một lời hẹn mơ hồ. Nói rõ ai làm việc gì, khi nào và báo nhau nếu có thay đổi.'][i];
   return lines('Cung phi · '+names[m]+' và '+names[f]+' gặp '+stars[i],'Theo Bát Trạch, nam '+a+' thuộc cung '+names[m]+', nữ '+b+' thuộc cung '+names[f]+'. '+(i<4?idea:'Đây là tên quy ước của một cặp quẻ. Không thể từ đó suy ra tuổi thọ, tai nạn hay chuyện chia ly.'))+(i>=4?fix(stars[i],idea):'');
  }
- return {image,relation,bridge,lead,lines,fix,couple,house,phi,map};
+ return {image,relation,bridge,lead,lines,fix,couple,house,phi,map,match};
 })();
