@@ -89,32 +89,45 @@ const Mew=(()=>{
    [['Tìm ngoại lệ cho lập luận','Chọn một giả định bạn tin chắc nhất rồi tìm một ví dụ khiến bạn có thể đổi ý.'],['Chốt lựa chọn khi còn phân vân','Viết hai phương án và điều sẽ mất khi chọn từng phương án. Chọn bước đầu có thể đảo ngược.'],['Biến ý tưởng thành việc làm','Vẽ ba nhánh cho vấn đề, đánh dấu nhánh có thể kiểm tra ngay rồi đặt một cuộc hẹn để thử.']],
    [['Giữ nếp mà không cứng nhắc','Chọn một thói quen và một phiên bản ngắn hơn cho ngày quá bận.'],['Để ý nhịp nghỉ','Quan sát ba ngày liên tiếp xem lúc nào bạn thường nhận thêm việc dù lịch đã kín. Chủ động để trống một khoảng.'],['Thử điều mới có chừng mực','Khi đổi lịch sinh hoạt, thử từng điều một để nhận ra thay đổi nào thực sự phù hợp.']]
   ];
+ const shapes=[['Ngang','Hơi cong','Cong lên'],['Ngang','Hơi dốc','Dốc xuống'],['Ôm sát','Vòng vừa','Vòng rộng']];
  function palmReport(lines){
-  const names=['Gần thẳng','Cong nhẹ','Cong rõ'];
-  const themes=['Tình cảm','Cách suy nghĩ','Nhịp sống'];
-  const sense=[
-   ['Nét thẳng gợi cách nói trực tiếp. Một lời cảm ơn cụ thể có thể dễ đón nhận hơn lời nhận xét chung.','Độ cong nhẹ gợi sự cân bằng giữa lắng nghe và bày tỏ. Sau khi nghe đối phương, hãy nói điều bạn cần bằng một câu ngắn.','Nét cong rõ gợi sức biểu đạt. Khi cảm xúc lên cao, thử gọi tên cảm xúc trước khi diễn giải ý định của người khác.'],
-   ['Nét thẳng gợi tư duy có trình tự. Trước một lựa chọn, thử tách dữ kiện, giả định và việc còn phải kiểm tra.','Độ cong nhẹ gợi khả năng nhìn từ hai phía. Hãy đặt cạnh nhau lợi ích trước mắt và điều bạn muốn giữ lâu dài.','Nét cong rõ gợi sự liên tưởng. Phác ra vài hướng đi rồi chọn một hướng đủ nhỏ để thử ngay.'],
-   ['Nét thẳng gợi nếp sinh hoạt ổn định. Một thói quen nhỏ dễ duy trì hơn một lịch trình quá chặt.','Độ cong nhẹ gợi sự điều độ. Thử giữ một khoảng nghỉ giữa hai việc cần tập trung.','Nét cong rõ gợi sự linh hoạt. Khi lịch thay đổi, hãy giữ lại một hoạt động quen thuộc giúp bạn thấy thoải mái.']
+  const [heart,head,life]=lines;
+  const titles=[
+   ['Thẳng thắn và thực tế','Rõ lời, linh hoạt trong cách nghĩ','Bộc trực và giàu ý tưởng'],
+   ['Biết lắng nghe, thích sự rõ ràng','Hài hòa giữa lý trí và cảm xúc','Tinh tế và giàu liên tưởng'],
+   ['Ấm áp và thực tế','Nhiệt thành, biết cân nhắc','Giàu cảm xúc và trí tưởng tượng']
   ];
-  const stats=[],sections=[],symbols=[],mapping=[[1,2,3],[4,7,5],[8,6,9]];
-  palm.forEach(([name,where,,ideas],i)=>{
-   const line=lines[i];
-   stats.push([name,line?names[line.shape]:'Chưa rõ']);
-   if(!line)return;
-   const j=line.shape;
-   symbols.push(mapping[i][j]);
-   sections.push('<article><h3>'+name+' · '+themes[i]+'</h3><p>'+sense[i][j]+'</p>'+
-    Dao.lines('Thử hôm nay',ideas[j]+'.')+Dao.fix(...examples[i][j])+'</article>');
+  const story=[
+   ['Bạn có thể thích nói thẳng điều mình cần và cùng nhau chốt cách làm. Một câu hỏi nhỏ trước khi góp ý sẽ giúp người nghe dễ mở lòng hơn.',
+    'Bạn có thể nói rất rõ điều mình muốn, nhưng vẫn sẵn lòng đổi cách làm khi nghe một góc nhìn mới.',
+    'Bạn có thể nảy ra cách giải quyết lạ và muốn chia sẻ ngay. Thử kể bằng một ví dụ để người nghe dễ hình dung.'],
+   ['Bạn có thể là người nghe hết câu chuyện rồi giúp mọi người gỡ từng nút thắt. Đôi khi người kể chỉ muốn được lắng nghe.',
+    'Khi có bất đồng, bạn có thể để ý cả cảm nhận của đôi bên lẫn điều cần giải quyết. Nhớ dành chỗ cho mong muốn của mình.',
+    'Bạn có thể để ý những điều người khác chưa nói ra và nghĩ ra cách quan tâm bất ngờ. Một câu hỏi sẽ giúp bạn biết mình đoán có đúng hay không.'],
+   ['Bạn có thể bày tỏ sự quan tâm bằng hành động cụ thể, từ nhớ một cuộc hẹn đến giúp ai đó hoàn thành việc khó.',
+    'Bạn có thể hào hứng trước một lời mời và vẫn muốn cân nhắc vài phương án. Hãy hẹn lúc trả lời để người kia biết bạn quan tâm.',
+    'Bạn có thể biến một cảm xúc thành câu chuyện, món quà hay ý tưởng mới. Hãy thử bắt đầu với điều khiến mình hào hứng nhất.']
+  ];
+  const rhythm=['Một nếp quen hằng ngày có thể giúp bạn giữ nhịp.','Bạn có thể thấy thoải mái khi xen kẽ lúc tập trung và lúc thảnh thơi.','Một trải nghiệm mới có thể mang lại cảm hứng cho bạn.'];
+  const readings=[
+   ['Bày tỏ trực tiếp','Lắng nghe và chia sẻ','Bộc lộ cảm xúc'],
+   ['Sắp xếp từng bước','Cân nhắc nhiều góc nhìn','Liên tưởng và sáng tạo'],
+   ['Duy trì nếp quen','Cân bằng việc và nghỉ','Đón nhận thay đổi']
+  ];
+  const themes=['Tình cảm','Cách suy nghĩ','Nhịp sống'];
+  const sections=lines.map((n,i)=>{
+   const [label,action]=examples[i][n];
+   return '<div><b class="ink'+i+'">'+palm[i][0]+' · '+shapes[i][n].toLowerCase()+'</b><h4>'+themes[i]+'</h4><p>'+readings[i][n]+'. '+palm[i][3][n]+'.</p>'+
+    '<details><summary>'+label+'</summary><p>'+action+'</p></details></div>';
   });
-  const unclear=palm.filter((_,i)=>!lines[i]).map(([name])=>name).join(', ');
-  const ideasFor=i=>traits[lines[i]?mapping[i][lines[i].shape]:symbols[0]];
-  const [symbol,character]=ideasFor(1);
-  const tips=['Hình tượng “'+symbol+'” gợi một câu hỏi. '+character.slice(character.indexOf('. ')+2),actions[symbols[0]],ideasFor(0)[2],rest[(symbols.at(-1)-1)%5],ideasFor(1)[3],['Giữ một khoảng trống trên bàn để bắt đầu việc mới.','Thử tạo một góc yên tĩnh dành cho cuộc trò chuyện cuối ngày.','Đặt một vật gợi kỷ niệm đẹp ở nơi cả nhà thường gặp nhau.'][(symbols[0]-1)%3]];
+  const think=[4,7,5][head],feeling=heart+1;
+  const tips=[
+   traits[think][1].split('. ').slice(1).join('. '),actions[feeling],traits[feeling][2],
+   rest[[2,0,3][life]],traits[think][3],
+   ['Giữ một khoảng trống trên bàn để bắt đầu việc mới.','Thử tạo một góc yên tĩnh dành cho cuộc trò chuyện cuối ngày.','Đặt một vật gợi kỷ niệm đẹp ở nơi cả nhà thường gặp nhau.'][life]
+  ];
   const more='<details class="chapter"><summary>Gợi ý thực hành theo 6 chủ đề</summary><div class="inside">'+tips.map((v,i)=>Dao.lines(subjects[i],v)).join('')+'</div></details>';
-  return {title:'Lời luận chỉ tay',subtitle:'Ước lượng được '+sections.length+'/3 đường. '+(unclear?'Chưa đủ nét để luận '+unclear+'. ':'')+'Xem vui theo biểu tượng dân gian.',
-   stats,parts:[],deep:'<a class="backFind" href="#studio">↑ Xem nét trên ảnh hoặc chụp lại</a><div class="pairs">'+sections.join('')+'</div>'+more,
-   basis:'Mew ước lượng nét tối theo vùng ảnh và độ cong. Nét có thể lệch do tư thế hoặc ánh sáng. Đường sinh đạo không cho biết sức khỏe hay tuổi thọ.'};
+  return {more,title:titles[heart][head],summary:story[heart][head]+' '+rhythm[life],sections};
  }
- return {birth,photo,subjects,palm,face,palmReport};
+ return {birth,photo,subjects,palm,face,palmReport,shapes};
 })();

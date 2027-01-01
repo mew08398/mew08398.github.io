@@ -7,12 +7,12 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><script src="/bao-ve.js?v=dcfc8ffe"></script>
 <title>Mew Huyền Học · Lịch vạn niên, tử vi và thần số học</title>
-<meta name="description" content="Tra lịch âm dương Việt Nam, giờ hoàng đạo và hắc đạo. Khám phá Can Chi, nạp âm, thần số học và xem vui qua ảnh chỉ tay hay chân dung.">
+<meta name="description" content="Tra lịch âm dương Việt Nam, giờ hoàng đạo và hắc đạo. Khám phá Can Chi, nạp âm, thần số học và xem vui qua mẫu chỉ tay, biểu đồ theo tuổi hoặc ảnh chân dung.">
 <link rel="canonical" href="https://mew08398.github.io/mew-huyen-hoc/"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=efb06741">
+<link rel="stylesheet" href="./dem.css?v=fbfeb1b0">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
@@ -20,9 +20,9 @@
 <script src="./dao.js?v=5" defer></script>
 <script src="./tuvi.js?v=50e00c16" defer></script>
 <script src="./ban.js?v=9109a01e" defer></script>
-<script src="./luan.js?v=a67b5af9" defer></script>
+<script src="./luan.js?v=f763fe25" defer></script>
 
-<script src="./mew.js?v=08aa0b50" defer></script>
+<script src="./mew.js?v=c5227aab" defer></script>
 <script src="./tuoi.js?v=87b276cd" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
@@ -54,7 +54,51 @@
 </div>
 </div>
 </section>
-<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#goi-y">Tìm tuổi &amp; chọn năm</a><a href="#xem">Lá số Tử Vi chuyên sâu</a></div>
+<div class="shortcuts wrap"><a href="#van-menh">Vận mệnh nhanh</a><a href="#chi-tay">Chọn mẫu chỉ tay</a><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#goi-y">Tìm tuổi &amp; chọn năm</a><a href="#xem">Lá số Tử Vi chuyên sâu</a></div>
+<section id="van-menh" class="wrap reading" aria-labelledby="ageHeading">
+<div class="over">✦ &nbsp; HÀNH TRÌNH 0 – 120 TUỔI &nbsp; ✦</div>
+<h2 id="ageHeading">Vận mệnh nhanh</h2>
+<div class="birthLine">
+ <label for="ageYear">Năm sinh âm lịch</label>
+ <input id="ageYear" inputmode="numeric" maxlength="4" value="1992" autocomplete="off" aria-describedby="ageError">
+ <button type="button" class="link" id="ageToday">Về năm nay</button>
+</div>
+<p id="ageError" role="status"></p>
+<details id="ageSettings">
+ <summary>Đổi ngày sinh dương lịch sang năm âm lịch</summary>
+ <div class="ageFields"><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="ageDate" autocomplete="off"></label>
+ <button type="button" class="secondary" id="resetAge">Dùng mẫu</button></div>
+ <p id="ageDateInfo" role="status"></p>
+ <p>Nếu sinh trước Tết, năm sinh âm lịch có thể là năm trước. Mốc 0 là năm sinh âm lịch, mỗi Tết tăng một tuổi. Đây là số năm âm lịch đã qua, không phải tuổi mụ.</p>
+</details>
+<div class="ageCard">
+  <div class="agePicker">
+    <button type="button" id="ageMinus" aria-label="Giảm một tuổi">−</button>
+    <div><label for="ageSlide" id="ageDisplay">35 tuổi</label><span id="ageCaption">Kéo để đổi tuổi</span></div>
+    <button type="button" id="agePlus" aria-label="Tăng một tuổi">+</button>
+  </div>
+  <input id="ageSlide" type="range" min="0" max="120" step="1" value="35" aria-label="Tuổi muốn xem" aria-describedby="ageNote" autocomplete="off">
+  <div class="ageTicks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span></div>
+  <div class="ageChart" role="group" aria-label="Điểm minh họa trên thang 10">
+    <div class="ageAxis" aria-hidden="true"><span>10</span><span>5</span><span>0</span></div>
+    <div id="ageBars"></div>
+  </div>
+  <div id="ageReflection"></div>
+  <p id="ageNote">Thang 10 · Xem vui, không dùng để đánh giá sức khỏe hay dự báo tài chính.</p>
+</div>
+<div class="yearPanel">
+ <h3 id="monthHeading"></h3><p id="yearRange"></p>
+ <ul id="firstMonths" class="monthCards"></ul>
+ <details id="monthDetail"><summary><span id="moreMonths"></span><span>Thu gọn lịch tháng</span></summary>
+ <ul id="laterMonths" class="monthCards"></ul></details>
+</div>
+<details id="ageMethod">
+ <summary>Cách tính tuổi và điểm</summary>
+ <p>Năm xem bằng năm sinh âm lịch cộng số tuổi đã kéo. Mốc 0 ứng với năm sinh. Mỗi Tết tăng một tuổi. Tên năm, nạp âm và tháng nhuận dựa trên lịch âm Việt Nam theo UTC+7. Lịch tương lai chỉ là ước tính.</p>
+ <p>Mew tạo bốn đường điểm minh họa theo chu kỳ, mỗi đường có nhịp riêng. Năm sinh xác định điểm bắt đầu, tuổi xác định vị trí trên từng đường. Các điểm này không phải phép tính Tử Vi hay dự báo tuổi thọ.</p>
+ <p>Lời luận gợi mở từ biểu tượng nạp âm của năm. Các lời nhắc do Mew biên soạn, luân phiên theo tuổi và con giáp của năm xem. Với trẻ nhỏ, gợi ý dành cho gia đình. Ngày sinh chỉ xử lý trên thiết bị.</p>
+</details>
+</section>
 <section class="wrap reading" id="phong-tuc">
 <div class="over">✦ &nbsp; NẾP NHÀ VIỆT &nbsp; ✦</div>
 <h2>Phong tục &amp; Văn khấn</h2>
@@ -135,7 +179,7 @@
 <h2>Tử Vi &amp; phong thủy</h2>
 <div class="tabs" role="group" aria-label="Cách xem">
 <button data-mode="birth" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m4 15 4-9 9 6 3-8M7 17l10-5M6 4l2-2 2 2-2 2zM2 17l2-2 2 2-2 2zm13-5 2-2 2 2-2 2zM11 16v6m-3-3h6"/></svg>Ngày sinh</button>
-<button id="chi-tay" data-mode="palm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21 3 12q-1-3 2-2l3 4V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 4-3 7H9zM8 14q5 0 5 5m-2-6 6 1"/></svg>Chỉ tay</button>
+<button id="chi-tay" aria-controls="palm" data-mode="palm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21 3 12q-1-3 2-2l3 4V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 4-3 7H9zM8 14q5 0 5 5m-2-6 6 1"/></svg>Chỉ tay</button>
 <button data-mode="face" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 9v2m8-2v2m-7 4q3 3 6 0"/></svg>Khuôn mặt</button>
 </div>
 <div class="paper">
@@ -151,6 +195,25 @@
 <label class="tv-sex">Bảng an hạn và cung phi <small>· tùy chọn</small><select id="tvSex"><option value="">Chưa chọn</option><option value="m">Nam</option><option value="f">Nữ</option></select></label>
 <div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu · Quý Sửu</button><a class="link" href="#tu-sach">Tủ sách ↗</a></div>
 </form>
+<div id="palm" hidden>
+  <div class="palmHead">
+    <h3 id="palmTitle" tabindex="-1"></h3>
+    <button class="flipHand" type="button" id="flipHand" aria-pressed="false" aria-label="Lật hình bàn tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M8 5v14H2zM16 5v14h6z"/></svg>Lật hình</button>
+  </div>
+  <div id="palmGallery">
+    <p class="brief">Ngửa bàn tay, hướng các ngón lên trên. Chạm vào hình gần giống nhất để xem lời luận ngay.</p>
+    <div class="palmKey"><b>Tâm đạo</b><b>Trí đạo</b><b>Sinh đạo</b></div>
+    <div id="palmOptions" class="palmGrid"></div>
+    <button class="secondary" id="composeHand" type="button">Tự ghép 3 đường →</button>
+  </div>
+  <div id="palmEdit" hidden>
+    <p class="brief">Chọn dáng từng đường. Hình bàn tay sẽ thay đổi theo lựa chọn của bạn.</p>
+    <div class="palmLayout"><div id="handPreview"></div><div id="lineOptions"></div></div>
+    <div class="palmActions"><button id="showHand" type="button" class="primary">Xem luận giải →</button><button type="button" class="link" id="cancelHand">Về 6 mẫu</button></div>
+  </div>
+  <div id="palmReading" hidden></div>
+  <p class="fine">Xem vui theo hình mẫu, không cần chụp ảnh.</p>
+</div>
 <div id="photos" hidden>
 <h3 id="photoTitle"></h3><p class="brief" id="photoDesc"></p>
 <div class="upload flex">
@@ -164,15 +227,10 @@
 <label id="focusLabel" for="focus"></label><select id="focus"></select><p id="cue"></p>
 <button class="primary" id="interpret">Xem lời luận <span>→</span></button>
 </div>
-<div id="palmAuto" hidden>
-<h3 id="palmStatus" role="status"></h3><div id="palmKey"></div>
-<p class="fine">Mew ước lượng theo vị trí và độ cong của nét tối. Bóng đổ hoặc nền ảnh có thể làm lệch nét.</p>
-<button type="button" id="retake" class="secondary">Chụp lại</button>
-</div>
 </div>
 </div>
 <p id="error" role="alert"></p>
-<p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Ảnh và ngày sinh chỉ xử lý trên máy. Trang không tải lên hay lưu lại sau khi đóng.</p>
+<p id="photoPrivacy" class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Ảnh và ngày sinh chỉ xử lý trên máy. Trang không tải lên hay lưu lại sau khi đóng.</p>
 </div>
 <div id="out" hidden tabindex="-1"></div>
 <p class="notice">Lời luận mang tính văn hóa và giải trí. Ngày sinh, chỉ tay và khuôn mặt không xác định tính cách, bệnh tật, tuổi thọ hay kết quả tài chính.</p>
@@ -196,7 +254,7 @@
 <p>Lịch áp dụng quy tắc âm lịch Việt Nam với múi giờ cố định UTC+7 trong giai đoạn 1900–2099, kể cả khi tra ngày sinh. Ngày sóc và kinh độ Mặt Trời được tính gần đúng. Một số ngày trong lịch sử hoặc sát thời điểm chuyển tháng có thể lệch so với lịch từng địa phương. Năm tuổi chuyển vào Tết âm lịch.</p>
 <p>Ngày hoàng đạo, hắc đạo dựa vào chi của ngày và tháng âm. Tháng nhuận dùng cùng quy tắc với tháng thường. Sáu giờ tốt và sáu giờ xấu dựa vào địa chi ngày. Từ 23h, ô giờ hiện tại dùng giờ Tý của ngày kế tiếp. Cách gọi giữa các ấn phẩm có thể khác nhau.</p>
 <p>Lá số dùng ngày dân sự đã nhập, kể cả lúc 23 giờ. Tháng nhuận dùng cùng số tháng. Giờ sinh tính theo khung giờ Việt Nam. Có trường phái quy đổi khác. Số chủ đạo cộng các chữ số ngày, tháng, năm sinh dương lịch và rút gọn, giữ 11, 22, 33. Năm cá nhân cộng ngày, tháng sinh với năm dương lịch hiện tại rồi rút gọn còn một chữ số.</p>
-<p>Mew dò các nét tối liền nhau ở giữa ảnh và ước lượng độ cong. Vị trí của nét chỉ gợi ý tên đường theo cách đặt tay được hướng dẫn. Trang không xác minh ảnh có phải là bàn tay hay không. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
+<p>Mục chỉ tay dùng hình minh họa ba đường chính. Bạn chọn mẫu gần giống hoặc ghép từng đường. Lời luận dựa trên lựa chọn của bạn. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
 <p>Xem nhanh dùng năm âm lịch, đối chiếu ngũ hợp thiên can, lục hợp, cùng nhóm tam hợp, lục xung, lục hại và hành nạp âm. Tuổi mụ bằng năm xem trừ năm sinh âm lịch rồi cộng một. Theo cách tính ở đây, Kim Lâu ứng với tuổi mụ chia 9 dư 1, 3, 6, 8. Tam Tai dựa trên nhóm địa chi. Kết quả không dùng để quyết định kết hôn, sinh con hay đầu tư.</p>
 <p>Bát Trạch dùng năm âm lịch, nam lấy 2 trừ năm sinh, nữ lấy năm sinh cộng 4 rồi quy về 1–9 theo số dư khi chia 9, dư 0 lấy 9. Số 5 quy về Khôn cho nam, Cấn cho nữ. Hoang Ốc lần lượt khởi tại Nhất Cát cho 10 tuổi, Nhì Nghi cho 20 tuổi và tiếp tục theo vòng sáu cung, rồi đếm tiến phần tuổi lẻ.</p>
 <p>Quy tắc lập bảng và phong tục được đối chiếu với các tài liệu dưới đây. Phần diễn giải, gợi ý giờ làm lễ, lời khấn và cách hóa giải do Mew biên soạn để tham khảo. Không có bảo đảm đổi vận. Không cần mua vật phẩm hoặc trả phí giải hạn.</p>

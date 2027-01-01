@@ -62,18 +62,97 @@ const canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 const clearResult=()=>{$('out').hidden=true;$('out').replaceChildren();$('error').textContent=''};
 function resetPhoto(){
  version++;picture?.close?.();picture=null;canvas.width=canvas.height=1;
- $('camera').value=$('file').value='';$('studio').hidden=true;$('palmKey').replaceChildren();$('palmStatus').textContent='';clearResult();
+ $('camera').value=$('file').value='';$('studio').hidden=true;clearResult();
 }
+// Mỗi mẫu gồm ba chỉ số theo thứ tự Tâm đạo, Trí đạo, Sinh đạo.
+// Cùng một bộ nét cho hình chọn nhanh, hình chỉnh tay và kết quả.
+const samples=[
+ [[0,0,0],'Hai nét thẳng'],[[1,1,1],'Cong nhẹ'],[[2,2,2],'Cong rõ'],
+ [[2,0,1],'Tâm đạo cong'],[[0,2,1],'Trí đạo dốc'],[[1,0,2],'Sinh đạo rộng']
+];
+const strokes=[
+ ['M69 99 L145 95','M63 88 Q98 109 144 95','M57 71 Q78 116 144 95'],
+ ['M47 109 L140 113','M47 109 Q98 110 137 132','M47 109 Q100 113 124 155'],
+ ['M46 115 Q72 139 66 180','M46 115 Q94 130 86 185','M46 115 C91 121 116 157 99 188']
+];
+function hand(lines){
+ return '<svg class="handDrawing" viewBox="0 0 164 208" aria-hidden="true" focusable="false">'+
+ '<path fill="#fff0da" stroke="#946349" stroke-width="2" stroke-linejoin="round" d="M65 202 C64 181 42 179 30 151 L7 112 C-1 96 14 91 25 104 L40 120 Q45 124 43 108 L36 34 C34 16 53 14 56 31 L64 75 Q66 79 67 74 L65 16 C65 1 85 0 86 16 L90 72 Q92 77 94 72 L98 26 C99 10 119 13 118 30 L116 81 Q118 85 120 80 L129 50 C133 36 150 39 148 55 L148 108 C148 152 136 165 128 180 Q123 189 125 202 Q96 208 65 202Z"/>'+
+ '<path fill="#eab68a" opacity=".35" d="M8 102Q8 103 33 137 Q52 172 75 180 L75 202L66 201C64 181 42 179 30 151L8 112Q5 105 8 102M146 82Q145 142 119 172L113 203L124 201Q123 189 127 180C136 165 148 152 147 107Z"/>'+
+ '<g fill="none" stroke-linecap="round"><path stroke="#d09878" stroke-width="1.6" d="M45 52l9-1m19-9h9m19 8 9 1m23 17 8 1M23 121l6-4M71 191q22 5 44 0"/>'+
+ lines.map((n,i)=>'<path class="stroke'+i+'" stroke-width="5.2" d="'+strokes[i][n]+'"/>').join('')+'</g></svg>';
+}
+let handLines=[1,1,1];
+const palmBox=$('palm'),gallery=$('palmGallery'),editor=$('palmEdit'),reading=$('palmReading');
+function palmView(view,focus=true){
+ const title=$('palmTitle');
+ title.textContent=view===gallery?'Chọn mẫu chỉ tay':view===editor?'Ghép 3 đường chỉ tay':'Lời luận chỉ tay';
+ for(const panel of [gallery,editor,reading])panel.hidden=panel!==view;
+ if(view!==reading)reading.replaceChildren();
+ if(focus){title.focus({preventScroll:true});palmBox.scrollIntoView({block:'start'})}
+}
+function startHand(focus=false){
+ handLines=[1,1,1];
+ palmView(gallery,focus);
+}
+$('flipHand').onclick=()=>{
+ const flipped=palmBox.classList.toggle('mirror');
+ $('flipHand').setAttribute('aria-pressed',String(flipped));
+};
+function describeHand(lines){
+ return lines.map((n,i)=>Mew.palm[i][0]+' '+Mew.shapes[i][n].toLowerCase()).join(', ');
+}
+function showHand(){
+ const data=Mew.palmReport(handLines);
+ const match=samples.findIndex(([values])=>values.every((x,i)=>x===handLines[i]));
+ reading.innerHTML='<div class="handSummary">'+hand(handLines)+'<div><small>'+
+  (match<0?'MẪU TỰ GHÉP':'MẪU 0'+(match+1))+' · XEM VUI</small><h4>'+data.title+'</h4><p>'+data.summary+'</p></div></div>'+
+  '<div class="palmActions"><button type="button" class="secondary" id="otherHand">← Chọn mẫu khác</button><button type="button" class="link" id="editHand">Chỉnh từng đường</button></div>'+
+  '<div class="handNotes">'+data.sections.join('')+'</div>'+data.more+
+  '<button type="button" class="link" id="againHand">↑ Xem lại 6 mẫu</button>';
+ $('otherHand').onclick=$('againHand').onclick=()=>startHand(true);
+ $('editHand').onclick=editHand;
+ palmView(reading);
+}
+function refreshHand(){
+ $('handPreview').innerHTML=hand(handLines);
+ for(const b of $('lineOptions').querySelectorAll('button')){
+  b.setAttribute('aria-pressed',String(handLines[+b.dataset.line]===+b.dataset.shape));
+ }
+}
+function editHand(){refreshHand();palmView(editor)}
+function buildHands(){
+ $('palmOptions').innerHTML=samples.map(([lines,label],i)=>
+  '<button type="button" data-sample="'+i+'" aria-label="Mẫu '+(i+1)+', '+describeHand(lines)+'"><span>0'+(i+1)+'</span>'+hand(lines)+'<strong>'+label+'</strong></button>').join('');
+ $('palmOptions').onclick=e=>{
+  const b=e.target.closest('button[data-sample]');
+  if(!b)return;
+  handLines=samples[+b.dataset.sample][0].slice();
+  showHand();
+ };
+ $('lineOptions').innerHTML=Mew.palm.map(([name,where],i)=>
+  '<div role="group" aria-label="'+name+'"><b class="ink'+i+'">'+name+'</b> <small>'+where+'</small><div>'+
+  Mew.shapes[i].map((shape,n)=>'<button type="button" data-line="'+i+'" data-shape="'+n+'">'+shape+'</button>').join('')+'</div></div>').join('');
+ $('lineOptions').onclick=e=>{
+  const b=e.target.closest('button[data-line]');
+  if(!b)return;
+  handLines[+b.dataset.line]=+b.dataset.shape;refreshHand();
+ };
+ $('composeHand').onclick=editHand;
+ $('showHand').onclick=showHand;
+ $('cancelHand').onclick=()=>startHand(true);
+}
+buildHands();
 function choose(m){
  if(m===mode)return;
  resetPhoto();mode=m;buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
- $('birth').hidden=m!=='birth';$('photos').hidden=m==='birth';if(m==='birth')return;
- const palm=mode==='palm';
- $('photoTitle').textContent=palm?'Xem đường chỉ tay':'Tướng số qua chân dung';
- $('photoDesc').textContent=palm?'Chụp là xem ngay. Đặt lòng bàn tay ở giữa, gần kín chiều ngang ảnh, cổ tay bên dưới và ngón tay hướng lên. Dùng ánh sáng đều để nét tay hiện rõ.':'Chụp chân dung rồi chọn vầng trán, ánh mắt hoặc nụ cười. Mew ghép chủ đề với sắc màu của cả ảnh để gợi chuyện, không suy đoán con người qua đường nét.';
- $('camera').setAttribute('capture',palm?'environment':'user');
- $('faceControls').hidden=palm;$('palmAuto').hidden=!palm;
- if(palm)return;
+ $('birth').hidden=m!=='birth';$('photos').hidden=m!=='face';
+ palmBox.hidden=m!=='palm';$('photoPrivacy').hidden=m==='palm';
+ if(m==='palm'){startHand();return}
+ if(m==='birth')return;
+ $('photoTitle').textContent='Tướng số qua chân dung';
+ $('photoDesc').textContent='Chụp chân dung rồi chọn vầng trán, ánh mắt hoặc nụ cười. Mew ghép chủ đề với sắc màu của cả ảnh để gợi chuyện, không suy đoán con người qua đường nét.';
+ $('camera').setAttribute('capture','user');
  $('focusLabel').textContent='Chọn nét muốn tìm hiểu';
  $('focus').replaceChildren();Mew.face.forEach(([name],i)=>$('focus').add(new Option(name,i)));
  cue();
@@ -81,6 +160,7 @@ function choose(m){
 buttons.forEach(b=>b.onclick=()=>choose(b.dataset.mode));
 function palmLink(){if(globalThis.location?.hash==='#chi-tay')choose('palm')}
 addEventListener('hashchange',palmLink);palmLink();
+document.querySelector('a[href="#chi-tay"]').onclick=()=>choose('palm');
 function result(data){
  const el=$('out');
  el.innerHTML='<div class="over">✦ &nbsp; GÓC CHIÊM NGHIỆM &nbsp; ✦</div><h2>'+data.title+'</h2><p>'+data.subtitle+'</p>'+
@@ -101,7 +181,7 @@ $('birth').onsubmit=e=>{
  BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value);
 };
 $('example').onclick=()=>{$('dd').value='18';$('mm').value='10';$('yyyy').value='1973';$('bornAt').value='2';$('tvSex').value='m';$('birth').requestSubmit()};
-$('snap').onclick=$('retake').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
+$('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){
  const {width:w,height:h}=canvas,px=ctx.getImageData(0,0,w,h).data;
@@ -114,104 +194,6 @@ function palette(){
   votes[n]+=1+(hi-lo)/80;
  }
  return votes.indexOf(Math.max(...votes));
-}
-// Ước lượng vệt tối trong vùng lòng bàn tay đặt giữa ảnh, không xác định danh tính.
-function palmTraces({data},w,h){
- const side=Math.min(w,h),n=180,step=side/n,ox=(w-side)/2,oy=(h-side)/2;
- if(side<180||data.length!==4*w*h)return [];
- const grey=new Float32Array(n*n);
- let light=0,usable=0,noise=0,edges=0;
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-   const left=Math.floor(ox+x*step),top=Math.floor(oy+y*step);
-   const right=Math.floor(ox+(x+1)*step),bottom=Math.floor(oy+(y+1)*step);
-   let sum=0;
-   for(let j=top;j<bottom;j++)for(let i=left;i<right;i++){
-     const k=4*(j*w+i);
-     if(data[k+3]>200)sum+=.299*data[k]+.587*data[k+1]+.114*data[k+2];
-   }
-   const k=x+y*n,v=grey[k]=sum/((right-left)*(bottom-top));
-   if(x>42&&x<138&&y>42&&y<138){
-     light+=v;usable+=v>22&&v<246?1:0;
-     noise+=Math.abs(v-grey[k-1]-grey[k-n]+grey[k-n-1]);
-     edges+=Math.abs(v-grey[k-1])+Math.abs(v-grey[k-n]);
-   }
- }
- const area=95*95;
- if(usable<.72*area||light/area<34||light/area>237||edges/area>42||noise/area>14)return [];
- // Tìm nét tối hơn cả hai bên ở hai độ rộng khác nhau.
- const threshold=Math.max(4,noise/area*1.7);
- function valleys(stride){
-   const scores=new Float32Array(n*n);
-   for(let y=6;y<n-6;y++)for(let x=6;x<n-6;x++){
-     const k=x+y*n;
-     let best=0;
-     for(const r of [2,4]){
-       const a=(grey[k-r*stride]+grey[k-(r+1)*stride])/2-grey[k];
-       const b=(grey[k+r*stride]+grey[k+(r+1)*stride])/2-grey[k];
-       best=Math.max(best,Math.min(a,b));
-     }
-     scores[k]=best<threshold?0:Math.min(24,best);
-   }
-   return scores;
- }
- const across=valleys(n),down=valleys(1);
- // Nối các vệt liên tục bằng cung parabol. Chỉ giữ cung có nét ở cả ba đoạn.
- function trace(vertical,start,end,low,high){
-   const signal=vertical?down:across;
-   let best=null,record=0;
-   for(let mid=low;mid<=high;mid+=2)for(let slope=-28;slope<=28;slope+=4)for(let bend=-22;bend<=22;bend+=2){
-     if(mid-bend-Math.abs(slope)<17||mid-bend+Math.abs(slope)>163)continue;
-     let sum=0,hits=0,run=0,maxMiss=0;
-     for(let j=0;j<30;j++){
-       const u=j/29,t=u*2-1;
-       const a=Math.round(start+(end-start)*u),b=Math.round(mid+slope*t-bend*t*t);
-       const k=vertical?b+a*n:a+b*n,d=vertical?1:n;
-       const score=Math.max(signal[k],.88*signal[k-d],.88*signal[k+d],.65*signal[k-2*d],.65*signal[k+2*d]);
-       sum+=score;
-       if(score>=threshold*.8){hits++;run=0}else{run++;maxMiss=Math.max(maxMiss,run)}
-     }
-     if(hits<18||maxMiss>7||sum<165)continue;
-     const score=sum+hits*5-maxMiss*3-Math.abs(bend)*.4;
-     if(score<=record)continue;
-     record=score;
-     const path=Array.from({length:30},(_,j)=>{
-       const t=2*j/29-1,a=start+(end-start)*j/29,b=mid+slope*t-bend*t*t;
-       return [ox+(vertical?b:a)*step,oy+(vertical?a:b)*step];
-     });
-     const curve=Math.abs(bend)/Math.hypot(end-start,2*slope);
-     best={mid,path,score,shape:curve<.065?0:curve<.19?1:2};
-   }
-   return best;
- }
- const top=trace(false,45,135,43,78),middle=trace(false,45,135,82,113);
- const life=trace(true,77,148,49,131);
- const lines=[top,middle,life];
- if(top&&middle&&(middle.mid-top.mid<15||top.path.filter((p,i)=>p[1]+7*step>=middle.path[i][1]).length>=10)){
-   lines[top.score>=middle.score?1:0]=null;
- }
- return lines;
-}
-function markTraces(lines){
- const colors=['#ffe086','#93ffdf','#efc5ff'],side=Math.min(canvas.width,canvas.height);
- lines.forEach((line,i)=>{
-   if(!line)return;
-   ctx.beginPath();
-   line.path.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));
-   ctx.lineWidth=side/110;ctx.strokeStyle='#291a42';ctx.stroke();
-   ctx.lineWidth=side/180;ctx.strokeStyle=colors[i];ctx.stroke();
- });
-}
-function readPalm(){
- const lines=palmTraces(ctx.getImageData(0,0,canvas.width,canvas.height),canvas.width,canvas.height);
- const total=lines.filter(Boolean).length;
- $('palmStatus').textContent=total?'Các nét ước lượng trên ảnh':'Chưa thấy nếp tay đủ rõ';
- $('palmKey').innerHTML=Mew.palm.map(([name],i)=>'<span class="trace'+i+'">'+name+' · '+(lines[i]?['Gần thẳng','Cong nhẹ','Cong rõ'][lines[i].shape]:'Chưa rõ')+'</span>').join('');
- if(!total){
-   $('error').textContent='Hãy chụp gần hơn để lòng bàn tay nằm giữa và gần kín chiều ngang ảnh. Đặt cổ tay bên dưới, hướng các ngón lên trên, giữ máy ổn định và tránh bóng đổ.';
-   $('studio').scrollIntoView({block:'start'});return;
- }
- markTraces(lines);
- result(Mew.palmReport(lines));
 }
 function cue(){
  clearResult();
@@ -236,17 +218,165 @@ $('file').onchange=$('camera').onchange=async e=>{
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(pic,0,0,canvas.width,canvas.height);
   $('studio').hidden=false;
-  if(mode==='palm'){
-    $('error').textContent='Đang dò nét trên máy…';
-    await new Promise(resolve=>setTimeout(resolve,20));
-    if(version!==token)return;
-    readPalm();return;
-  }
   tone=palette();cue();$('studio').scrollIntoView({block:'nearest'});
  }catch{if(token===version){resetPhoto();$('error').textContent='Không đọc được ảnh. Hãy dùng ảnh JPEG hoặc PNG rõ nét, không quá dài hoặc quá lớn.'}}
 };
 $('interpret').onclick=()=>{
  if(picture&&mode==='face')result(Mew.photo(+$('focus').value,tone));
 };
-addEventListener('pagehide',()=>{resetPhoto();$('birth').reset()});
+// Tìm mùng một kế tiếp bằng cách tiến 30 ngày rồi lùi về đầu tháng.
+// Một tháng âm lịch có 29 hoặc 30 ngày, bao gồm cả tháng nhuận.
+function monthsOf(y){
+ const date=new Date(Date.UTC(y,0,20));
+ const read=()=>lunar(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate());
+ const advance=n=>date.setUTCDate(date.getUTCDate()+n);
+ advance(1-read().day);
+ const months=[];
+ for(let i=0;i<17;i++){
+  const l=read();
+  if(l.year>y)break;
+  if(l.year===y)months.push({...l,start:dateString(date)});
+  advance(30);
+  advance(1-read().day);
+  if(l.year===y)months.at(-1).end=move(dateString(date),-1);
+ }
+ return months;
+}
+const monthlyNotes=[
+ [
+  'Giữ một khoảng nghỉ sau những ngày bận rộn.',
+  'Kiểm tra các khoản tự động gia hạn trước khi trả phí.',
+  'Nếu tin nhắn dễ gây hiểu lầm, hãy hẹn nói chuyện trực tiếp.',
+  'Thống nhất lịch thăm hỏi trước khi nhận thêm lời mời.',
+  'Dành một buổi cho hoạt động ngoài trời bạn yêu thích.',
+  'Trước khi mua món đồ lớn, tính cả chi phí sử dụng về sau.',
+  'Đừng vội suy đoán khi người kia trả lời chậm.',
+  'Hỏi người thân xem việc nhà nào cần được chia sẻ.',
+  'Để ý những hôm làm việc muộn khiến bạn bỏ mất giờ nghỉ.',
+  'Đọc kỹ điều khoản và ngày đến hạn trước khi ký cam kết.',
+  'Nói rõ điều bạn mong đợi thay vì chờ người khác tự hiểu.',
+  'Chọn một buổi cả nhà có thể trò chuyện mà không bị điện thoại làm phiền.'
+ ],[
+  'Sắp xếp giờ vui chơi xen kẽ thời gian học.',
+  'Phân biệt món đồ đang cần với món chỉ muốn thử.',
+  'Nếu bạn bè hiểu lầm, hãy kể lại sự việc bằng lời của mình.',
+  'Thống nhất với người thân một việc nhà vừa sức.',
+  'Tìm trò vận động bạn thích để chơi cùng bạn bè.',
+  'Hỏi người lớn trước khi mua hàng trong trò chơi.',
+  'Tôn trọng khi một người bạn nói rằng họ cần yên tĩnh.',
+  'Kể cho gia đình nghe điều khiến bạn băn khoăn ở trường.',
+  'Để dành thời gian thư giãn sau một ngày bận rộn.',
+  'Đặt một mục tiêu tiết kiệm nhỏ và ghi lại tiến độ.',
+  'Nếu bị trêu chọc, hãy tìm một người lớn mà bạn tin cậy.',
+  'Rủ người thân cùng thực hiện một sở thích của bạn.'
+ ],[
+  'Để ý dấu hiệu bé đã mệt khi đi chơi xa.',
+  'Xem lại đồ dùng còn phù hợp trước khi mua thêm cho bé.',
+  'Dành thời gian đáp lại âm thanh và cử chỉ của bé.',
+  'Thống nhất người trông bé trước các buổi gặp mặt.',
+  'Chọn hoạt động vui chơi phù hợp với khả năng của bé.',
+  'Dự trù những vật dụng cần thay khi bé lớn hơn.',
+  'Để bé làm quen dần với người và nơi mới.',
+  'Chia sẻ lịch sinh hoạt của bé với người chăm sóc.',
+  'Chừa khoảng yên tĩnh sau các hoạt động đông người.',
+  'Rà lại các khoản chi lặp lại cho đồ dùng của bé.',
+  'Chú ý khi bé quay mặt đi hoặc muốn nghỉ chơi.',
+  'Luân phiên trò chuyện, đọc sách hoặc hát cho bé nghe.'
+ ]
+];
+function renderYear(y,a,best,groups){
+ const months=monthsOf(y),l=months[0],band=a<6?2:a<18?1:0;
+ const note=band?best[band===2?3:4]:Dao.image(y)[1];
+ $('ageReflection').innerHTML='<b>'+l.yearName+' '+y+' · '+l.nap+'</b><p>'+note+'</p>'+
+  '<p class="ageFocus">Điểm nổi bật · '+best[0]+(band?'':' — '+best[5])+'</p>';
+ const leap=months.find(m=>m.leap);
+ $('monthHeading').textContent='Lưu ý '+months.length+' tháng âm lịch'+(leap?' · Nhuận tháng '+leap.month:'');
+ $('yearRange').textContent=short(l.start)+' – '+short(months.at(-1).end)+' · Giờ Việt Nam'+(y>2099?' · Lịch xa, ngày và tháng nhuận là ước tính':'');
+ const list=months.map(m=>{
+  const k=(m.month-1+l.animal+a%4)%12;
+  const subject=m.leap?'Nhìn lại':groups[k%4][0];
+  const advice=m.leap?(band?'Cùng gia đình xem lại lịch học, chơi và nghỉ trong tháng vừa qua.':'Dành thời gian hoàn tất việc còn dở trước khi nhận thêm việc mới.'):monthlyNotes[band][k];
+  const label=m.month===1?'Giêng':m.month===12?'Chạp':m.month;
+  return '<li><b>Tháng '+label+(m.leap?' nhuận':'')+' · '+m.monthName+'</b><small>Từ '+short(m.start)+'</small><p><strong>'+subject+'</strong> · '+advice+'</p></li>';
+ });
+ $('firstMonths').innerHTML=list.slice(0,3).join('');
+ $('laterMonths').innerHTML=list.slice(3).join('');
+ $('moreMonths').textContent='Xem '+(months.length-3)+' tháng còn lại';
+}
+// Điểm giải trí do Mew thiết kế. Mỗi cột có hai chu kỳ để chuyển tiếp êm giữa các tuổi.
+function setupAge(){
+ const age=$('ageSlide'),year=$('ageYear'),minus=$('ageMinus'),plus=$('agePlus');
+ const groups=[
+  ['Sức khỏe',12,31,'Cùng bé chơi một trò vận động yêu thích.','Chọn một hoạt động ngoài trời mà bạn thấy vui.','Tuần này, hoạt động nào giúp bạn cảm thấy thư thái nhất?'],
+  ['Tài chính',17,29,'Cùng bé chơi trò đổi món ở cửa hàng tưởng tượng.','Bạn muốn để dành tiền cho món đồ nhỏ nào?','Khoản chi nào gần đây mang lại cho bạn nhiều niềm vui nhất?'],
+  ['Tình cảm',9,23,'Hãy đáp lại nụ cười hoặc tiếng gọi của bé.','Nói một lời cảm ơn với người bạn quý mến.','Có ai mà bạn muốn chủ động hỏi thăm hôm nay?'],
+  ['Gia đình',15,37,'Dành vài phút cùng bé nghe một câu chuyện.','Kể cho người thân một điều vui trong ngày.','Kỷ niệm gia đình nào bạn muốn cùng người thân ôn lại?']
+ ];
+ const bars=$('ageBars');
+ bars.innerHTML=groups.map(([name],i)=>'<div class="ageCol"><strong></strong><svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="100" rx="5" fill="#ffffff12"/><rect class="ageFill" width="50" rx="5"/></svg><b>'+name+'</b></div>').join('');
+ const cols=[...bars.children];
+ const current=get(now().iso).year, sample=1992;
+ const born=$('ageDate'),today=$('ageToday');
+ born.max=now().iso;
+ let base=sample,example=true;
+ const setBase=y=>{
+  base=y;year.value=String(y);
+  const diff=current-y;
+  today.disabled=diff<0||diff>120;
+  age.value=String(Math.min(120,Math.max(0,diff)));
+  $('monthDetail').open=false;
+ };
+ const wave=(x,period)=>Math.sin(2*Math.PI*x/period);
+ function draw(){
+  const a=Number(age.value),y=base+a;
+  const name=lunar(y,7,1).yearName;
+  $('ageError').textContent=Number(year.value)!==base||year.value.length!==4?'Nhập năm âm lịch từ 1899 đến '+current+'. Đang dùng năm '+base+'.':example?'Đang dùng năm sinh mẫu 1992. Thay năm để xem cho bạn.':'Sinh năm '+lunar(base,7,1).yearName+' · Mốc 0 là năm sinh âm lịch.';
+  $('ageDisplay').textContent=a+' tuổi';
+  $('ageCaption').textContent=name+' '+y;
+  age.setAttribute('aria-valuetext',a+' tuổi, năm '+name+' '+y);
+  minus.disabled=a===0;plus.disabled=a===120;
+  const scores=groups.map(([,fast,slow],i)=>{
+   const t=a+(base-1900)*(i+2)+i*7;
+   const points=Math.round(71+17*wave(t,fast)+11*wave(t+4,slow));
+   const col=cols[i],fill=col.querySelector('.ageFill');
+   fill.setAttribute('y',100-points);fill.setAttribute('height',points);
+   const num=(points/10).toFixed(1).replace('.',',');
+   col.querySelector('strong').textContent=num;
+   col.setAttribute('role','img');
+   col.setAttribute('aria-label',groups[i][0]+' '+num+' trên 10');
+   return points;
+  });
+  const best=groups[scores.indexOf(Math.max(...scores))];
+  renderYear(y,a,best,groups);
+ }
+ function reset(){
+  example=true;born.value='';$('ageDateInfo').textContent='';
+  setBase(sample);age.value='35';draw();
+ }
+ minus.onclick=()=>{age.stepDown();draw()};
+ plus.onclick=()=>{age.stepUp();draw()};
+ today.onclick=()=>{age.value=String(current-base);draw()};
+ age.oninput=draw;
+ year.oninput=()=>{
+  born.value='';$('ageDateInfo').textContent='';
+  if(/^\d{4}$/.test(year.value)&&+year.value>=1899&&+year.value<=current){
+   example=false;setBase(+year.value);
+  }
+  draw();
+ };
+ born.onchange=()=>{
+  if(!born.value||born.value<born.min||born.value>born.max){
+   $('ageDateInfo').textContent='Chọn ngày sinh từ 01/01/1900 đến hôm nay.';return;
+  }
+  const d=get(born.value);
+  example=false;setBase(d.year);
+  $('ageDateInfo').textContent=short(born.value)+' → '+d.day+'/'+d.month+(d.leap?' nhuận':'')+' năm '+d.yearName+' ('+d.year+').';
+  draw();
+ };
+ $('resetAge').onclick=reset;
+ addEventListener('pagehide',reset);
+ reset();
+}
+setupAge();
+addEventListener('pagehide',()=>{resetPhoto();startHand();$('birth').reset()});
 })();
