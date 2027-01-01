@@ -211,7 +211,7 @@ Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở 
 ## Google Tìm kiếm
 
 - `sitemap.xml`: danh sách trang gửi cho Google. Thêm trang mới thì thêm một dòng `<url>` ở đây. Không đưa `bao-cao/` vào
-- `robots.txt`: cho phép mọi máy tìm kiếm và chỉ tới `sitemap.xml`
+- `robots.txt` cho phép tìm kiếm và trỏ tới `sitemap.xml`. Xem phần Bảo vệ trang trước khi thay đổi quy tắc cho AI.
 - `google7f0cabd69f45f01b.html`: tệp xác minh chủ trang của Google Search Console, xóa đi là mất quyền xem số liệu tìm kiếm
 
 ## Trang sự kiện (`su-kien/`)
@@ -313,6 +313,12 @@ Chân trang do `nguon/khung.js` vẽ: tên, kênh mạng xã hội, bốn cột 
 ## Bảo vệ trang (`bao-ve.js`, `nguon/bao-ve.js`, `BAN-QUYEN.md`)
 
 Chủ trang yêu cầu (1/1/2027): người khác khó chép trang, web khó bị tấn công. GitHub Pages không cho đặt tiêu đề phản hồi, nên mọi thứ nằm trong chính trang.
+
+**Quy tắc thu thập nội dung trên toàn tên miền**
+
+`robots.txt` ở thư mục gốc yêu cầu các bot AI được liệt kê ngừng thu thập dữ liệu hoặc truy xuất trang theo yêu cầu. `Google-Extended` và `Applebot-Extended` là chỉ dẫn về việc sử dụng dữ liệu. Vẫn cho phép Googlebot, Bingbot và các bot tìm kiếm riêng như OAI-SearchBot, Claude-SearchBot lập chỉ mục để dẫn người đọc về Mew. `Content-Signal` thể hiện lựa chọn cho phép tìm kiếm, từ chối huấn luyện và đưa nội dung vào mô hình khi trả lời. Một số công cụ có thể bỏ qua dòng này.
+
+Khi thêm bot, kiểm tra tên trong tài liệu của nhà cung cấp và đặt dòng `User-agent` trước `Disallow: /` của nhóm phù hợp. Giữ nhóm `*` và địa chỉ sitemap. Sau khi đăng, kiểm tra [robots.txt](https://mew08398.github.io/robots.txt). Các bot có thể lưu bản cũ. Quy tắc này không bảo vệ kho GitHub công khai hay thay thế xác thực trên máy chủ. Không ghi đường dẫn riêng tư vào đây.
 
 **Mỗi trang công khai có bốn phần:**
 

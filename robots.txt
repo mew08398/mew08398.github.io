@@ -1,4 +1,29 @@
+# Mew: opt out of model training and bulk AI data collection.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Google-CloudVertexBot
+User-agent: Applebot-Extended
+User-agent: MistralAI-Training
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: Coherebot
+Disallow: /
+
+# Request that AI assistants do not fetch pages on a user's behalf.
+# Some user-initiated requests may ignore robots.txt.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: MistralAI-User
+User-agent: Perplexity-User
+Disallow: /
+
+# Keep normal search indexing and links to the original pages.
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no, ai-input=no
 
 Sitemap: https://mew08398.github.io/sitemap.xml
