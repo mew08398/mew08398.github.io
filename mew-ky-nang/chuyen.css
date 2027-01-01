@@ -43,3 +43,27 @@ footer{padding:40px 0 95px}footer>a{display:block;margin:9px 0}footer p{margin:1
 body{font-size:15px}section{padding:31px 0}.paper{padding:16px}blockquote{padding:16px}.pair div{padding:14px}.check{gap:10px}#limit{white-space:normal;line-height:1.5}
 }
 @media(max-width:370px){.brand{font-size:18px}header nav a:last-child{font-size:11px;padding:9px}.brand img{width:32px}.intro>div{padding:15px}}
+
+/* Góc cười */
+#goc-cuoi [hidden]{display:none}
+#vui-controls{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:18px 0}
+#vui-controls .pills{margin:0}
+#vui-count,.vui-info,.vui-by{font-size:13px;color:#49615c}
+#vui-count{margin-left:auto}
+.vui-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.chuyen-vui{padding:clamp(16px,2.4vw,24px);background:white;border:1px solid var(--line);border-radius:22px;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.vui-by,.vui-info>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.vui-by b{padding:4px 12px;border-radius:16px;background:#e8efff;color:#254a8b}
+[data-network="Threads"] .vui-by b{background:#f0ece6;color:#362f29}
+.chuyen-vui h3{font-size:clamp(24px,2.3vw,28px);margin:15px 0 9px}
+.chuyen-vui blockquote{padding:15px 18px;margin:16px 0;border:0;border-radius:16px 16px 16px 3px;font-size:21px}
+.chuyen-vui blockquote b{margin-bottom:4px}
+[data-network="Threads"] blockquote{color:var(--ink);background:#eaf5ee}
+.chuyen-vui details{padding:0 0 8px;border:0}
+.chuyen-vui summary{padding:9px 0;font-size:14px}
+.vui-info{border-top:1px solid var(--line);padding-top:13px}
+.vui-info strong{color:var(--ink)}
+.vui-info a{display:inline-block;padding:8px 0}
+#vui-more{display:block;background:var(--ink);color:white;border-radius:30px;padding:12px 22px;margin:20px auto 0;font-weight:700;font-size:14px}
+#goc-cuoi>p.muted{margin:15px auto 0;text-align:center;font-size:13px}
+@media(max-width:740px){.vui-grid{grid-template-columns:minmax(0,1fr)}#vui-count{margin-left:0}#vui-controls .pills button{padding-inline:10px}.chuyen-vui blockquote{font-size:20px}}

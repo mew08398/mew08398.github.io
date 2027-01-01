@@ -106,3 +106,39 @@ addEventListener('pagehide',()=>{
  $('reset').onclick();[...ids,'limit'].forEach(id=>$(id).selectedIndex=0);gift();limit();
 });
 })();
+
+// Góc cười vẫn đọc được đầy đủ khi tắt JavaScript.
+(()=>{
+ const controls=document.getElementById('vui-controls');
+ if(!controls)return;
+ const filters=[...controls.querySelectorAll('[data-filter]')];
+ const cards=[...document.querySelectorAll('#vui-list [data-network]')];
+ const more=document.getElementById('vui-more');
+ const count=document.getElementById('vui-count');
+ const preview=2;
+ let selected=cards, expanded=false;
+ function render(){
+  const visible=expanded?selected:selected.slice(0,preview);
+  for(const card of cards)card.hidden=!visible.includes(card);
+  count.textContent='Đang hiện '+visible.length+' trong '+selected.length+' chuyện';
+  more.hidden=selected.length<=preview;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?'Thu gọn ↑':'Xem thêm '+(selected.length-preview)+' chuyện ↓';
+ }
+ for(const button of filters)button.addEventListener('click',()=>{
+  for(const item of filters)item.setAttribute('aria-pressed',String(item===button));
+  const filter=button.dataset.filter;
+  selected=cards.filter(card=>filter==='all'||card.dataset.network===filter);
+  expanded=false;
+  render();
+ });
+ more.addEventListener('click',()=>{
+  expanded=!expanded;
+  render();
+  const target=expanded?selected[preview]:selected[0];
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+ });
+ controls.hidden=false;
+ render();
+})();
