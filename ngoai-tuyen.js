@@ -3,6 +3,20 @@
 (()=>{
 'use strict';
 if(window.NgoaiTuyen)return;window.NgoaiTuyen=true;
+// Keep verified HTTPS links in the user's tap, without opening a blank tab.
+// The OS decides whether to hand the link to the installed app.
+if(navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+ const apps=new Set(['maps.google.com','maps.app.goo.gl','www.meta.ai','meta.ai','www.facebook.com','m.facebook.com','facebook.com','www.instagram.com','www.threads.com','www.tiktok.com','youtu.be','www.youtube.com','m.youtube.com','zalo.me','chat.zalo.me']);
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+  const a=e.target.closest?.('a[href][target="_blank"]');
+  if(!a||a.hasAttribute('download')||a.protocol!=='https:')return;
+  const maps=a.hostname==='www.google.com'&&/^\/maps(?:\/|$)/.test(a.pathname);
+  if(!maps&&!apps.has(a.hostname))return;
+  a.target='_self';
+  setTimeout(()=>{if(a.target==='_self')a.target='_blank'},0);
+ },true);
+}
 const H=document.documentElement,duong=location.pathname.replace(/index\.html$/,''),trangMat=document.querySelector('#mat-mang');
 const kho=(k,x)=>{try{return x===undefined?localStorage.getItem(k):x===null?localStorage.removeItem(k):localStorage.setItem(k,x)}catch{return null}};
 if(trangMat&&(/^\/en(\/|$)/.test(duong)||kho('ngon-ngu')==='en'))H.lang='en';

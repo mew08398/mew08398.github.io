@@ -58,9 +58,9 @@ const ended=e=>Date.now()>=deadline(e);
 function statusText(e){
  if(!e.tu)return 'Chờ xác nhận ngày';
  if(e.tu>localDay())return vn(e.tu);
- const t=norm(e.gio).match(/^(?:tu\s+)?([01]?\d|2[0-3])[:h]([0-5]\d)?\b/);
- if(t&&!hold(e,e.gio)&&Date.now()<midnight(e.tu)+(+t[1]*60+Number(t[2]||0))*60000)return 'Sắp diễn ra';
- if(e.tu===localDay()&&(!t||hold(e,e.gio)))return 'Hôm nay';
+ const t=starts(e);
+ if(t!==null&&Date.now()<midnight(e.tu)+t*60000)return 'Sắp diễn ra';
+ if(e.tu===localDay()&&t===null)return 'Hôm nay';
  return 'Đang diễn ra';
 }
 // Public entries use the website's classifications. Older personal entries
@@ -221,11 +221,19 @@ function makeFacets(prefix,anchor,update){
  row.setAttribute('role','group');row.setAttribute('aria-label','Lọc sự kiện theo nhiều tiêu chí');
  const heading=el('b');
  heading.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Lọc sự kiện';
+ const collapse=btn('Thu gọn',()=>{
+  const folded=collapse.getAttribute('aria-expanded')==='true';
+  collapse.setAttribute('aria-expanded',String(!folded));
+  root.className=folded?'facet-box folded':'facet-box';
+  collapse.textContent=folded?'Mở bộ lọc':'Thu gọn';
+ });
+ collapse.setAttribute('aria-expanded','true');
+ const recap=el('small','','filter-recap');
  const clear=btn('Bỏ lọc',()=>{reset();update()});clear.id=prefix+'-clear';
- top.append(heading,clear);
+ top.append(heading,collapse,clear);root.append(top,recap);
  let period='';
  if(prefix==='quick'&&new URLSearchParams(location.search).get('loc')==='3ngay'){
-  period='three';active.add('free');active.add('day');
+  period='three';active.add('free');active.add('day');collapse.click();
  }
  const timeRow=el('div','','facets dates'),dateInfo=el('small','','date-info');
  timeRow.setAttribute('role','group');timeRow.setAttribute('aria-label','Thời gian');
@@ -246,7 +254,7 @@ function makeFacets(prefix,anchor,update){
  });
  const priceHint=el('small','“Miễn phí” gồm cả vé không bán và sự kiện chưa công bố giá vé. Xem điều kiện nhận vé trước khi đi.','date-info');
  priceHint.id=prefix+'-price-info';priceHint.hidden=true;
- root.append(top,timeRow,dateInfo,row,priceHint,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
+ root.append(timeRow,dateInfo,row,priceHint,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
  anchor.before(root);
  const dayHint=el('small','“Chỉ 1 ngày” gồm cả buổi diễn liền mạch qua nửa đêm.','date-info');
  dayHint.hidden=true;row.after(dayHint);
@@ -265,6 +273,7 @@ function makeFacets(prefix,anchor,update){
   const inRange=(i,key=period)=>!key||Boolean(items[i].tu&&items[i].tu<=ends[key]);
   priceHint.hidden=!active.has('free');
   dayHint.hidden=!active.has('day');
+  recap.textContent=[...periods.filter(([k])=>period===k),...facets.filter(([k])=>active.has(k)),...regions.filter(([k])=>pickedAreas.has(k))].map(([,v])=>v).join(' · ')||'Tất cả sự kiện';
   clear.disabled=!active.size&&!pickedAreas.size&&!period;
   timeButtons.forEach((b,i)=>{
    const [key,name]=periods[i];
@@ -286,14 +295,77 @@ function makeFacets(prefix,anchor,update){
   });
   return items.filter((_,i)=>selected(i)&&inRange(i)&&matches(flags[i]));
  }
- return {apply,reset};
+ return {jump:()=>root.scrollIntoView({block:'start'}),apply,reset,has:key=>active.has(key),singleArea:()=>pickedAreas.size===1};
 }
+// Read only a start from the time field. Never substitute a placeholder, doors
+// time, date or an end time for a start. Unknown times follow the timed entries.
+function starts(e){
+ const raw=norm(e.gio);
+ if(!raw||/^(?:den|toi|ket thuc|be mac|truyen hinh|dong cua)\b/.test(raw))return null;
+ const h=raw.split(/,\s*(?:du kien den|mo cua|nhan khach|nghi)\b/)[0];
+ if(hold(e,h))return null;
+ const m=h.match(/\b([01]?\d|2[0-3])(?:[:h]([0-5]\d)|h\b)/);
+ if(!m)return null;
+ return +m[1]*60+Number(m[2]||0);
+}
+function chronological(a,b){
+ return (a.tu||'9999').localeCompare(b.tu||'9999')||
+  (starts(a)??Infinity)-(starts(b)??Infinity)||a.ten.localeCompare(b.ten,'vi');
+}
+function dayTitle(d){
+ if(!d)return 'Chờ xác nhận ngày';
+ const weekday=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][new Date(d).getUTCDay()];
+ return (d===localDay()?'Hôm nay':weekday)+' · '+vn(d);
+}
+const timeOf=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const publicRoutes=[
+ [/\b(?:ky tuc xa|ktx) khu a\b.*(?:dai hoc quoc gia|dhqg)/,'Metro 1 + buýt 33, 53','Xuống ga Đại học Quốc gia, qua cầu vượt đến trạm trước Khu du lịch Suối Tiên. Tra tuyến 33 hoặc 53 đến trạm Ký túc xá Khu A.','Ký túc xá Khu A Đại học Quốc gia TP.HCM','https://mia.vn/cam-nang-du-lich/check-in-gan-ga-metro-dai-hoc-quoc-gia-17545','Ga Metro Đại học Quốc gia, TP.HCM'],
+ [/\b(?:cong vien (?:bo song sai gon|sang tao)|creative park)\b.*(?:an khanh|thu thiem|ba son)/,'Metro 1 · Ba Son','Đến ga Ba Son ở phía trung tâm. Công viên ở bờ Thủ Thiêm, cần đi thêm một chặng qua sông. Kiểm tra lối vào dịp tổ chức sự kiện.','','https://hello.hochiminhcity.gov.vn/vi/discover/cau-ba-son','Ga Metro Ba Son, TP.HCM'],
+ [/\bnha thi dau (?:tdtt )?phu tho\b/,'Buýt 08, 38, 59','Xem các trạm gần cổng Lữ Gia. Đối chiếu cổng được ghi trên vé.'],
+ [/\bcong vien gia dinh\b/,'Buýt 03, 55, 59','Tra trạm Cuối Công viên Gia Định. Kiểm tra lối vào gần sân khấu trước khi xuống.'],
+ [/\bsc vivo\s*city\b/,'Buýt 34, 102','Từ Bến xe buýt Sài Gòn, xem tuyến 34 hoặc 102. Xuống trạm Sky Garden rồi đi bộ đến SC VivoCity.','SC VivoCity, 1058 Nguyễn Văn Linh, TP.HCM','https://scvivocity.com.vn/lien-he/'],
+ [/\bthiso mall sala\b/,'Buýt D4','Từ Bến xe buýt Sài Gòn, đi D4 hướng Vinhomes Grand Park. Xuống ở Khu đô thị Sala, xem lối đi bộ tới trung tâm thương mại.','Thiso Mall Sala, TP.HCM','https://vinbus.vn/vi/gioi-thieu/mang-luoi-tuyen'],
+ [/\b(?:le cafe des stagiaires|8-10 duong so 54,? (?:an khanh|thao dien))\b/,'Metro 1 · Thảo Điền','Đi Metro số 1 đến ga Thảo Điền, sau đó đi bộ đến đường số 54.','Le Café des Stagiaires, 8-10 Đường số 54, TP.HCM','https://cityguide.vn/en/ho-chi-minh/places/le-cafe-des-stagiaires'],
+ [/\b(?:tam thang|cong vien thuy van)\b.*\bvung tau\b/,'Buýt 172 + nối chuyến','Từ Bến xe buýt Sài Gòn ở đường Lê Lai, đi tuyến 172 đến Bến xe Vũng Tàu. Tra thêm chặng từ bến xe ra Bãi Sau, đường Thùy Vân. Kiểm tra trước chuyến về trong ngày.','','https://ttbc-hcm.gov.vn/cong-bo-gia-ve-xe-buyt-tu-ben-thanh-di-binh-duong-ba-ria-vung-tau-1019846.html','Bến xe Vũng Tàu'],
+ [/\bvincom plaza quang trung\b/,'Buýt 18, 24','Xem trạm gần Vincom Plaza trên đường Quang Trung, Gò Vấp. Có thể đi tuyến 18 hoặc 24.','Vincom Plaza Quang Trung, Gò Vấp, TP.HCM'],
+ [/\bsecc\b|trung tam hoi cho va trien lam sai gon/,'Buýt 34, 68, 102','Tra tuyến 34, 68 hoặc 102 và chọn điểm xuống gần SECC trên đường Nguyễn Văn Linh.','SECC, 799 Nguyễn Văn Linh, TP.HCM','https://secc.com.vn/how-to-get-here'],
+ [/\bvinhomes grand park\b/,'Buýt D4','Đi D4 từ Bến xe buýt Sài Gòn đến Vinhomes Grand Park. Tra thêm lối đi tới cổng tổ chức sự kiện.','','https://vinbus.vn/vi/gioi-thieu/mang-luoi-tuyen'],
+ [/\baeon (?:mall )?tan phu\b/,'Buýt 16, 32, 69','Xem các tuyến 16, 32 và 69 gần AEON Tân Phú. Đối chiếu cổng vào trên thông báo sự kiện.','AEON Mall Tân Phú Celadon, 30 Tân Thắng, TP.HCM'],
+ [/\bgiga\s*mall\b/,'Buýt 08, 50, 93','Tra tuyến 08, 50 hoặc 93 và kiểm tra chiều xuống ở trạm Gigamall Thủ Đức.','Gigamall, Phạm Văn Đồng, Thủ Đức, TP.HCM'],
+ [/\bnha hat hoa binh\b/,'Buýt 07, 54','Tra trạm Nhà hát Hòa Bình trên đường Ba Tháng Hai cho tuyến 07 hoặc 54.','Nhà hát Hòa Bình, 240 đường Ba Tháng Hai, TP.HCM','https://xe-buyt.com/97-nha-hat-hoa-binh'],
+ [/\bcong vien nuoc dam sen\b/,'Buýt 23, 62, 69','Tra tuyến 23, 62 hoặc 69. Chọn điểm xuống gần cổng công viên nước.'],
+ [/\bcong vien trung tam thanh pho moi\b.*binh duong/,'Buýt 171 + nối chuyến','Từ Bến Thành, xem tuyến 171 hướng Bến xe Phú Chánh. Tra chặng từ Trung tâm hành chính Bình Dương cũ tới công viên.','','https://ttbc-hcm.gov.vn/cong-bo-gia-ve-xe-buyt-tu-ben-thanh-di-binh-duong-ba-ria-vung-tau-1019846.html','Trung tâm hành chính tỉnh Bình Dương']
+];
+function transit(e){
+ if(isCentral(e))return null;
+ const raw=String(e.dia_diem||'').split(/\s+·\s+/)[0].trim(),s=norm(raw);
+ if(!s||/chua (?:ro|co|cong bo|xac dinh)|dang cap nhat|^tba\b/.test(s)||/^(?:(?:tp\.?\s*)?(?:hcm|ho chi minh)|sai gon|binh duong|vung tau|quan \d+)$/.test(s))return null;
+ const [_,chip,tip,place,source,via]=publicRoutes.find(([re])=>re.test(s))||[];
+ const city=region(e)==='hcm'&&!/ho chi minh|hcm|sai gon/.test(s)?', TP.HCM':'';
+ return {chip:chip||'Tra Metro, buýt',tip:tip||'Chọn điểm xuất phát và đặt giờ đến trên Google Maps để xem tuyến buýt hoặc Metro phù hợp.',place:place||raw+city,source,via};
+}
+function directions(place,origin=''){
+ return 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(place)+(origin?'&origin='+encodeURIComponent(origin):'');
+}
+function addTravel(body,e,route){
+ if(!route)return;
+ const {tip,place,source,via}=route,box=el('div','','route-info');
+ box.append(el('b',route.chip),el('p',tip));
+ const t=starts(e),range=clockRange(e.gio||'');
+ if(t!==null&&t<300)box.append(el('p','Giờ bắt đầu rất sớm. Kiểm tra chuyến đầu hoặc cân nhắc đến từ tối hôm trước.','route-alert'));
+ else if(overnight(e)||(range&&range[1]>=1260)||(t!==null&&t>=1200))box.append(el('p','Kiểm tra chuyến cuối và chuẩn bị phương án về muộn.','route-alert'));
+ box.append(ext('Từ vị trí của bạn ↗',directions(place)),ext('Từ Bến Thành ↗',directions(place,'Ga Metro Bến Thành, TP.HCM')));
+ if(via)box.append(ext('Chặng cuối ↗',directions(place,via)));
+ if(source)box.append(ext('Nguồn tham khảo ↗',source));
+ body.append(box);
+}
+
 function filter(data,mode,term,saved){
  const key=norm(term),today=localDay();
  return data.filter(e=>e.trang_thai!=='huy'&&e.ten&&(e.tu||flagged(e))&&!ended(e)&&
  (!key||norm([e.ten,e.dia_diem,e.mo_ta,e.nghe_si?.join?.(' '),e.gio,areaLabel(e)].join(' ')).includes(key))&&
  (mode==='all'||mode==='next'||(mode==='today'&&e.tu&&e.tu<=today)||(mode==='pending'&&flagged(e))||(mode==='official'&&e.synced)||(mode==='private'&&e.own)||(mode==='mine'&&saved.includes(e.id))))
- .sort((a,b)=>(a.tu||'9999').localeCompare(b.tu||'9999')||a.ten.localeCompare(b.ten,'vi'));
+ .sort(chronological);
 }
 let onBatchLink,refreshClock,clockTimer;
 let session=0,timer,expire,privateMode=false;
@@ -357,7 +429,7 @@ function init(content,key,r,prev,blocked,cur){
    if(!res.ok)throw Error();
    const source=await openCalendar(key,await res.json());
    if(!alive()||seq!==fetchNo)return;
-   if(!source){syncInfo.textContent='Lịch đồng bộ đang chờ lần cập nhật đầu tiên.';return}
+   if(!source){sourcePanel.open=true;syncInfo.textContent='Lịch đồng bộ đang chờ lần cập nhật đầu tiên.';return}
    const seen=new Map();
    const rows=await Promise.all(source.suKien.map(async row=>{
     const tag=JSON.stringify([row.ngay,row.tieuDeGoc]);
@@ -367,9 +439,10 @@ function init(content,key,r,prev,blocked,cur){
    }));
    if(!alive()||seq!==fetchNo)return;
    official=rows;
-   syncInfo.textContent='Đã đồng bộ '+rows.length+' mục · '+source.meta.updatedAt+'. Chọn “Lịch đồng bộ” để xem riêng các mục còn hiệu lực.';
+   syncInfo.textContent='Đồng bộ '+rows.length+' mục · '+source.meta.updatedAt;
    list();
   }catch{
+   if(alive()&&seq===fetchNo)sourcePanel.open=true;
    if(alive()&&seq===fetchNo)syncInfo.textContent='Chưa tải được lịch đồng bộ.'+(official.length?' Vẫn hiển thị bản trước.':'')+' Bấm Cập nhật để thử lại.';
   }
  }
@@ -396,26 +469,66 @@ function init(content,key,r,prev,blocked,cur){
   }catch{notice('Không lưu được trên máy. Kiểm tra dung lượng và quyền lưu của trình duyệt.')}
   finally{busy=false}
  }
- const quick=makeFacets('quick',$('fresh'),()=>{limit=9;list()});
+ const sourcePanel=el('details','','agenda-source');
+ $('fresh').before(sourcePanel);
+ sourcePanel.append(el('summary','Nguồn và cập nhật'),$('fresh'),syncInfo);
+ const quick=makeFacets('quick',sourcePanel,()=>{limit=9;list()});
+ const expanded=new Set();
  function list(){
   const data=quick.apply(filter(all(),$('scope').value,$('filter').value,r.pins));
+  const groups=new Map();
+  for(const e of data)groups.set(e.tu,(groups.get(e.tu)||0)+1);
   $('count').textContent=data.length?data.length+' sự kiện · '+data.filter(e=>e.synced).length+' đồng bộ · '+data.filter(e=>e.own).length+' nhập tay':'Không có sự kiện phù hợp. Thử đổi bộ lọc hoặc dán sự kiện mới.';
-  $('list').replaceChildren();
-  for(const e of data.slice(0,limit)){
-   const card=el('article','','paper event'),top=el('div','','badge'),body=el('details'),tools=el('div','','actions');
-   const tag=/\b(?:note tam|check sau)\b/.test(norm(e.ten+' '+(e.mo_ta||'')))?'Ghi chú tạm':e.pending?'Cần kiểm tra':'';
-   top.append(el('b',[e.synced?'Đồng bộ':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy',tag].filter(Boolean).join(' · ')),el('span',statusText(e)));
-   card.append(top,el('h3',e.ten),el('p',[vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):''),hold(e,e.gio||'')||!e.gio?(tag?'Chờ xác nhận giờ':''):e.gio].filter(Boolean).join(' · '),'date'));
-   if(e.dia_diem||tag)card.append(el('p',e.dia_diem||'Chờ xác nhận địa điểm'));
-   const labels=facets.slice(1).filter(([,,test])=>test(e)).map(([k,name])=>k==='day'&&overnight(e)?'1 buổi qua đêm':name);
-   labels.push(areaLabel(e));if(labels.length)card.append(el('small',labels.join(' · '),'facet-tags'));
-   card.append(el('small',admissionLabel(e)));
-   body.append(el('summary','Xem chi tiết'),el('p',e.mo_ta||'Chưa có mô tả.','notes'));
-   if(!e.own&&!e.synced){
-    for(const [name,u] of e.nguon||[])if(/^https:\/\//i.test(u))body.append(ext(name+' ↗',u),' ');
-    if(e.ban_do||e.dia_diem)body.append(ext('Bản đồ ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem)));
+  const listNode=$('list');listNode.replaceChildren();
+  // Don't split a calendar day across consecutive pages.
+  let end=Math.min(data.length,limit);
+  while(end<data.length&&data[end].tu===data[end-1].tu)end++;
+  let previous=null;
+  for(const e of data.slice(0,end)){
+   if(previous!==e.tu){
+    const heading=el('h2','','agenda-day');
+    const title=e.tu&&e.tu<localDay()?'Đang diễn ra từ '+vn(e.tu):dayTitle(e.tu);
+    heading.append(el('span',title),el('span',String(groups.get(e.tu))+' sự kiện'));
+    listNode.append(heading);previous=e.tu;
    }
-   card.append(body);
+   const card=el('article','','agenda-event'),body=el('details'),summary=el('summary'),content=el('div','','agenda-body');
+   const price=admissionLabel(e),tag=flagged(e)?'Cần kiểm tra':'',t=starts(e),range=clockRange(e.gio||'');
+   const clock=el('span','','agenda-clock'),main=el('span','','agenda-main');
+   const approx=/khoang|uoc tinh/.test(norm(e.gio));
+   clock.append(el('b',t===null?'Chờ giờ':(approx?'≈':'')+timeOf(t)));
+   if(t!==null&&range&&range[0]===t&&!hold(e,e.gio))clock.append(el('span',timeOf(range[1])+(overnight(e)?' +1':'')));
+   if(e.den&&e.tu!==e.den&&!overnight(e))clock.append(el('span','đến '+vn(e.den).slice(0,5)));
+   if(e.tu&&e.tu<=localDay()&&statusText(e)==='Đang diễn ra')clock.append(el('span','Đang diễn ra','live'));
+   const original=e.ten;
+   let shortName=original.replace(/^👌\s*/u,'').replace(/^(VIP\s+)?\[(?:CHECK SAU|NOTE TẠM)[^\]]*\]\s*/i,'$1');
+   if(quick.has('free'))shortName=shortName.replace(/^FREE\s+/i,'');
+   shortName=shortName.trim()||original;
+   main.append(el('strong',shortName,'agenda-title'),el('span',e.dia_diem||'Chờ địa điểm','agenda-venue'));
+   summary.append(clock,main,el('span','','agenda-toggle'));
+   summary.setAttribute('title','Mở hoặc thu gọn chi tiết');
+   const tags=el('div','','agenda-tags'),route=transit(e);
+   if(route){
+    const link=ext(route.chip+' ↗',directions(route.place));
+    link.setAttribute('aria-label',route.chip+' · Tra đường đến '+route.place);
+    tags.append(link);
+   }
+   if(tag&&price!=='Chưa xác nhận cách vào cửa')tags.append(el('span',tag,'caution'));
+   if(!quick.has('free')||price!=='Miễn phí')tags.append(el('span',price,price==='Miễn phí'?'':'caution'));
+   if(!quick.singleArea()&&(!isCentral(e)||region(e)!=='hcm')&&(!route||region(e)!=='hcm'))tags.append(el('span',areaLabel(e)));
+   if(!quick.has('center')&&isCentral(e))tags.append(el('span','Trung tâm'));
+   if(!quick.has('day')&&oneDay(e))tags.append(el('span',overnight(e)?'Qua đêm':'1 ngày'));
+   const source=e.synced?'Đồng bộ':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy';
+   const fullTime=hold(e,e.gio||'')||!e.gio?'Chưa chốt giờ':e.gio;
+   const dates=vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):'');
+   content.append(el('small',[source,areaLabel(e),statusText(e)].filter(v=>v!==vn(e.tu)).join(' · ')));
+   if(shortName!==original)content.append(el('b',original));
+   content.append(el('p',dates+' · '+fullTime,'date'),el('p',e.dia_diem||'Chờ xác nhận địa điểm'),el('p',price));
+   addTravel(content,e,route);
+   content.append(el('p',e.mo_ta||'Chưa có mô tả.','notes'));
+   if(Array.isArray(e.chuong_trinh))for(const line of e.chuong_trinh)content.append(el('p',line,'notes'));
+   if(!e.own&&!e.synced)for(const [name,u] of e.nguon||[])if(/^https:\/\//i.test(u))content.append(ext(name+' ↗',u),' ');
+   if(e.ban_do||e.dia_diem)content.append(ext('Bản đồ ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||route?.place||e.dia_diem)));
+   const tools=el('div','','actions');
    const pin=btn(isPinned(e)?'✓ Đã lưu':'＋ Lưu lịch',()=>save(x=>{x.pins=isPinned(e)?x.pins.filter(j=>j!==e.id):[...x.pins,e.id]},()=>list()));
    pin.setAttribute('aria-pressed',String(isPinned(e)));
    tools.append(pin,btn('Lên kế hoạch',()=>{picked=e.id;page('planner')}));
@@ -423,21 +536,31 @@ function init(content,key,r,prev,blocked,cur){
     if(!confirm('Xóa sự kiện và danh sách việc riêng của sự kiện này?'))return;
     save(x=>{x.items=x.items.filter(j=>j.id!==e.id);x.pins=x.pins.filter(j=>j!==e.id);delete x.checks[e.id]},()=>{if(picked===e.id)picked='';list()});
    }));
-   card.append(tools);$('list').append(card);
+   if(isPinned(e))clock.append(el('span','✓ Đã lưu','saved'));
+   content.append(tools);body.append(summary,content);
+   body.open=expanded.has(e.id);
+   body.ontoggle=()=>{if(!body.isConnected)return;if(body.open)expanded.add(e.id);else expanded.delete(e.id)};
+   card.append(body,tags);listNode.append(card);
   }
-  $('more').hidden=data.length<=limit;
+  $('more').hidden=end===data.length;
+  if(end<data.length)$('more').textContent='Xem tiếp · '+(data.length-end)+' sự kiện';
+  $('more').onclick=()=>{limit=end+9;list()};
  }
  async function load(){
-  const seq=++fetchNo;syncCalendar(seq);$('fresh').textContent='Đang lấy lịch từ Mèo Siêu Quậy…';
+  const seq=++fetchNo;const synced=syncCalendar(seq);$('fresh').textContent='Đang lấy lịch từ Mèo Siêu Quậy…';
   try{
    const resp=await fetch('/su-kien/su-kien.json',{cache:'no-cache'});if(!resp.ok)throw Error();
    const a=await resp.json();if(!alive()||seq!==fetchNo)return;
    feed=a.su_kien.filter(e=>e.trang_thai!=='huy').map(e=>({...e,own:false}));
-   $('fresh').textContent='Lịch web cập nhật '+vn(a.cap_nhat.slice(0,10))+'. Kiểm tra giờ và nơi tổ chức trước khi đi.';
-  }catch{if(!alive()||seq!==fetchNo)return;$('fresh').textContent='Chưa lấy được lịch mới. Vẫn xem được lịch riêng. Bấm Cập nhật để thử lại.'}
+   $('fresh').textContent='Lịch web cập nhật '+vn(a.cap_nhat.slice(0,10));
+  }catch{if(!alive()||seq!==fetchNo)return;sourcePanel.open=true;$('fresh').textContent='Chưa lấy được lịch mới. Vẫn xem được lịch riêng. Bấm Cập nhật để thử lại.'}
   list();
+  if(seq===1&&new URLSearchParams(location.search).get('loc')==='3ngay'){
+   await synced;
+   if(alive()&&fetchNo===seq&&!$('calendar').hidden&&$('editor').hidden&&!$('filter').value&&$('scope').value==='next'&&quick.has('day')&&quick.has('free'))quick.jump();
+  }
  }
- $('filter').oninput=$('scope').onchange=()=>{limit=9;list()};$('sync').onclick=load;$('more').onclick=()=>{limit+=9;list()};
+ $('filter').oninput=$('scope').onchange=()=>{limit=9;list()};$('sync').onclick=load;
  const fields=el('div','','pair');
  function classifier(id,title,yes,no){
   const label=el('label',title),sel=el('select');sel.id=id;
@@ -729,8 +852,8 @@ function init(content,key,r,prev,blocked,cur){
   const now=Date.now(),today=localDay();
   const relevant=[...all(),...candidates.map(c=>c.item)];
   const limits=relevant.flatMap(e=>{
-   const h=norm(e.gio).match(/^(?:tu )?(\d{1,2})[:h](\d\d)?/);
-   return [deadline(e),h&&e.tu?midnight(e.tu)+(+h[1]*60+Number(h[2]||0))*60000:Infinity];
+   const h=starts(e);
+   return [deadline(e),h!==null&&e.tu?midnight(e.tu)+h*60000:Infinity];
   });
   if(today!==lastDay||limits.some(t=>t>lastTick&&t<=now)){
    list();if(candidates.length)filterPreview();
