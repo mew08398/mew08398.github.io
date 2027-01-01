@@ -9,6 +9,7 @@ const TRANG=['/','/su-kien/','/xu-huong/','/bi-quyet/','/di-lai/','/cam-nang/','
 const o=document.createElement('div');const hop=o.attachShadow({mode:'closed'});hop.innerHTML='<style>iframe{display:block;border:0;outline:1px solid #c33}</style>'; // khung nằm trong vùng kín để bản đọc trang của trình duyệt thử không dài
 document.body.append(o);await cho(300);
 const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';(hop.querySelector('div')||hop).append(f);const loi=[];
+  await fetch(p,{cache:'reload'}).catch(()=>{}); // khung hay lấy bản cũ trong bộ nhớ tạm 10 phút
   const xong=new Promise(r=>f.onload=r);f.src=p;
   // gắn bắt lỗi sớm nhất có thể
   for(let i=0;i<400;i++){try{if(f.contentWindow.location.pathname===new URL(p,location).pathname)break}catch{}await cho(5)}
