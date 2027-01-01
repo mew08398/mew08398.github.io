@@ -54,19 +54,17 @@ const TuVi=(()=>{
    const [name,theme,idea]=at(k),op=mod(k+6),borrow=!boxes[k].length;
    const ids=borrow?boxes[op]:boxes[k];
    const main=ids.map(i=>stars[i]);
-   const parts=main.map(([s,key,gain,risk,act])=>lines(s+' · '+key,'Mặt thuận là '+gain+'. Khi thiên quá về một phía, điều cần để ý là '+risk+'.')+fix('Cân bằng '+s,'Thử '+act+'.')).join('');
    const link=k=>at(k)[0]+' ('+list(k)+')';
    return '<div data-panel="'+k+'" '+(k===menh?'':'hidden')+'><h3>'+name+' tại '+chi[k]+' · '+theme+'</h3><p>'+
    (borrow?'Cung này vô chính diệu, nghĩa là không có chính tinh tọa thủ. Xem thêm '+list(op)+' từ cung '+at(op)[0]+' đối diện. Cung trống không có nghĩa là thiếu may mắn.':'Chính tinh tọa thủ gồm '+list(k)+'. ')+(k===than?' Đây cũng là nơi an Thân, một chủ đề để quan sát qua lựa chọn và hành động về sau.':'')+'</p>'+
-   (main.length===2?lines('Đọc hai sao cùng nhau','Đặt '+main[0][1]+' bên cạnh '+main[1][1]+'. Với chuyện '+theme.toLowerCase()+', thử vừa '+main[0][2]+', vừa '+main[1][2]+'.'):'')+parts+
+   (main.length===2?lines('Đọc hai sao cùng nhau','Đặt '+main[0][1]+' bên cạnh '+main[1][1]+'. Với chuyện '+theme.toLowerCase()+', thử vừa '+main[0][2]+', vừa '+main[1][2]+'.'):'')+
    lines('Tam phương tứ chính','Hai cung tam hợp là '+link(k+4)+' và '+link(k+8)+'. Cung xung chiếu là '+link(op)+'. “Xung chiếu” chỉ vị trí đối diện trên sơ đồ.')+
-   lines('Đối chiếu với đời sống',idea)+'</div>';
+   '<div class="tv-detail"></div>'+lines('Đối chiếu với đời sống',idea)+'</div>';
   }
-  return '<section class="chart paper">'+lead('Mệnh tại '+chi[menh]+' · Thân cư '+at(than)[0],l.nap+' · '+cuc[n]+' · '+r.text+'. '+angle)+
+  return '<section class="chart paper"><div class="tv-root"></div>'+lead('Mệnh tại '+chi[menh]+' · Thân cư '+at(than)[0],l.nap+' · '+cuc[n]+' · '+r.text+'. '+angle)+
    ([2,3].includes(r.d)?fix('Điều hòa Mệnh và Cục',Dao.bridge(r)):'')+
-   '<h3>Lá số 12 cung</h3><p>Chạm một cung để xem chính tinh và cách luận. Dấu ✦ chỉ cung an Thân.</p><div class="wheel">'+[5,6,7,8,4,9,3,10,2,1,0,11].map(k=>'<button type="button" data-box="'+k+'" aria-pressed="'+(k===menh)+'"><small>'+chi[k]+(k===than?' ✦':'')+'</small><b>'+at(k)[0]+'</b><span>'+list(k)+'</span></button>').join('')+
-   '<div class="heart"><b>'+l.yearName+'</b><span>'+cuc[n]+'</span><small>Giờ '+chi[+h]+'</small></div></div><div id="palaceText" tabindex="-1">'+boxes.map((_,k)=>panel(k)).join('')+'</div>'+
-   '<details class="chapter"><summary>Cách an sao cho ngày sinh này</summary><div class="inside"><p>Từ Dần đếm thuận tới tháng '+l.month+(l.leap?' (tháng nhuận giữ nguyên số tháng)':'')+' được '+chi[mod(l.month+1)]+'. Từ đó đếm nghịch theo giờ để an Mệnh tại '+chi[menh]+', đếm thuận để an Thân tại '+chi[than]+'. Can '+l.yearName.split(' ')[0]+' phối cung Mệnh cho '+cuc[n]+'.</p><p>Ngày âm '+l.day+' cộng '+add+' rồi chia '+n+' được '+q+'. Tính Dần là 1, đếm đến '+q+(add?', sau đó '+(add%2?'lùi':'tiến')+' '+add+' cung':'')+'. Tử Vi ở '+chi[tu]+', Thiên Phủ ở '+chi[phu]+'. Từ hai vị trí này an hai vòng chính tinh.</p><p>Bản này xét 14 chính tinh, chưa xét phụ tinh, độ sáng, Tuần Triệt hay đại hạn. Xem nguồn ở cuối trang.</p></div></details></section>';
+   '<div id="palaceText" tabindex="-1"><button type="button" class="tv-return">↑ Về lá số</button>'+boxes.map((_,k)=>panel(k)).join('')+'</div>'+
+   '<details class="chapter"><summary>Cách an sao cho ngày sinh này</summary><div class="inside"><p>Từ Dần đếm thuận tới tháng '+l.month+(l.leap?' (tháng nhuận giữ nguyên số tháng)':'')+' được '+chi[mod(l.month+1)]+'. Từ đó đếm nghịch theo giờ để an Mệnh tại '+chi[menh]+', đếm thuận để an Thân tại '+chi[than]+'. Can '+l.yearName.split(' ')[0]+' phối cung Mệnh cho '+cuc[n]+'.</p><p>Ngày âm '+l.day+' cộng '+add+' rồi chia '+n+' được '+q+'. Tính Dần là 1, đếm đến '+q+(add?', sau đó '+(add%2?'lùi':'tiến')+' '+add+' cung':'')+'. Tử Vi ở '+chi[tu]+', Thiên Phủ ở '+chi[phu]+'. Từ hai vị trí này an hai vòng chính tinh.</p><p>Độ sáng theo bảng Thiên Tuệ. Tuần ứng với hai chi còn lại ngoài mười năm của tuần Giáp, Triệt tra theo can năm sinh. Đại hạn khởi theo số Cục tại Mệnh. Dương nam và âm nữ đi thuận, âm nam và dương nữ đi nghịch. Tiểu hạn tính từ năm sinh, nam thuận, nữ nghịch. Lưu Thái Tuế theo chi năm xem. Tứ Hóa ở đây thuộc năm sinh. Xem nguồn ở cuối trang.</p></div></details></section>';
  }
- return {chart,display};
+ return {chart,display,palace,stars,cuc};
 })();

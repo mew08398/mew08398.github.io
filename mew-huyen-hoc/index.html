@@ -14,13 +14,15 @@
 <link rel="icon" href="../mew-ai/assets/mew.webp">
 <link rel="stylesheet" href="./dem.css?v=6">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
+<link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
 <script src="./le.js?v=4" defer></script>
 <script src="./dao.js?v=5" defer></script>
-<script src="./tuvi.js?v=4" defer></script>
+<script src="./tuvi.js?v=50e00c16" defer></script>
+<script src="./ban.js?v=9109a01e" defer></script>
 <script src="./luan.js?v=4" defer></script>
 
-<script src="./mew.js?v=4" defer></script>
+<script src="./mew.js?v=b2068abf" defer></script>
 <script src="./tuoi.js?v=5.1" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
@@ -52,7 +54,7 @@
 </div>
 </div>
 </section>
-<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#goi-y">Tìm tuổi &amp; chọn năm</a><a href="#xem">Lập lá số 12 cung</a></div>
+<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#goi-y">Tìm tuổi &amp; chọn năm</a><a href="#xem">Lá số Tử Vi chuyên sâu</a></div>
 <section class="wrap reading" id="phong-tuc">
 <div class="over">✦ &nbsp; NẾP NHÀ VIỆT &nbsp; ✦</div>
 <h2>Phong tục &amp; Văn khấn</h2>
@@ -116,7 +118,7 @@
 </section>
 <section class="wrap reading" id="xem">
 <div class="over">✦ &nbsp; MEW HUYỀN HỌC &nbsp; ✦</div>
-<h2>Khám phá bản thân</h2>
+<h2>Tử Vi &amp; phong thủy</h2>
 <div class="tabs" role="group" aria-label="Cách xem">
 <button data-mode="birth" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m4 15 4-9 9 6 3-8M7 17l10-5M6 4l2-2 2 2-2 2zM2 17l2-2 2 2-2 2zm13-5 2-2 2 2-2 2zM11 16v6m-3-3h6"/></svg>Ngày sinh</button>
 <button data-mode="palm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21 3 12q-1-3 2-2l3 4V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 4-3 7H9zM8 14q5 0 5 5m-2-6 6 1"/></svg>Chỉ tay</button>
@@ -124,15 +126,16 @@
 </div>
 <div class="paper">
 <form id="birth" autocomplete="off">
-<h3>Lá số tử vi · Thần số học · Phong thủy</h3>
-<p class="brief">Nhập ngày sinh dương lịch. Chọn thêm giờ sinh để mở sơ đồ 12 cung, 14 chính tinh và cách hóa giải. Nếu không rõ giờ, Mew chỉ dùng ngày sinh.</p>
+<h3>Lập lá số Tử Vi &amp; xem hướng nhà</h3>
+<p class="brief">Nhập ngày sinh dương lịch và giờ sinh ở Việt Nam để lập lá số. Chọn thêm Nam hoặc Nữ để xem vận hạn theo năm. Chưa rõ giờ vẫn tra được hướng nhà và thần số học.</p>
 <div class="inputs">
 <label>Ngày<input id="dd" type="text" inputmode="numeric" maxlength="2" required placeholder="DD"></label>
 <label>Tháng<input id="mm" type="text" inputmode="numeric" maxlength="2" required placeholder="MM"></label>
 <label>Năm<input id="yyyy" type="text" inputmode="numeric" maxlength="4" required placeholder="YYYY"></label>
 <label>Giờ sinh <small>· tùy chọn</small><select id="bornAt"><option value="">Không rõ giờ</option></select></label>
 </div>
-<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu</button></div>
+<label class="tv-sex">Bảng an hạn và cung phi <small>· tùy chọn</small><select id="tvSex"><option value="">Chưa chọn</option><option value="m">Nam</option><option value="f">Nữ</option></select></label>
+<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu · Quý Sửu</button><a class="link" href="#tu-sach">Tủ sách ↗</a></div>
 </form>
 <div id="photos" hidden>
 <h3 id="photoTitle"></h3><p class="brief" id="photoDesc"></p>
@@ -156,6 +159,22 @@
 </div>
 <div id="out" hidden tabindex="-1"></div>
 <p class="notice">Lời luận mang tính văn hóa và giải trí. Ngày sinh, chỉ tay và khuôn mặt không xác định tính cách, bệnh tật, tuổi thọ hay kết quả tài chính.</p>
+<section class="tv-books" id="tu-sach">
+<div class="over">TỦ SÁCH MEW</div><h3>Đọc lá số có căn cứ từ đâu?</h3>
+<p>Đây là các quy ước văn hóa. Những câu hỏi tự nhìn lại và cách điều chỉnh thói quen do Mew biên soạn. Sách cổ không cung cấp bằng chứng khoa học về tương lai của từng người.</p>
+<details><summary>01 · Sách Tử Vi và cách lập lá số</summary>
+<p><a href="https://www.tuviglobal.com/static/upload/books/demo/1358902266_trich_tuvi%20Dau%20So_VD_TTL.pdf" target="_blank" rel="noopener noreferrer">Tử Vi Đẩu Số Tân Biên · Vân Đằng Thái Thứ Lang ↗</a><br>Đọc phần đầu bản trích để hiểu địa chi, can năm sinh và cách phân âm dương. Biết năm con giáp mới chỉ có địa chi.</p>
+<p><a href="https://tinhban.vn/thu-vien/quanshu?chuong=57" target="_blank" rel="noopener noreferrer">Tử Vi Đẩu Số Toàn Thư · Chương 57, bản đọc Tinh Bàn ↗</a><br>Đối chiếu phép an Mệnh, Thân. Ví dụ tháng Giêng, giờ Tý cho cả hai tại Dần. Đổi sang giờ Sửu thì Mệnh lùi về Sửu, Thân tiến tới Mão.</p></details>
+<details><summary>02 · Bảng an sao và ví dụ kiểm tra</summary>
+<p>Trang theo bộ bài học của Tử Vi Đẩu Số Toàn Thư cho <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/lap-cuc" target="_blank" rel="noopener noreferrer">Cục</a>, phụ tinh nhóm <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-a" target="_blank" rel="noopener noreferrer">A</a>, <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-b" target="_blank" rel="noopener noreferrer">B</a>, <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/sao-phu-nhom-c" target="_blank" rel="noopener noreferrer">C</a> và <a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/dinh-huong-chieu-dai-han" target="_blank" rel="noopener noreferrer">phép an hạn</a>. Mew chọn một số bộ phụ tinh thường dùng, chưa bao gồm mọi dị bản. Tứ Hóa theo can năm sinh, riêng can Tân dùng Cự Môn, Thiên Lương, Văn Khúc và Văn Xương theo thứ tự Lộc, Quyền, Khoa, Kỵ của bảng này.</p>
+<p><a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/thuc-hanh-lap-la-so" target="_blank" rel="noopener noreferrer">Đối chiếu lá số mẫu Quý Sửu ↗</a> · Bấm “Thử lá số mẫu” để lập từ ngày 18/10/1973 dương lịch. Nam, ngày 23 tháng 9 âm lịch, giờ Dần. Kiểm tra Mệnh tại Thân, Thân tại Tý, Mộc tam cục, Tử Vi tại Thân và đại hạn đầu từ 3 đến 12 tuổi mụ.</p>
+<p><a href="https://thientue.vn/sao-mieu-vuong-dac-ham-la-gi.html" target="_blank" rel="noopener noreferrer">Bảng độ sáng Thiên Tuệ ↗</a> · Tra từng chính tinh theo địa chi. Độ sáng là cách phân loại trong một trường phái, không phải thang điểm đánh giá con người.</p>
+<p>Năm xem 2027 là năm Đinh Mùi, tính từ Tết âm lịch. Để xem giai đoạn đầu năm dương lịch trước Tết, hãy chọn năm âm lịch trước đó. Đổi năm xem chỉ thay phần hạn trên lá số, không thay năm cá nhân của thần số học.</p></details>
+<details><summary>03 · Sách phong thủy và tám hướng</summary>
+<p><a href="https://thuvienphongthuy.vn/sach/24-bat-trach-minh-kinh" target="_blank" rel="noopener noreferrer">Bát Trạch Minh Kính · Giới thiệu sách ↗</a> · Tìm hiểu mối liên hệ giữa niên mệnh và phương vị. Phép tính trên trang dùng <a href="https://huyenco.vn/kien-thuc/phong-thuy/cung-phi-bat-trach" target="_blank" rel="noopener noreferrer">bảng cung phi Huyền Cơ</a>, đổi năm vào Tết âm lịch. Số 5 quy về Khôn cho nam và Cấn cho nữ.</p>
+<p><a href="https://thuviensach.vn/img/pdf/1249-duong-trach-tam-yeu-thuviensach.vn.pdf#page=11" target="_blank" rel="noopener noreferrer">Dương Trạch Tam Yếu · Bản đọc tham khảo ↗</a> · Đối chiếu du niên và quan sát ba vị trí cửa, phòng chính, bếp. Tra một hướng chỉ phản ánh một phần của cách xem nhà truyền thống.</p></details>
+</section>
+
 <details><summary>Cách tính và nguồn tham khảo</summary>
 <p>Lịch áp dụng quy tắc âm lịch Việt Nam với múi giờ cố định UTC+7 trong giai đoạn 1900–2099, kể cả khi tra ngày sinh. Ngày sóc và kinh độ Mặt Trời được tính gần đúng. Một số ngày trong lịch sử hoặc sát thời điểm chuyển tháng có thể lệch so với lịch từng địa phương. Năm tuổi chuyển vào Tết âm lịch.</p>
 <p>Ngày hoàng đạo, hắc đạo dựa vào chi của ngày và tháng âm. Tháng nhuận dùng cùng quy tắc với tháng thường. Sáu giờ tốt và sáu giờ xấu dựa vào địa chi ngày. Từ 23h, ô giờ hiện tại dùng giờ Tý của ngày kế tiếp. Cách gọi giữa các ấn phẩm có thể khác nhau.</p>

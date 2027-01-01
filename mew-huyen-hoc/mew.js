@@ -86,12 +86,6 @@ function result(data){
  el.hidden=false;$('error').textContent='';el.focus({preventScroll:true});el.scrollIntoView({block:'start'});
  $('reset').onclick=()=>{resetPhoto();$('birth').reset();$('xem').scrollIntoView()};
 }
-$('out').onclick=e=>{
- const b=e.target.closest('[data-box]');if(!b)return;
- document.querySelectorAll('[data-box]').forEach(item=>item.setAttribute('aria-pressed',item===b));
- document.querySelectorAll('[data-panel]').forEach(panel=>panel.hidden=panel.dataset.panel!==b.dataset.box);
- $('palaceText').focus({preventScroll:true});$('palaceText').scrollIntoView({block:'start'});
-};
 $('birth').oninput=clearResult;
 $('birth').onsubmit=e=>{
  e.preventDefault();clearResult();
@@ -100,8 +94,9 @@ $('birth').onsubmit=e=>{
  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<first||s>now().iso||!Number.isFinite(+dateOf(s))||Lich.dateString(dateOf(s))!==s){
   $('error').textContent='Hãy nhập ngày có thật từ 01/01/1900 đến hôm nay, với năm đủ 4 chữ số.';return}
  result(Mew.birth(s,$('bornAt').value,now().iso));
+ BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value);
 };
-$('example').onclick=()=>{$('dd').value='14';$('mm').value='09';$('yyyy').value='1992';$('bornAt').value='5';$('birth').requestSubmit()};
+$('example').onclick=()=>{$('dd').value='18';$('mm').value='10';$('yyyy').value='1973';$('bornAt').value='2';$('tvSex').value='m';$('birth').requestSubmit()};
 $('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){
