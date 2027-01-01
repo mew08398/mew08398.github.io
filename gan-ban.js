@@ -105,7 +105,7 @@ const ve=tin=>{
   hop.querySelector('h2').textContent=quanh?T('Quanh {t}',{t:tq}):T('Gần bạn lúc này');
   hop.querySelector('.gb-luc').textContent=luc.sau?T('Gợi ý cho {g} {b} {t} {n}',{...chuLuc(luc),n:(x=>EN?EN.doi(x):x)(+luc.ngay.slice(8)+'/'+ +luc.ngay.slice(5,7))}):T('{g} {b} {t}, giờ Sài Gòn',chuLuc(luc));
   const b=el('div','gb-vt'),c=el('p','',tin||(quanh?qt?T('Đang tính từ {t}.',{t:tq}):T('Mèo chưa có vị trí của nơi này, nên tính từ Nhà hát Thành phố.'):r.quanh==='ban'?T('Đang tính từ chỗ bạn đứng.'):r.xa>XA?T('Bạn đang cách trung tâm khoảng {n}, nên Mèo gợi ý quanh Nhà hát Thành phố.',{n:xa(r.xa)}):T('Đang tính từ Nhà hát Thành phố.')));
-  b.append(c);if(!vt||quanh){const n=el('button','nut',T('Dùng vị trí của tôi'));n.type='button';n.onclick=()=>hoi(n);b.append(n,el('p','gb-rieng',T('Vị trí chỉ dùng để tính khoảng cách ngay trên máy bạn. Trang không gửi đi đâu và không lưu lại.')))}
+  const n=el('button','nut',vt&&!quanh?T('Cập nhật vị trí'):T('Dùng vị trí của tôi')),cho=el('p','gb-cho');n.type='button';n.onclick=()=>hoi(n);cho.setAttribute('role','status');b.append(c,n,cho);if(!vt||quanh){b.append(el('p','gb-rieng',T('Vị trí chỉ dùng để tính khoảng cách ngay trên máy bạn. Trang không gửi đi đâu và không lưu lại.')))}
   o.append(b);const mt=chuMetro(luc);if(mt)o.append(el('p','gb-khuya',mt));
   if(r.mo<4&&(p<360||p>=1320))o.append(el('p','gb-khuya',T('Giờ này phần lớn đã đóng cửa. Chỗ ghi giờ mở là nơi mở cửa sớm nhất.')));
   if(!r.nhom.length)o.append(el('p','',T('Chưa tìm được chỗ nào hợp giờ này. Bạn thử xem lịch sự kiện nhé.')));
@@ -116,20 +116,27 @@ const ve=tin=>{
     if(xs.length>4){const n=el('button','gb-them',T('Xem thêm {n} chỗ',{n:xs.length-4}));n.type='button';n.onclick=()=>{n.remove();[...u.children].forEach(x=>x.hidden=false);u.children[4].querySelector('a').focus({preventScroll:true})};s.append(n)}
     o.append(s)}
   o.append(el('p','gb-ghi',T('Khoảng cách tính theo đường chim bay. Dịp lễ, Tết giờ mở cửa có thể đổi.')));hop.scrollTop=0};
-const hoi=nut=>{quanh=null;
-  const hong=m=>{vt=null;ve(m)};
+// Hỏi vị trí. Có trình duyệt (hay gặp khi mở trang ngay trong ứng dụng khác) không trả lời gì, kể cả khi quá timeout, nên tự đếm CHO_LAU rồi hiện cách làm tiếp và nút thử lại.
+// Trả lời muộn vẫn dùng, trừ khi người xem đã đóng bảng hoặc chuyển sang xem quanh nơi khác (phien đổi). Lỗi thì chỉ nghe lần hỏi mới nhất.
+const CHO_LAU=15000;
+let phien=0,lan=0,hen=0;
+const ngung=()=>{phien++;clearTimeout(hen)};
+const hoi=nut=>{const ph=phien,l=++lan,cho=than.querySelector('.gb-cho'),cu=vt&&!quanh,chu=nut.dataset.chu||=nut.textContent;clearTimeout(hen);
+  const bao=m=>{nut.disabled=false;nut.textContent=m?T('Thử lại'):chu;cho.textContent=m};
+  const hong=(m,them)=>{ngung();if(cu)return bao(T('Chưa tìm được vị trí mới, nên Mèo giữ chỗ cũ.'));quanh=null;ve(m);if(them)than.querySelector('.gb-cho').textContent=them};
   if(!navigator.geolocation)return hong(T('Trình duyệt này không xem được vị trí, nên Mèo tính từ Nhà hát Thành phố.'));
-  if(nut){nut.disabled=true;nut.textContent=T('Đang tìm vị trí...')}
-  navigator.geolocation.getCurrentPosition(p=>{vt=[p.coords.latitude,p.coords.longitude];const s=p.coords.accuracy;ve(s>800&&km(vt,GOC)<=XA?T('Đang tính từ chỗ bạn đứng, có thể lệch khoảng {n}.',{n:xa(s/1000)}):'')},
-    e=>hong(e.code===1?T('Bạn chưa cho phép xem vị trí, nên Mèo tính từ Nhà hát Thành phố.'):T('Chưa tìm được vị trí, nên Mèo tính từ Nhà hát Thành phố.')),{maximumAge:60000,timeout:12000})};
+  nut.disabled=true;nut.textContent=T('Đang tìm vị trí...');cho.textContent='';
+  hen=setTimeout(()=>bao(T('Trình duyệt chưa trả lời. Nếu thấy ô hỏi vị trí, bạn chọn Cho phép. Nếu không thấy, hãy mở trang này bằng Chrome hoặc Safari rồi thử lại.')),CHO_LAU);
+  navigator.geolocation.getCurrentPosition(p=>{if(ph!==phien)return;ngung();quanh=null;vt=[p.coords.latitude,p.coords.longitude];const s=p.coords.accuracy;ve(s>800&&km(vt,GOC)<=XA?T('Đang tính từ chỗ bạn đứng, có thể lệch khoảng {n}.',{n:xa(s/1000)}):'')},
+    e=>{if(ph!==phien||l!==lan)return;e.code===1?hong(T('Bạn chưa cho phép xem vị trí, nên Mèo tính từ Nhà hát Thành phố.'),T('Muốn dùng vị trí, bạn bật quyền vị trí cho trang này trong trình duyệt, hoặc mở trang bằng Chrome hay Safari.')):hong(T('Chưa tìm được vị trí, nên Mèo tính từ Nhà hát Thành phố.'))},{maximumAge:cu?0:60000,timeout:12000})};
 // Mở bảng. ngay=true: người xem đã bấm nút ghi rõ là dùng vị trí
 // quanhNoi: tên một nơi, món ăn hoặc sự kiện trên trang, để xem quanh đó có gì
-window.moGanBan=async(ngay,quanhNoi)=>{quanh=quanhNoi||null;
+window.moGanBan=async(ngay,quanhNoi)=>{ngung();const ph=phien;quanh=quanhNoi||null;
   if(!hop){hop=el('dialog','gb');hop.id='gan-ban';hop.setAttribute('aria-labelledby','gb-ten');const d=el('div','gb-dau'),x=el('button','gb-dong');x.type='button';x.setAttribute('aria-label',T('Đóng'));x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const h=el('h2','',T('Gần bạn lúc này'));h.id='gb-ten';d.append(h,el('p','gb-luc',''),x);than=el('div','gb-than');hop.append(d,than);document.body.append(hop);
-    x.onclick=()=>hop.close();hop.addEventListener('click',e=>{if(e.target===hop)hop.close()})}
+    hop.addEventListener('close',ngung);x.onclick=()=>hop.close();hop.addEventListener('click',e=>{if(e.target===hop)hop.close()})}
   if(!hop.open)hop.showModal();
-  if(!ds){than.replaceChildren(el('p','',T('Đang tải...')));try{await tai()}catch{than.replaceChildren(el('p','',T('Mạng đang chập chờn, bạn đóng bảng này rồi thử lại nhé.')));return}}
+  if(!ds){than.replaceChildren(el('p','',T('Đang tải...')));try{await tai()}catch{if(ph===phien)than.replaceChildren(el('p','',T('Mạng đang chập chờn, bạn đóng bảng này rồi thử lại nhé.')));return}if(ph!==phien)return}
   ve('');if(ngay&&!vt&&!quanh)hoi(than.querySelector('.gb-vt button'))};
 // ---- Khung "Giờ này đi đâu?" ở đầu trang du lịch: có sẵn ba gợi ý mà không cần vị trí ----
 const khungNay=document.getElementById('luc-nay');

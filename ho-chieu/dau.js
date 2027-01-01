@@ -79,12 +79,15 @@ const the=(k,dong)=>{const x=H.tim(k);if(!x){hop.close();return}
   than.append(ks,nl,ng,linkGM(k));
   // Dấu vàng: chỉ hỏi vị trí khi bấm, so trên máy, không lưu tọa độ
   if(x.td&&!x.vang&&SO_NGAY(x)===0){const v=el('div','hcd-vang'),b=el('button','',t('Tôi đang ở đây, đổi lấy dấu vàng','I’m here now, make it gold'));b.type='button';const p=el('p','',t('Máy bạn so vị trí một lần rồi quên ngay, không gửi đi đâu.','Your phone checks your location once, then forgets it. Nothing is sent.'));p.setAttribute('aria-live','polite');
-    b.onclick=()=>{b.disabled=true;const xong=c=>{b.disabled=false;p.textContent=c},thuong=t(' Dấu thường vẫn được tính.',' Your regular stamp still counts.');
+    // Trình duyệt không trả lời gì thì sau 15 giây báo và cho bấm lại; trả lời muộn vẫn dùng (như gan-ban.js)
+    let lan=0,roi=true,hen=0;
+    b.onclick=()=>{b.disabled=true;clearTimeout(hen);roi=false;const l=++lan,het=()=>{roi=true;clearTimeout(hen)},xong=c=>{b.disabled=false;p.textContent=c},thuong=t(' Dấu thường vẫn được tính.',' Your regular stamp still counts.');
       if(!navigator.geolocation)return xong(t('Trình duyệt này không xem được vị trí.','This browser can’t read your location.')+thuong);p.textContent=t('Đang tìm vị trí...','Finding you...');
-      navigator.geolocation.getCurrentPosition(q=>{const c=H.cach([q.coords.latitude,q.coords.longitude],x.td),ngoai=c-Math.min(q.coords.accuracy||0,200);
-        if(ngoai<=H.tam(x)){H.doiDau(k,{vang:true});v.replaceChildren(el('p','hcd-duoc',t('Có mặt tại chỗ, dấu của bạn thành dấu vàng!','You’re on the spot, so your stamp is gold!')));d.innerHTML=conDau(H.tim(k));d.classList.remove('lai');void d.offsetWidth;d.classList.add('lai');no(d,14,130);keu(THUD)}
+      hen=setTimeout(()=>xong(t('Trình duyệt chưa trả lời. Nếu thấy ô hỏi vị trí, bạn chọn Cho phép. Nếu không thấy, hãy mở trang này bằng Chrome hoặc Safari rồi bấm lại.','Your browser hasn’t answered yet. If it’s asking about your location, tap Allow. If not, open this page in Chrome or Safari and tap again.')+thuong),15000);
+      navigator.geolocation.getCurrentPosition(q=>{if(roi)return;het();const c=H.cach([q.coords.latitude,q.coords.longitude],x.td),ngoai=c-Math.min(q.coords.accuracy||0,200);
+        if(ngoai<=H.tam(x)){H.doiDau(k,{vang:true});if(!hop.open||!v.isConnected)return;v.replaceChildren(el('p','hcd-duoc',t('Có mặt tại chỗ, dấu của bạn thành dấu vàng!','You’re on the spot, so your stamp is gold!')));d.innerHTML=conDau(H.tim(k));d.classList.remove('lai');void d.offsetWidth;d.classList.add('lai');no(d,14,130);keu(THUD)}
         else xong(t('Bạn đang cách nơi này khoảng ','You are about ')+(c<950?Math.max(50,Math.round(c/50)*50)+' m':(c/1000).toLocaleString(EN?'en':'vi',{maximumFractionDigits:c<1e4?1:0})+' km')+t('.',' away.')+thuong)},
-        e=>xong((e.code===1?t('Bạn chưa cho phép xem vị trí.','Location access is off.'):t('Chưa tìm được vị trí.','Couldn’t find your location.'))+thuong),{enableHighAccuracy:true,maximumAge:30000,timeout:12000})};
+        e=>{if(roi||l!==lan)return;het();xong((e.code===1?t('Bạn chưa cho phép xem vị trí.','Location access is off.'):t('Chưa tìm được vị trí.','Couldn’t find your location.'))+thuong)},{enableHighAccuracy:true,maximumAge:30000,timeout:12000})};
     v.append(b,p);than.append(v)}
   const cuoi=el('div','hcd-cuoi'),ok=el('button','nut',t('Xong','Done'));ok.type='button';ok.onclick=()=>hop.close();cuoi.append(ok);
   if(!oHoChieu){const a=el('a','nut sang',t('Xem hộ chiếu','See my passport'));a.href=trangHC;a.onclick=luu;cuoi.append(a)}
