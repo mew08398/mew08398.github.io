@@ -274,7 +274,7 @@ Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt đ�
 
 ## Kênh mạng xã hội (`nguon/kenh.js`)
 
-Chủ trang yêu cầu (31/12/2026): dẫn từ trang du lịch về TikTok, Threads, Instagram (@mew08398) và Facebook (mew8398, không có số 0), lời mời viết sao cho người xem muốn bấm và theo dõi. Khung `#kenh` nằm sau mục Buổi tối, hàng biểu tượng ở chân trang. Lời mời chỉ nói điều kênh thật sự có. Sửa xong chạy `node nguon/build.js`, đổi chữ thì sửa cả `ngon-ngu/en-trang.js`.
+Chủ trang yêu cầu (31/12/2026): dẫn từ trang du lịch về TikTok, Threads, Instagram (@mew08398) và Facebook (mew8398, không có số 0), từ 1/1/2027 thêm YouTube (kênh Mèo Mơ Mộng), lời mời viết sao cho người xem muốn bấm và theo dõi. Khung `#kenh` nằm sau mục Buổi tối, hàng biểu tượng ở chân trang. Lời mời chỉ nói điều kênh thật sự có. Link YouTube là địa chỉ cố định theo mã kênh: tên người dùng đang là @meo.momong, sẽ đổi thành @mew08398, khi đó link không cần sửa. Sửa xong chạy lại các lệnh build của mọi trang (chân trang dùng chung), đổi chữ thì sửa cả `ngon-ngu/en-trang.js`.
 
 ## Chân trang
 
