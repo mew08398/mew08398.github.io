@@ -5,8 +5,9 @@
 (async()=>{
 const q=new URLSearchParams(location.search),W=+q.get('w')||360,Hh=+q.get('h')||780,cho=ms=>new Promise(r=>setTimeout(r,ms));
 const TRANG=['/','/su-kien/','/xu-huong/','/bi-quyet/','/di-lai/','/cam-nang/','/ho-chieu/','/en/','/en/events/','/en/getting-around/','/en/guide/','/en/passport/','/404.html','/mat-mang.html','/bao-cao/','/mew-ai/','/mew-ai/oppo-find-x9/','/mew-gia-dinh/','/mew-huyen-hoc/','/mew-ky-nang/'];
-await cho(600);
-const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';f.setAttribute('aria-hidden','true');document.body.append(f);const loi=[];
+const o=document.createElement('div');const hop=o.attachShadow({mode:'closed'});hop.innerHTML='<style>iframe{display:block;border:0;outline:1px solid #c33}</style>'; // khung nằm trong vùng kín để bản đọc trang của trình duyệt thử không dài
+document.body.append(o);await cho(300);
+const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';hop.append(f);const loi=[];
   const xong=new Promise(r=>f.onload=r);f.src=p;
   // gắn bắt lỗi sớm nhất có thể
   for(let i=0;i<400;i++){try{if(f.contentWindow.location.pathname===new URL(p,location).pathname)break}catch{}await cho(5)}
@@ -26,7 +27,7 @@ const do1=(w,d,goc=d.body)=>{const ra=new Set(),R=d.documentElement.clientWidth;
   return ra};
 if(!q.get('ra')){const{d,w}=await mo(q.get('p')||'/');for(const t of(q.get('bam')||'').split('|').filter(Boolean)){const b=[...d.querySelectorAll('button,summary,a,label')].filter(x=>(x.getAttribute('aria-label')||x.textContent).replace(/\s+/g,' ').trim().includes(t)&&x.getClientRects().length);b[0]?.click();await cho(700)}
   if(q.has('y'))w.scrollTo({top:+q.get('y'),behavior:'instant'});const t=q.get('toi')&&d.querySelector(q.get('toi'));t?.scrollIntoView({behavior:'instant'});return}
-const luu={...localStorage},pre=document.createElement('pre');document.body.append(pre);const in1=s=>pre.textContent+=s+'\n';
+const luu={...localStorage},pre=document.createElement('pre');document.body.prepend(pre);const in1=s=>pre.textContent+=s+'\n';
 for(const p of(q.get('p')||'').split(',').filter(Boolean).concat(q.get('p')?[]:TRANG)){const{f,w,d,loi}=await mo(p);
   w.alert=w.confirm=w.print=()=>true;w.open=()=>null;try{Object.defineProperty(w.navigator,'share',{value:undefined,configurable:true});Object.defineProperty(w.navigator,'mediaDevices',{value:undefined,configurable:true});Object.defineProperty(w.navigator,'geolocation',{value:{getCurrentPosition(a,b){b&&b({code:1})}},configurable:true})}catch{}
   d.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');await cho(1200);
@@ -35,5 +36,5 @@ for(const p of(q.get('p')||'').split(',').filter(Boolean).concat(q.get('p')?[]:T
       const hop=d.querySelector('dialog[open]');for(const x of do1(w,d,hop||d.body))if(!a.has(x)){a.add(x);moi.add(x+'  ← bấm ['+k.slice(0,60)+']')}}
     in1('  bấm '+so+' nút');for(const x of moi)in1('  + '+x)}
   for(const x of new Set(loi))in1('  '+x);f.remove()}
-localStorage.clear();for(const k in luu)localStorage.setItem(k,luu[k]);in1('HẾT');
+localStorage.clear();for(const k in luu)localStorage.setItem(k,luu[k]);in1('XONG-CA-BAI');
 })();
