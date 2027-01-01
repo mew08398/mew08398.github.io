@@ -13,9 +13,12 @@ function validate(s){
  assert(s.meta.timezone==='Asia/Ho_Chi_Minh'&&typeof s.meta.updatedAt==='string'&&s.meta.updatedAt.trim(),'Missing source version');
  const ids=new Set();
  for(const e of s.suKien){
-  assert(e&&typeof e.tieuDeGoc==='string'&&e.tieuDeGoc.trim()&&validDay(e.ngay),'Missing title/date');
-  for(const k of ['gio','diaDiem','ghiChu'])assert.equal(typeof e[k],'string','Missing field '+k);
-  assert(Array.isArray(e.phanLoai)&&e.phanLoai.every(v=>typeof v==='string')&&typeof e.gioTamGiuCho==='boolean','Missing ticket or time flags');
+  assert(e&&typeof e.tieuDeGoc==='string'&&e.tieuDeGoc.trim(),'Missing title');
+  const temporary=/\b(?:check sau|note tạm|note tam)\b/iu.test([e.tieuDeGoc,e.phanLoai,e.ghiChu].join(' '));
+  assert(validDay(e.ngay)||(temporary&&!e.ngay),'Invalid date');
+  for(const k of ['gio','diaDiem','ghiChu'])assert(typeof e[k]==='string'||(temporary&&e[k]==null),'Invalid field '+k);
+  assert((temporary&&e.phanLoai==null)||(Array.isArray(e.phanLoai)&&e.phanLoai.every(v=>typeof v==='string')),'Invalid labels');
+  assert(typeof e.gioTamGiuCho==='boolean'||(temporary&&e.gioTamGiuCho==null),'Invalid time flag');
   for(const end of [e.den,e.ngayKetThuc,e.ngayDen])if(end)assert(validDay(end)&&end>=e.ngay,'Invalid end date');
   if(e.id!=null){assert(!ids.has(String(e.id)),'Duplicate ID');ids.add(String(e.id))}
  }
