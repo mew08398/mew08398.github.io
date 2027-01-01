@@ -428,11 +428,11 @@ function channels(){
  const group=el('div','mw-socials');
  // Liên kết chuẩn theo nguon/kenh.js. Dùng mã kênh YouTube để tránh phụ thuộc tên người dùng.
  const profiles=[
-  ['Facebook','mew8398','https://www.facebook.com/mew8398'],
-  ['Threads','@mew08398','https://www.threads.com/@mew08398'],
   ['TikTok','@mew08398','https://www.tiktok.com/@mew08398'],
+  ['Facebook','mew8398','https://www.facebook.com/mew8398'],
+  ['YouTube','Mèo Siêu Quậy · @mew08398','https://www.youtube.com/channel/UCcKOB5UGSo5JV6tHoF_QE7w'],
   ['Instagram','@mew08398','https://www.instagram.com/mew08398/'],
-  ['YouTube','Mèo Mơ Mộng','https://www.youtube.com/channel/UCcKOB5UGSo5JV6tHoF_QE7w']
+  ['Threads','@mew08398','https://www.threads.com/@mew08398']
  ];
  for(const [name,account,url] of profiles){
    const row=el('a','mw-row');row.href=url;row.rel='noopener noreferrer me';row.target='_blank';

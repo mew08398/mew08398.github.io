@@ -125,11 +125,11 @@ html:has(body.mw-ready){scroll-padding-bottom:calc(84px + env(safe-area-inset-bo
 #mw-sheet input:has(+.mw-groups){position:sticky;top:73px;z-index:1;margin-bottom:12px}
 #mw-sheet .mw-socials .mw-row{padding:10px 8px;gap:14px}
 #mw-sheet .mw-socials small{margin:2px 0 0;color:#53655f;font-size:13px}
-#mw-sheet .mw-socials .mw-row::before{content:"";width:10px;height:10px;border-radius:50%;background:#1877f2;flex:none}
-#mw-sheet .mw-socials .mw-row:nth-child(2)::before{background:#222}
-#mw-sheet .mw-socials .mw-row:nth-child(3)::before{background:#009996}
-#mw-sheet .mw-socials .mw-row:nth-child(4)::before{background:#c83477}
-#mw-sheet .mw-socials .mw-row:nth-child(5)::before{background:#d32b28}
+#mw-sheet .mw-socials .mw-row::before{content:"";width:10px;height:10px;border-radius:50%;background:#222;flex:none}
+#mw-sheet .mw-socials .mw-row[href^="https://www.facebook.com/"]::before{background:#1877f2}
+#mw-sheet .mw-socials .mw-row[href^="https://www.youtube.com/"]::before{background:#d32b28}
+#mw-sheet .mw-socials .mw-row[href^="https://www.instagram.com/"]::before{background:#c83477}
+#mw-sheet .mw-socials .mw-row[href^="https://www.threads.com/"]::before{background:#009996}
 #mw-sheet .mw-socials span{flex:1}
 #mw-sheet .mw-local{justify-content:flex-start;font-size:14px;text-align:left;background:#f0f6f4;min-height:46px}
 #mw-sheet .mw-local svg{order:1;margin-left:auto}
