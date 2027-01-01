@@ -152,3 +152,74 @@ dialog::backdrop{background:#090c21bb;backdrop-filter:blur(4px)}body:has(dialog[
  #qInputs small:not(:empty){font-size:12px}.quickBox .row{justify-content:space-between}
 }
 @media(max-width:365px){.choices button{flex-direction:column;text-align:center}.home{display:none}#nhanh h2{font-size:26px}}
+/* Sổ tay theo ngày */
+#phong-tuc{padding-bottom:0}
+#phong-tuc h2{margin-bottom:12px}
+#upcoming{background:#f5ead4;color:#73501d;border-radius:30px;font-weight:700;font-size:14px;padding:9px 18px}
+#riteTabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px auto;max-width:810px}
+#riteTabs button{background:white;border:1px solid var(--line);border-radius:30px;padding:11px 16px;font-size:14px;font-weight:bold}
+#riteTabs button[aria-pressed=true],.wheel button[aria-pressed=true]{background:#302951;color:white;border-color:#302951}
+#riteTabs button:hover,.wheel button:hover,.yearList button:hover{border-color:var(--purple)}
+#riteBody{scroll-margin:12px}#riteBody h3{font-size:31px}.ritehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:12px}
+.ritehead p{color:var(--purple);font-size:14px;margin-top:6px;font-weight:700}
+.riteCols{display:grid;grid-template-columns:1fr 1fr;gap:24px;line-height:1.75;font-size:15px;margin:20px 0}
+.riteCols ol{padding-left:1.2em;margin:8px 0}.riteCols li{padding-left:6px;margin:7px 0}.riteCols li::marker{color:var(--purple);font-weight:700}
+.prayer{padding:22px;background:#fbf5ea;border:1px solid #e5d4b4;color:#493620;border-radius:16px;scroll-margin:20px}
+.prayer p{margin:14px 0;font:400 18px/1.7 var(--serif)}
+.prayer.large{grid-column:1/-1}.prayer.large p{font-size:24px}.prayer b{color:#7f551b}
+#riteBody .sources{font-size:13px;color:var(--purple);margin-top:12px}
+/* Luận giải */
+.lead,.reason,.remedy,.forecast,.chapter,.yearList{text-align:left;line-height:1.72;font-size:15px;margin:18px 0}
+.lead{background:#292445;color:#f9f5ff;padding:22px 24px;border-radius:16px}
+.lead h3,.chart .lead h3{color:var(--gold);font-size:25px;margin-bottom:10px}
+.lead:first-child,.reason:first-child{margin-top:0}
+.reason b,.inside>b{color:#473478}
+.remedy{background:#ebf6f0;padding:15px 18px;border-left:4px solid #40846b;color:#184c40;border-radius:0 14px 14px 0}
+.reason p,.remedy p,.pairs .remedy p,.pairs .reason p{font-size:15px;margin:5px 0 0;line-height:1.75}
+#out>.reason,#out>.remedy{padding:17px 22px}
+#out>.reason{background:white;border:1px solid var(--line);border-radius:15px}
+.pairs{grid-template-columns:minmax(0,1fr)}
+.pairs article{padding:24px;border-color:#dfd8ef}
+.pairs article h3{font-size:19px!important}
+.pairs .verdict{font-size:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pairs article>:last-child,.inside>:last-child{margin-bottom:0}
+.yearList button{display:grid;grid-template-columns:105px 1fr;width:100%;gap:20px;text-align:left;border:1px solid var(--line);border-radius:14px;margin-top:10px;padding:12px 18px;align-items:center;font-size:14px}
+.yearList small{display:block;font-size:13px}.yearList b{font-size:18px;color:#473478}
+.yearList button[aria-pressed=true]{background:#f0ecfe;border-color:#9b88d4}
+.yearList h3,.forecast h3{margin-bottom:10px;font-size:26px}
+.chapter{border:1px solid var(--line);border-radius:15px;background:#fff}
+.chapter summary{color:#483572;padding:16px 18px}
+.inside{padding:0 18px 18px}.inside p{font-size:15px;color:inherit}
+.directions,.months{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 18px}
+.directions span,.months div{background:#f3f0fa;color:#433764;padding:12px 14px;border-radius:12px;font-size:13px}
+.directions strong,.months b{display:block;font-size:16px}.months{grid-template-columns:repeat(3,1fr)}
+.months div{font-size:15px;padding:16px}.months b{margin:6px 0}
+.chart{padding:24px}.chart>h3{font-size:27px;margin:22px 0 6px}
+.chart>p,#palaceText p{font-size:15px}
+.wheel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 22px}
+.wheel button,.heart{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 3px;gap:3px;min-height:98px}
+.wheel button{border:1px solid #d9d3ea;background:#f9f7fd}
+.wheel small{font-size:12px;opacity:.85}.wheel button span{font-size:13px}
+.heart{grid-column:2/4;grid-row:2/4;background:#f9eed8;color:#765324}
+.heart b{font:600 28px var(--serif)}#palaceText{scroll-margin:16px;outline:none}#palaceText h3{font-size:24px;margin-bottom:8px}
+@media(max-width:740px){
+ #upcoming{font-size:13px}#riteTabs{gap:6px}#riteTabs button{font-size:13px;padding:9px 12px}
+ .riteCols,.months{grid-template-columns:1fr;gap:10px}
+ .directions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ritehead h3{font-size:26px}.prayer,.lead,.pairs article,.chart{padding:16px}
+ .yearList button{grid-template-columns:75px 1fr;padding:10px;gap:8px;font-size:13px}
+ .yearList b{font-size:16px}.yearList small{font-size:12px}
+ .chart .wheel{margin-inline:-9px;gap:4px}
+ .wheel button{padding:7px 2px;line-height:1.35;min-height:92px;border-radius:9px;font-size:13px}
+ .wheel button span{font-size:12px}.heart b{font-size:20px}.heart span{font-size:13px}
+ .remedy{padding:12px}.chart .lead h3,.lead h3{font-size:22px}
+ #phong-tuc .jump{font-size:13px}.inside{padding:0 12px 12px}
+ .pairs article h3{font-size:17px!important}
+}
+.shortcuts{display:flex;gap:8px;max-width:928px;margin-top:20px}
+.shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;flex:1;padding:14px 5px;background:#eee8fa;border:1px solid #e0d8ef;border-radius:14px;font-size:15px;font-weight:bold;color:#43366d}
+.shortcuts a:nth-child(2){background:#ffeded;border-color:#f3d6d6;color:#873852}
+.shortcuts a:nth-child(3){background:#e4f4ee;border-color:#cce8df;color:#25584a}
+.shortcuts a:hover{border-color:currentColor}
+#phong-tuc{padding-top:30px}
+@media(max-width:650px){.shortcuts{gap:5px}.shortcuts a{font-size:13px;padding:12px 6px;line-height:1.5}}

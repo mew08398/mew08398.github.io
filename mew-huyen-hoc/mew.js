@@ -9,6 +9,7 @@ const formatHour=h=>pad(h.from)+'h–'+pad(h.to)+'h';
 const weekdays='Chủ nhật|Thứ hai|Thứ ba|Thứ tư|Thứ năm|Thứ sáu|Thứ bảy'.split('|');
 let clock=now(),selected=clock.iso,good=true,follow=true;
 function render(){
+ NepNha.sync(selected);
  const l=get(selected),[y,m,d]=selected.split('-'),isToday=selected===clock.iso;
  $('before').disabled=selected===first;$('after').disabled=selected===last;
  $('clock').textContent=clock.time;
@@ -25,6 +26,7 @@ function render(){
     return '<div'+(active?' class="activeHour" aria-current="time"':'')+'><b>'+h.name+'</b><span>'+formatHour(h)+'</span></div>';
  }).join('');
 }
+NepNha.select=select;
 function select(s,live=false){if(s<first||s>last)return;selected=s;follow=live;render()}
 $('before').onclick=()=>select(move(selected,-1));$('after').onclick=()=>select(move(selected,1));
 $('today').onclick=()=>select(now().iso,true);
@@ -79,11 +81,17 @@ function result(data){
  const el=$('out');
  el.innerHTML='<div class="over">✦ &nbsp; GÓC CHIÊM NGHIỆM &nbsp; ✦</div><h2>'+data.title+'</h2><p>'+data.subtitle+'</p>'+
  '<div class="stats">'+data.stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'+
- '<div class="cards">'+data.parts.map((p,i)=>'<article><h3><span>✧</span> '+Mew.subjects[i]+'</h3><p>'+p+'</p></article>').join('')+'</div>'+
+ data.deep+'<div class="cards">'+data.parts.map((p,i)=>'<article><h3><span>✧</span> '+Mew.subjects[i]+'</h3><p>'+p+'</p></article>').join('')+'</div>'+
  '<p class="basis">'+data.basis+'</p><p class="fine">Xem vui để tự suy ngẫm. Không dùng kết quả để chẩn đoán bệnh hay quyết định đầu tư.</p><button id="reset" class="secondary">Xóa dữ liệu &amp; xem lại</button>';
  el.hidden=false;$('error').textContent='';el.focus({preventScroll:true});el.scrollIntoView({block:'start'});
  $('reset').onclick=()=>{resetPhoto();$('birth').reset();$('xem').scrollIntoView()};
 }
+$('out').onclick=e=>{
+ const b=e.target.closest('[data-box]');if(!b)return;
+ document.querySelectorAll('[data-box]').forEach(item=>item.setAttribute('aria-pressed',item===b));
+ document.querySelectorAll('[data-panel]').forEach(panel=>panel.hidden=panel.dataset.panel!==b.dataset.box);
+ $('palaceText').focus({preventScroll:true});$('palaceText').scrollIntoView({block:'start'});
+};
 $('birth').oninput=clearResult;
 $('birth').onsubmit=e=>{
  e.preventDefault();clearResult();
@@ -93,7 +101,7 @@ $('birth').onsubmit=e=>{
   $('error').textContent='Hãy nhập ngày có thật từ 01/01/1900 đến hôm nay, với năm đủ 4 chữ số.';return}
  result(Mew.birth(s,$('bornAt').value,now().iso));
 };
-$('example').onclick=()=>{$('dd').value='14';$('mm').value='09';$('yyyy').value='1992';$('bornAt').value='';$('birth').requestSubmit()};
+$('example').onclick=()=>{$('dd').value='14';$('mm').value='09';$('yyyy').value='1992';$('bornAt').value='5';$('birth').requestSubmit()};
 $('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){

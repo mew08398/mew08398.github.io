@@ -33,7 +33,20 @@ const Mew=(()=>{
   const [title,character,love,money]=traits[num];
   const hour=h===''?'':' · Giờ '+Lich.chi[+h];
   const hourHint=h===''?'':' Giờ '+Lich.chi[+h]+' gợi thêm hình ảnh '+['đêm tĩnh để nảy ra ý mới','kiên trì làm việc thầm lặng','bình minh của một khởi đầu','đón nắng sớm và mở lời','một buổi sáng có kế hoạch','tập trung trước giờ nghỉ','nắng trưa đầy sức sống','một khoảng chậm giữa ngày','sự linh hoạt lúc chuyển việc','thu xếp mọi thứ khi chiều về','quây quần sau một ngày dài','buông công việc để nghỉ ngơi'][+h]+'.';
-  return {title,subtitle:'Âm lịch '+l.day+'/'+l.month+(l.leap?' nhuận':'')+' năm '+l.yearName+hour,
+  const [symbol,message]=Dao.image(l.year);
+  const birthDay=Lich.reduce(d);
+  const months=Array.from({length:3},(_,i)=>{
+    const dt=new Date(Date.UTC(+year,+now.slice(5,7)-1+i,1));
+    const yr=dt.getUTCFullYear(),mo=dt.getUTCMonth()+1;
+    const v=Lich.reduce(Lich.sum(iso.slice(5)+yr)),z=Lich.reduce(v+mo);
+    return '<div><small>Tháng '+mo+'/'+yr+'</small><b>'+z+' · '+phases[z]+'</b><p>'+actions[z]+'</p></div>';
+  }).join('');
+  const anchor=Lich.reduce(num);
+  const shadows=['','tự gánh việc để giữ quyền chủ động','nhường quá nhiều rồi thấy mình bị bỏ quên','chia sức cho nhiều ý tưởng','khó thay đổi kế hoạch đã chốt','hào hứng lúc đầu nhưng nhanh muốn đổi hướng','chăm lo cho người khác đến quên mình','phân tích mãi mà ngại thử','đo giá trị bản thân bằng kết quả','khó buông một việc đã hết vai trò'];
+  const balance=['','Chọn một quyết định để cùng bàn, dù bạn đã có sẵn câu trả lời.','Nêu mong muốn của mình trước khi hỏi ý kiến người còn lại.','Ghi nhanh ý tưởng mới rồi trở về hoàn tất việc đang làm.','Xác định một phần lịch trình có thể thay đổi mà không ảnh hưởng đến mục tiêu.','Giữ một mốc hoàn thành tối thiểu trước khi chuyển sang trải nghiệm mới.','Hỏi xem ai có thể thay mình một buổi và nhận sự giúp đỡ đó.','Đặt hạn cho việc tìm hiểu và thử một bước có thể điều chỉnh.','Cuối tuần ghi cả một việc đáng tự hào dù chưa có con số đo lường.','Nói lời cảm ơn, bàn giao phần cần giữ và chọn thời điểm khép lại.'];
+  const deep=TuVi.display(l,h)+Dao.lead(l.nap+' · '+symbol,message)+Dao.lines('Luận số '+num+' với ngày sinh '+d,'Số chủ đạo gợi nét '+title.toLowerCase()+'. Riêng ngày '+d+' rút gọn thành '+birthDay+', gợi cách hành động của '+traits[birthDay][0].toLowerCase()+'. '+(birthDay===anchor?'Hai con số cùng nhấn vào một chủ đề.':'Hãy thử vận dụng cả hai góc nhìn vào cùng một việc.')+' Điểm dễ nghiêng quá mức là '+shadows[anchor]+'.')+Dao.fix('Cân bằng thói quen',balance[anchor])+
+   '<div class="forecast"><h3>Ba tháng từ hiện tại</h3><div class="months">'+months+'</div><p class="fine">Tháng cá nhân lấy số năm cá nhân cộng tháng dương rồi rút gọn. Đây là gợi ý tự nhìn lại, không dự đoán sự kiện.</p></div>'+Dao.house(l.year);
+  return {deep,title,subtitle:'Âm lịch '+l.day+'/'+l.month+(l.leap?' nhuận':'')+' năm '+l.yearName+hour,
     stats:[['Số chủ đạo',num],['Năm cá nhân '+year,phase],['Nạp âm',l.nap]],
     parts:[character+' Tuổi '+l.yearName+' trong dân gian gắn với '+animals[l.animal]+'.'+hourHint,
     'Năm '+year+' · '+phases[phase]+'. '+actions[phase],love,rest[(num+phase)%rest.length],money,
@@ -60,7 +73,18 @@ const Mew=(()=>{
   const heading=isPalm?theme[0]+' · '+names[j]:theme[0]+' · Hành '+e;
   const detail=isPalm?'Đường '+theme[0].toLowerCase()+' là biểu tượng về '+theme[2]+'.':'Chủ đề '+theme[0].toLowerCase()+' gợi suy ngẫm về '+theme[1]+'.';
   const [title,character,love,money]=traits[n];
-  return {title:heading,subtitle:detail,stats:[['Biểu tượng',title],['Tông ảnh',color]],parts:[
+  const examples=[
+   [['Giữ lời nói thẳng nhưng mềm','Đổi câu “Bạn chẳng bao giờ nghe” thành “Khi câu chuyện bị ngắt, mình thấy hụt hẫng. Mình nói nốt được không?”'],['Lắng nghe mà vẫn giữ chính kiến','Sau khi nhắc lại điều đã nghe, thêm một câu về điều bạn thực sự mong muốn.'],['Chia sẻ khi cảm xúc đang mạnh','Viết riêng điều đã xảy ra và điều mình suy diễn. Chỉ đem phần đầu ra hỏi lại.']],
+   [['Tìm ngoại lệ cho lập luận','Chọn một giả định bạn tin chắc nhất rồi tìm một ví dụ khiến bạn có thể đổi ý.'],['Chốt lựa chọn khi còn phân vân','Viết hai phương án và điều sẽ mất khi chọn từng phương án. Chọn bước đầu có thể đảo ngược.'],['Biến ý tưởng thành việc làm','Vẽ ba nhánh cho vấn đề, đánh dấu nhánh có thể kiểm tra ngay rồi đặt một cuộc hẹn để thử.']],
+   [['Giữ nếp mà không cứng nhắc','Chọn một thói quen và một phiên bản ngắn hơn cho ngày quá bận.'],['Để ý nhịp nghỉ','Quan sát ba ngày liên tiếp xem lúc nào bạn thường nhận thêm việc dù lịch đã kín. Chủ động để trống một khoảng.'],['Thử điều mới có chừng mực','Khi đổi lịch sinh hoạt, thử từng điều một để nhận ra thay đổi nào thực sự phù hợp.']]
+  ];
+  const [challenge,exercise]=isPalm?examples[i][j]:[
+    ['Khi dự tính quá nhiều','Viết ra việc cần hoàn thành hôm nay và một điều có thể hoãn mà không ảnh hưởng tới ai.'],
+    ['Khi mất tập trung','Chọn một cuộc nói chuyện để đặt điện thoại sang bên. Sau đó thử kể lại điều người kia thực sự cần.'],
+    ['Khi khó mở lời','Kể một kỷ niệm cụ thể thay vì một lời khen chung chung. Hỏi điều người kia nhớ nhất về lần ấy.']
+  ][i];
+  const deep=Dao.lead('Cách đọc biểu tượng',isPalm?'Bạn chọn '+theme[1]+', dáng '+names[j].toLowerCase()+'. Ở đây nét thẳng gợi sự trực tiếp, nét cong nhẹ gợi cân bằng và nét cong rõ gợi sự linh hoạt. Không lấy chiều dài đường tay để luận tuổi thọ.':'Bạn chọn chủ đề '+theme[1]+'. Màu ảnh được liên tưởng với '+meaning+'. Hãy thử nhìn lại một tình huống gần đây liên quan đến chủ đề này. Ảnh không dùng để suy đoán nhân cách hay vận mệnh.')+Dao.fix(challenge,exercise);
+  return {deep,title:heading,subtitle:detail,stats:[['Biểu tượng',title],['Tông ảnh',color]],parts:[
     'Hình tượng “'+title+'” gợi một câu hỏi. '+character.slice(character.indexOf('. ')+2),
     question+' '+actions[(n+tone-1)%9+1],love,rest[(tone+i+j)%5],money,'Bảng màu hành '+e+' tượng trưng cho '+meaning+'. Để thử tông '+color+', bạn có thể dùng '+obj+'.'],
     basis:(isPalm?'Dáng đường do bạn chọn hoặc xác định bằng độ lệch của điểm giữa so với đoạn nối hai đầu. ':'Bạn đã chọn chủ đề '+theme[0].toLowerCase()+'. ')+

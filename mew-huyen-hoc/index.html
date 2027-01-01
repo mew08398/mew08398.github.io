@@ -12,18 +12,22 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=2">
+<link rel="stylesheet" href="./dem.css?v=4">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <script src="./lich.js?v=1" defer></script>
-<script src="./luan.js?v=1" defer></script>
-<script src="./mew.js?v=1" defer></script>
-<script src="./tuoi.js?v=1" defer></script>
+<script src="./le.js?v=4" defer></script>
+<script src="./dao.js?v=4" defer></script>
+<script src="./tuvi.js?v=4" defer></script>
+<script src="./luan.js?v=4" defer></script>
+
+<script src="./mew.js?v=4" defer></script>
+<script src="./tuoi.js?v=4" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 </head>
 <body>
 <header id="top"><nav class="wrap flex">
 <a class="logo" href="./"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M29 4A19 19 0 1 0 40 26 16 16 0 0 1 29 4Z"/><path d="m31 10 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>Mew Huyền Học</a>
-<a class="menu" href="#lich">Lịch vạn niên</a><a href="#nhanh">Xem tuổi</a><a class="menu" href="#xem">Luận giải</a>
+<a class="menu" href="#lich">Lịch vạn niên</a><a href="#phong-tuc" class="menu">Văn khấn</a><a href="#nhanh">Xem tuổi</a><a class="menu" href="#xem">Luận giải</a>
 <a href="../mew-ai/">Mew AI</a><a href="../" aria-label="Trang chủ Mèo Siêu Quậy" title="Trang chủ" class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg></a>
 </nav></header>
 <main>
@@ -43,9 +47,18 @@
 <div class="hours">
 <div class="hourTop flex"><h2>Giờ tốt &amp; giờ xấu</h2><div class="toggle flex"><button id="lucky" aria-pressed="true">Hoàng đạo</button><button id="unlucky" aria-pressed="false">Hắc đạo</button></div></div>
 <div id="hours" aria-live="polite"></div>
-<p class="legend">Theo quan niệm dân gian. Giờ Tý kéo dài từ 23h hôm trước đến 1h ngày đang xem.</p>
+<p class="legend">Theo quan niệm dân gian. Giờ Tý từ 23h hôm trước đến 1h ngày đang xem. Nếu trùng giờ hắc đạo, có thể đổi giờ khi thuận tiện. Việc khẩn cấp luôn ưu tiên làm ngay.</p>
 </div>
 </div>
+</section>
+<div class="shortcuts wrap"><a href="#phong-tuc">Phong tục &amp; Văn khấn</a><a href="#nhanh">Xem tuổi gia đình</a><a href="#xem">Lập lá số 12 cung</a></div>
+<section class="wrap reading" id="phong-tuc">
+<div class="over">✦ &nbsp; NẾP NHÀ VIỆT &nbsp; ✦</div>
+<h2>Phong tục &amp; Văn khấn</h2>
+<button id="upcoming"></button>
+<div id="riteTabs" role="group" aria-label="Chọn dịp lễ"></div>
+<div id="riteBody" class="paper"></div>
+
 </section>
 <section class="wrap reading" id="nhanh">
 <div class="over">✦ &nbsp; GIA ĐÌNH &amp; CUỘC SỐNG &nbsp; ✦</div>
@@ -64,7 +77,7 @@
 <div id="qInputs"></div>
 <button type="button" class="convert link" id="toggleCheck" aria-expanded="false">Sinh đầu năm? Kiểm tra năm âm lịch</button>
 <div id="convertYear" hidden><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="lookup"></label><p id="lookupResult" role="status"></p></div>
-<div class="row flex"><button class="primary" type="submit">Xem kết quả <span>→</span></button><button type="button" class="link" id="quickDemo">Thử năm mẫu</button><button type="button" id="quickClear">Xóa</button></div>
+<div class="row flex"><button class="primary" type="submit">Xem luận giải chi tiết <span>→</span></button><button type="button" class="link" id="quickDemo">Thử năm mẫu</button><button type="button" id="quickClear">Xóa</button></div>
 <p id="qError" role="alert"></p></form>
 <div id="qOut" hidden tabindex="-1"></div>
 <p class="fine">Tra cứu theo quan niệm dân gian. Tuổi không quyết định hạnh phúc, khả năng của trẻ hay thành công trong hợp tác. Năm sinh chỉ được xử lý trên thiết bị này.</p>
@@ -81,15 +94,15 @@
 </div>
 <div class="paper">
 <form id="birth" autocomplete="off">
-<h3>Tử vi tuổi sinh · Thần số học · Phong thủy</h3>
-<p class="brief">Nhập ngày sinh dương lịch. Mew sẽ đổi sang âm lịch Việt Nam để tra tuổi và ngũ hành.</p>
+<h3>Lá số tử vi · Thần số học · Phong thủy</h3>
+<p class="brief">Nhập ngày sinh dương lịch. Chọn thêm giờ sinh để mở sơ đồ 12 cung, 14 chính tinh và cách hóa giải. Nếu không rõ giờ, Mew chỉ dùng ngày sinh.</p>
 <div class="inputs">
 <label>Ngày<input id="dd" type="text" inputmode="numeric" maxlength="2" required placeholder="DD"></label>
 <label>Tháng<input id="mm" type="text" inputmode="numeric" maxlength="2" required placeholder="MM"></label>
 <label>Năm<input id="yyyy" type="text" inputmode="numeric" maxlength="4" required placeholder="YYYY"></label>
 <label>Giờ sinh <small>· tùy chọn</small><select id="bornAt"><option value="">Không rõ giờ</option></select></label>
 </div>
-<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử ngày mẫu</button></div>
+<div class="row flex"><button class="primary" type="submit">Xem luận giải <span>→</span></button><button type="button" id="example" class="link">Thử lá số mẫu</button></div>
 </form>
 <div id="photos" hidden>
 <h3 id="photoTitle"></h3><p class="brief" id="photoDesc"></p>
@@ -116,9 +129,17 @@
 <details><summary>Cách tính và nguồn tham khảo</summary>
 <p>Lịch áp dụng quy tắc âm lịch Việt Nam với múi giờ cố định UTC+7 trong giai đoạn 1900–2099, kể cả khi tra ngày sinh. Ngày sóc và kinh độ Mặt Trời được tính gần đúng. Một số ngày trong lịch sử hoặc sát thời điểm chuyển tháng có thể lệch so với lịch từng địa phương. Năm tuổi chuyển vào Tết âm lịch.</p>
 <p>Ngày hoàng đạo, hắc đạo dựa vào chi của ngày và tháng âm. Tháng nhuận dùng cùng quy tắc với tháng thường. Sáu giờ tốt và sáu giờ xấu dựa vào địa chi ngày. Từ 23h, ô giờ hiện tại dùng giờ Tý của ngày kế tiếp. Cách gọi giữa các ấn phẩm có thể khác nhau.</p>
-<p>Phần tử vi trình bày tuổi, nạp âm và biểu tượng giờ sinh ở mức khái quát. Số chủ đạo cộng các chữ số ngày, tháng, năm sinh dương lịch và rút gọn, giữ 11, 22, 33. Năm cá nhân cộng ngày, tháng sinh với năm dương lịch hiện tại rồi rút gọn còn một chữ số.</p>
+<p>Lá số dùng ngày dân sự đã nhập, kể cả lúc 23 giờ. Tháng nhuận dùng cùng số tháng. Giờ sinh tính theo khung giờ Việt Nam. Có trường phái quy đổi khác. Số chủ đạo cộng các chữ số ngày, tháng, năm sinh dương lịch và rút gọn, giữ 11, 22, 33. Năm cá nhân cộng ngày, tháng sinh với năm dương lịch hiện tại rồi rút gọn còn một chữ số.</p>
 <p>Ảnh chỉ tay dùng ba điểm bạn đánh dấu hoặc dáng đường bạn chọn. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
-<p>Xem nhanh dùng năm âm lịch, đối chiếu ngũ hợp thiên can, lục hợp, cùng nhóm tam hợp, lục xung và hành nạp âm. Tuổi mụ bằng năm xem trừ năm sinh âm lịch rồi cộng một. Theo cách tính ở đây, Kim Lâu ứng với tuổi mụ chia 9 dư 1, 3, 6, 8. Tam Tai dựa trên nhóm địa chi. Kết quả không dùng để quyết định kết hôn, sinh con hay đầu tư.</p>
+<p>Xem nhanh dùng năm âm lịch, đối chiếu ngũ hợp thiên can, lục hợp, cùng nhóm tam hợp, lục xung, lục hại và hành nạp âm. Tuổi mụ bằng năm xem trừ năm sinh âm lịch rồi cộng một. Theo cách tính ở đây, Kim Lâu ứng với tuổi mụ chia 9 dư 1, 3, 6, 8. Tam Tai dựa trên nhóm địa chi. Kết quả không dùng để quyết định kết hôn, sinh con hay đầu tư.</p>
+<p>Bát Trạch dùng năm âm lịch, nam lấy 2 trừ năm sinh, nữ lấy năm sinh cộng 4 rồi quy về 1–9 theo số dư khi chia 9, dư 0 lấy 9. Số 5 quy về Khôn cho nam, Cấn cho nữ. Hoang Ốc lần lượt khởi tại Nhất Cát cho 10 tuổi, Nhì Nghi cho 20 tuổi và tiếp tục theo vòng sáu cung, rồi đếm tiến phần tuổi lẻ.</p>
+<p>Quy tắc lập bảng và phong tục được đối chiếu với các tài liệu dưới đây. Phần diễn giải, gợi ý giờ làm lễ, lời khấn và cách hóa giải do Mew biên soạn để tham khảo. Không có bảo đảm đổi vận. Không cần mua vật phẩm hoặc trả phí giải hạn.</p>
+<p class="sources"><a href="https://www.tuviglobal.com/static/upload/books/demo/1358902266_trich_tuvi%20Dau%20So_VD_TTL.pdf" target="_blank" rel="noopener noreferrer">Vân Đằng Thái Thứ Lang · Tử Vi Đẩu Số Tân Biên (trích) ↗</a> ·
+<a href="https://thientue.vn/tinh-cung-menh-cung-than-cuc-tu-vi.html" target="_blank" rel="noopener noreferrer">Mệnh, Thân và Cục ↗</a> ·
+<a href="https://tuvidausotoanthu.vn/toan-thu/khoa-hoc/an-tu-vi-thien-phu" target="_blank" rel="noopener noreferrer">Hai vòng chính tinh ↗</a> ·
+<a href="https://huyenco.vn/kien-thuc/phong-thuy/cung-phi-bat-trach" target="_blank" rel="noopener noreferrer">Bảng Bát Trạch ↗</a> ·
+<a href="https://tuvitinhdo.com/vn/blog/hoang-oc" target="_blank" rel="noopener noreferrer">Hoang Ốc ↗</a> ·
+<a href="https://thuatphongthuy.vn/luc-xung-tam-hinh" target="_blank" rel="noopener noreferrer">Lục xung và lục hại ↗</a></p>
 <p class="sources"><a href="https://icon40.net/ngu-hanh-12-con-giap/" target="_blank" rel="noopener noreferrer">Quan hệ địa chi ↗</a> · <a href="https://thienluan.vn/cuoi-hoi" target="_blank" rel="noopener noreferrer">Kim Lâu và Tam Tai ↗</a> · <a href="https://www.xemamlich.uhm.vn/calrules.html" target="_blank" rel="noopener noreferrer">Quy tắc âm lịch ↗</a> · <a href="https://hoanghamobile.com/tin-tuc/ngay-hoang-dao-la-gi-cach-xem-ngay-hoang-dao-ra-sao/" target="_blank" rel="noopener noreferrer">Bảng ngày giờ ↗</a> · <a href="https://locmenh.com/tra-cuu/hoa-giap" target="_blank" rel="noopener noreferrer">Bảng nạp âm ↗</a></p>
 </details>
 </section>
