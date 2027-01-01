@@ -80,3 +80,23 @@ header{font-size:14px;padding:10px 15px}header img{width:34px;height:auto}main{m
 .heading h1{font-size:29px}.heading .kicker{font-size:10px}.heading{gap:8px}
 #club #add{padding:8px 10px;font-size:13px}
 }
+
+#club .meta-box{border:1px solid #bddece;background:#eff8f3;padding:11px 15px;border-radius:16px;margin:14px 0;font-size:14px;overflow-wrap:anywhere}
+#club .meta-box summary{font-weight:700;cursor:pointer;color:#105348;min-height:38px;display:list-item;line-height:1.6;padding:8px 0}
+#club .meta-box ol{padding-inline-start:20px}
+#club .meta-box li{margin-bottom:7px}
+#club .meta-box a{display:inline-block;min-height:40px;padding:8px 0}
+#club .meta-box .meta-result,#draft-info{color:#155443;font-weight:700;font-size:14px}
+#club .meta-box .meta-result:empty{display:none}
+#club .meta-box .ask-meta{font-size:14px;line-height:1.55}
+#club #ask-event{border-color:#245e52;background:#e5f2ea}
+#club .meta-box .actions button{font-size:14px}
+#club .meta-box .actions{gap:8px}
+#club #calendar .heading>div{margin-right:auto}
+#club .meta-box .meta-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+#club #public-help{max-width:790px;margin:auto;padding:clamp(16px,4vw,32px);background:white;font-size:16px}
+#public-help h1{font-size:clamp(27px,4vw,39px)}
+#public-help h2{font-size:23px;margin-top:23px}
+#public-help pre{white-space:pre-wrap;word-break:break-word;color:#124b40;font:500 15px/1.6 system-ui,sans-serif;background:#eff7f1;padding:14px;border-radius:10px}
+#draft-info{background:#e8f5ee;border-radius:12px;padding:12px}
+@media(max-width:640px){#club #calendar .heading>div{width:100%}#club #calendar .heading button{flex:auto}#club .meta-box .actions button{flex:1 1 130px}}
