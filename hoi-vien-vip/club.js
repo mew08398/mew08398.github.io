@@ -36,13 +36,15 @@ function ended(e){return (e.den||e.tu)<localDay()||Boolean(e.het&&Date.parse(e.h
 function filter(data,mode,term,saved){
  const key=norm(term),today=localDay();
  return data.filter(e=>e.trang_thai!=='huy'&&e.tu&&e.ten&&(!key||norm([e.ten,e.dia_diem,e.mo_ta,e.nghe_si?.join?.(' '),e.gio].join(' ')).includes(key))&&
- (mode==='all'||(mode==='today'&&e.tu<=today&&!ended(e))||(mode==='past'&&ended(e))||(mode==='private'&&e.own)||(mode==='mine'&&saved.includes(e.id))||(mode==='next'&&!ended(e))))
+ (mode==='all'||(mode==='today'&&e.tu<=today&&!ended(e))||(mode==='past'&&ended(e))||(mode==='pending'&&e.pending)||(mode==='private'&&e.own)||(mode==='mine'&&saved.includes(e.id))||(mode==='next'&&!ended(e))))
  .sort((a,b)=>Number(ended(a))-Number(ended(b))||(ended(a)?-1:1)*a.tu.localeCompare(b.tu)||a.ten.localeCompare(b.ten,'vi'));
 }
+let onBatchLink;
 let session=0,timer,expire,privateMode=false;
+window.addEventListener("hashchange",()=>onBatchLink?.());
 function reset(){
  window.MewEventImport?.clear(privateMode);
- session++;clearTimeout(timer);privateMode=false;
+ onBatchLink=null;session++;clearTimeout(timer);privateMode=false;
  $('room').replaceChildren();$('room').hidden=true;$('gate').hidden=false;
  $('password').value='';$('password').type='password';$('reveal').textContent='Hiện';$('reveal').setAttribute('aria-pressed','false');
  $('error').textContent='';$('unlock').disabled=false;
@@ -56,6 +58,9 @@ function touch(){
 for(const e of ['pointerdown','keydown','scroll'])document.addEventListener(e,touch,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(privateMode&&Date.now()>=expire)lock()});
 window.addEventListener('pagehide',()=>{window.MewEventImport?.clear(true);reset()});
+if(location.hash==='#nhap-lo'){
+ $('draft-info').textContent='Mở khóa để nhập danh sách sự kiện từ Meta AI.';$('draft-info').hidden=false;
+}
 $('reveal').onclick=()=>{const b=$('password'),show=b.type==='password';b.type=show?'text':'password';$('reveal').textContent=show?'Ẩn':'Hiện';$('reveal').setAttribute('aria-pressed',String(show))};
 $('login').onsubmit=async ev=>{
  ev.preventDefault();if($('unlock').disabled)return;
@@ -90,7 +95,7 @@ function init(content,key,r,prev,blocked,cur){
  const pages={calendar:'Sự kiện VIP',planner:'Kế hoạch',guide:'Sổ tay',ads:'Đo quảng cáo'};
  for(const [id,label] of Object.entries(pages))$('tabs').append(btn(label,()=>page(id)));
  function page(id){
-  for(const k of [...Object.keys(pages),'editor'])$(k).hidden=k!==id;
+  for(const k of [...Object.keys(pages),'editor','bulk'])$(k).hidden=k!==id;
   [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(Object.keys(pages)[i]===id)));
   if(id==='planner')plan();
   if(id==='calendar')list();
@@ -115,7 +120,7 @@ function init(content,key,r,prev,blocked,cur){
   $('list').replaceChildren();
   for(const e of data.slice(0,limit)){
    const card=el('article','','paper event'),top=el('div','','badge'),body=el('details'),tools=el('div','','actions');
-   top.append(el('b',e.own?'Nhập tay':'Mèo Siêu Quậy'),el('span',ended(e)?'Đã qua':e.tu<=localDay()?'Đang diễn ra':vn(e.tu)));
+   top.append(el('b',e.pending?'Cần kiểm tra':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy'),el('span',ended(e)?'Đã qua':e.tu<=localDay()?'Đang diễn ra':vn(e.tu)));
    card.append(top,el('h3',e.ten),el('p',[vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):''),e.gio].filter(Boolean).join(' · '),'date'));
    if(e.dia_diem)card.append(el('p',e.dia_diem));
    if(e.mien_phi||e.gia)card.append(el('small',e.mien_phi?'Miễn phí':e.gia));
@@ -150,6 +155,7 @@ function init(content,key,r,prev,blocked,cur){
  function edit(e,auto=false){
   notice('');
   $('editform').reset();editing=e?.id||'';$('invalid').textContent='';
+  $('review-later').checked=!!e?.pending;
   $('edTitle').textContent=editing?'Sửa sự kiện':'Dán sự kiện';
   if(e)for(const [id,v] of Object.entries({title:e.ten,raw:e.mo_ta,start:e.tu,end:e.den!==e.tu?e.den:'',time:e.gio,place:e.dia_diem}))$(id).value=v||'';
   page('editor');if(!auto)$('raw').focus({preventScroll:true});
@@ -168,6 +174,7 @@ function init(content,key,r,prev,blocked,cur){
   notice('Đã điền bản nháp. Kiểm tra rồi bấm Lưu sự kiện.');
  }
  function fill(force){
+  if(asBatch())return;
   const item=window.MewEventImport?.extract($('raw').value);
   if(item){
    if(editing&&!force){$('invalid').textContent='Bấm Đọc lại từ nội dung để thay thông tin hiện có.';return}
@@ -180,8 +187,11 @@ function init(content,key,r,prev,blocked,cur){
  $('raw').oninput=e=>{if(e.inputType==='insertFromPaste'||(!editing&&e.data?.length>8))fill(false)};
  $('parse').onclick=()=>fill(true);
  $('editform').onsubmit=e=>{
-  e.preventDefault();const val=k=>$(k).value.trim(),id=editing||'vip-'+crypto.randomUUID();
-  const item={id,own:true,ten:val('title'),tu:val('start'),den:val('end')||val('start'),gio:val('time'),dia_diem:val('place'),mo_ta:val('raw')};
+  e.preventDefault();if(asBatch())return;
+  if($('raw').value.length>15000){$('invalid').textContent='Mỗi sự kiện tối đa 15.000 ký tự.';return}
+  const val=k=>$(k).value.trim(),id=editing||'vip-'+crypto.randomUUID();
+  const current=r.items.find(x=>x.id===id);
+  const item={id,own:true,meta:!!current?.meta,pending:$('review-later').checked,ten:val('title'),tu:val('start'),den:val('end')||val('start'),gio:val('time'),dia_diem:val('place'),mo_ta:val('raw')};
   if(!item.ten||!item.tu||item.den<item.tu){$('invalid').textContent='Kiểm tra tên và ngày kết thúc. Ngày cuối phải từ ngày bắt đầu trở đi.';return}
   if(all().some(x=>x.id!==id&&norm(x.ten)===norm(item.ten)&&x.tu===item.tu)&&!confirm('Đã có sự kiện cùng tên và ngày. Lưu thêm bản riêng?'))return;
   save(x=>{x.items=[item,...x.items.filter(j=>j.id!==id)];if(!x.pins.includes(id))x.pins.push(id)},()=>{picked=id;$('filter').value='';$('scope').value='private';limit=9;page('calendar');notice('Đã lưu trên trình duyệt này.')});
@@ -243,7 +253,133 @@ function init(content,key,r,prev,blocked,cur){
   const out=el('p');out.id='res'+n;box.append(out);$('variants').append(box);
  }
  $('example').onclick=()=>{[200000,100,4,200000,60,6].forEach((x,i)=>$((i<3?'A':'B')+i%3).value=x);calc()};
- $('example').click();page('calendar');load();
+ $('example').click();
+ $('scope').append(new Option('Cần kiểm tra','pending'));
+ const reviewLabel=el('label','','later'),review=el('input');
+ review.id='review-later';review.type='checkbox';reviewLabel.append(review,'Cần kiểm tra lại');$('parse').before(reviewLabel);
+ // Deliberately read only pasted text. A share page is not a data endpoint.
+ const bulk=el('section','','paper');bulk.id='bulk';bulk.hidden=true;
+ bulk.innerHTML=`<div class="kicker">META AI · LỊCH RIÊNG</div><h2>Nhập nhiều sự kiện</h2>
+ <p>Ở trang Meta AI, bấm <b>Copy toàn bộ JSON</b>, rồi dán vào đây. Nếu nút sao chép không hoạt động, mở mục dữ liệu JSON cuối trang để chọn và sao chép thủ công.</p>
+ <label>Dữ liệu sự kiện<textarea id="batch-input" rows="4" spellcheck="false" autocomplete="off" placeholder="Dán danh sách JSON từ Meta AI…"></textarea></label>
+ <div class="actions"><button type="button" id="batch-paste" class="primary">Dán từ bộ nhớ tạm</button><button type="button" id="batch-back">Hủy</button></div>
+ <p class="hint">Chỉ lưu trên trình duyệt này. Nhãn miễn phí và vé theo lịch gốc. Hãy kiểm tra với ban tổ chức trước khi đi.</p>
+ <p id="batch-msg" role="status"></p>
+ <div id="batch-review" hidden><div class="actions"><button id="batch-safe">Chỉ chọn mục không gắn cờ</button><button id="batch-all">Chọn tất cả</button><button id="batch-none">Bỏ chọn</button></div>
+ <p class="hint">Giờ giữ chỗ sẽ để trống. Các mục cần kiểm tra mặc định không được chọn. Bấm tên để chọn từng mục.</p>
+ <div id="batch-list"></div><div class="actions batch-submit"><button id="batch-save" class="primary"></button></div></div>`;
+ $('editor').before(bulk);
+ const entry=btn('Nhập nhiều sự kiện',()=>openBulk(''));entry.id='multi';
+ $('add').before(entry);
+ const input=$('batch-input'),message=$('batch-msg'),saveBatch=$('batch-save');
+ const clean=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').trim():'';
+ const signature=e=>e.tu+'|'+norm(e.ten).replace(/^(?:(?:👌|free|vip|can ve|\[(?:check sau(?: gio)?|note tam)\])\s+)+/u,'').replace(/\s+/g,' ');
+ let candidates=[];
+ function convert(row){
+  if(!row||typeof row!=='object')return;
+  const tu=clean(row.ngay),ten=clean(row.tieuDeGoc||row.ten).replace(/^👌\s*/u,'');
+  if(!ten||ten.length>180||!/^20\d\d-\d\d-\d\d$/.test(tu)||!Number.isFinite(Date.parse(tu))||new Date(tu).toISOString().slice(0,10)!==tu)return;
+  const dia_diem=clean(row.diaDiem||row.noi),note=clean(row.ghiChu||row.ghichu);
+  if(dia_diem.length>300||note.length>14000)return;
+  const flags=(Array.isArray(row.phanLoai)?row.phanLoai:[row.phanLoai]).map(clean).filter(Boolean).join(' · ');
+  if(flags.length>180)return;
+  const hours=clean(row.gio),flagged=/check sau|note tam|can kiem tra/i.test(norm(flags+' '+ten));
+  const tentative=row.gioTamGiuCho===true||/gio tam|giu cho|chua (?:phai |co )?gio chinh thuc|du kien/.test(norm(hours))||(flagged&&/^12:00\s*[-–—]\s*22:00/.test(hours));
+  const match=hours.match(/^((?:[01]?\d|2[0-3]):[0-5]\d)(?:\s*[-–—]\s*((?:[01]?\d|2[0-3]):[0-5]\d))?(?:\s*\((\d\d\/\d\d|giờ kết thúc tạm)\))?$/i);
+  const partial=match&&/giờ kết thúc tạm/i.test(hours);
+  const gio=tentative||!match?'':partial?match[1]:hours;
+  const pending=flagged||!gio||!!partial||!dia_diem||/chua ro|chua xac dinh/.test(norm(dia_diem));
+  let den=tu;
+  if(gio&&match[3]&&!partial){
+   const tomorrow=new Date(Date.parse(tu)+86400000).toISOString().slice(0,10);
+   if(vn(tomorrow).slice(0,5)===match[3])den=tomorrow;
+  }
+  const mo_ta=['Lịch Meta AI · Chưa đối chiếu với ban tổ chức',pending&&'Cần kiểm tra',flags,!gio&&'Chưa rõ giờ chính thức',partial&&'Chưa rõ giờ kết thúc',note].filter(Boolean).join('\n');
+  return {ten,tu,den,gio,dia_diem,mo_ta,own:true,pending,meta:true};
+ }
+ function clearReview(){
+  candidates=[];$('batch-list').replaceChildren();$('batch-review').hidden=true;message.textContent='';
+ }
+ function openBulk(value){
+  notice('');page('bulk');input.value=value;renderBatch();
+ }
+ function tally(){
+  const n=candidates.filter(c=>c.tick.checked).length;
+  saveBatch.textContent='Lưu '+n+' sự kiện vào lịch riêng';saveBatch.disabled=!n||blocked;
+ }
+ function renderBatch(){
+  clearReview();
+  let s=input.value.trim();
+  if(!s)return;
+  if(s.length>500000){message.textContent='Danh sách quá dài. Hãy chia thành các phần nhỏ hơn.';return}
+  if(/^https?:\/\//i.test(s)){message.textContent='Đây là link chia sẻ. Mở link, bấm Copy toàn bộ JSON rồi dán dữ liệu vào đây.';return}
+  let payload;
+  try{payload=JSON.parse(s.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''))}
+  catch{message.textContent='Chưa đọc được JSON. Sao chép lại toàn bộ dữ liệu, gồm cả dấu ngoặc đầu và cuối.';return}
+  const rows=Array.isArray(payload)?payload:payload?.suKien;
+  if(!Array.isArray(rows)||!rows.length||rows.length>200){message.textContent='Cần danh sách suKien có từ 1 đến 200 mục.';return}
+  if(payload.meta?.total!=null&&Number(payload.meta.total)!==rows.length){message.textContent='Số mục khác tổng ghi trên lịch. Sao chép lại toàn bộ JSON để tránh thiếu mục.';return}
+  const seen=new Set(all().map(signature));let invalid=0,dup=0;
+  for(const row of rows){
+   const item=convert(row);
+   if(!item){invalid++;continue}
+   const key=signature(item);
+   if(seen.has(key)){dup++;continue}
+   seen.add(key);
+   const card=el('div','','batch-item'),label=el('label'),tick=el('input');
+   tick.type='checkbox';tick.checked=!item.pending;tick.onchange=tally;
+   label.append(tick,el('span',item.ten));
+   const date=el('div',vn(item.tu)+' · '+(item.gio||'Chưa rõ giờ')+(item.pending?' · Cần kiểm tra':''),item.pending?'date':'hint');
+   const more=el('details');more.append(el('summary','Ghi chú'),el('p',item.mo_ta,'notes'));
+   card.append(date,label,el('small',item.dia_diem||'Chưa rõ địa điểm'),more);
+   $('batch-list').append(card);candidates.push({item,tick});
+  }
+  message.textContent=[rows.length+' mục',candidates.length+' mục mới',candidates.filter(c=>c.item.pending).length+' cần kiểm tra',dup&&dup+' trùng tên và ngày',invalid&&invalid+' lỗi tên, ngày hoặc độ dài'].filter(Boolean).join(' · ');
+  $('batch-review').hidden=!candidates.length;tally();
+ }
+ input.oninput=renderBatch;
+ $('batch-paste').onclick=async()=>{
+  const initial=input.value;
+  try{
+   const text=await navigator.clipboard.readText();if(!alive()||bulk.hidden||input.value!==initial)return;
+   if(!text.trim())throw Error();
+   input.value=text;renderBatch();
+  }catch{if(alive()&&!bulk.hidden){input.focus();message.textContent='Nhấn giữ ô dữ liệu rồi chọn Dán.'}}
+ };
+ $('batch-back').onclick=()=>{input.value='';clearReview();page('calendar')};
+ for(const mode of ['safe','all','none'])$('batch-'+mode).onclick=()=>{
+  for(const {item,tick} of candidates)tick.checked=mode==='all'||(mode==='safe'&&!item.pending);
+  tally();
+ };
+ saveBatch.onclick=async()=>{
+  if(!alive()||busy)return;
+  const seen=new Set(all().map(signature));
+  const rows=candidates.filter(c=>c.tick.checked&&!seen.has(signature(c.item))).map(c=>({...c.item,id:'vip-'+crypto.randomUUID()}));
+  if(!rows.length){renderBatch();return}
+  saveBatch.disabled=true;
+  await save(x=>{x.items.unshift(...rows);x.pins.push(...rows.map(e=>e.id))},()=>{
+   input.value='';clearReview();$('filter').value='';$('scope').value='private';limit=9;page('calendar');
+   notice('Đã lưu '+rows.length+' sự kiện trên máy này. '+rows.filter(x=>x.pending).length+' mục cần kiểm tra.');
+  });
+  if(alive()&&!bulk.hidden){tally();message.textContent=$('notice').textContent;message.scrollIntoView({block:'center'})}
+ };
+ $('raw').maxLength=500000;
+ if(location.hash==='#nhap-lo')$('draft-info').hidden=true;
+ const many=btn('Nhập danh sách JSON',()=>openBulk(''));
+ $('editform').before(many);
+ function asBatch(){
+  const s=$('raw').value.trim();
+  if(!/^(?:```(?:json)?\s*)?(?:\{\s*"|\[\s*\{)|^https:\/\/(?:www\.)?meta\.ai\/share\//i.test(s))return false;
+  if(editing){$('invalid').textContent='Dùng Nhập nhiều sự kiện từ lịch để giữ nguyên mục đang sửa.';return true}
+  $('raw').value='';openBulk(s);return true;
+ }
+ function batchLink(){
+  if(location.hash!=='#nhap-lo')return;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  openBulk('');
+ }
+ onBatchLink=batchLink;
+ page('calendar');load();batchLink();
  window.MewEventImport?.connect(item=>applyDraft(item,true));
  if(blocked)notice('Trình duyệt chặn lưu hoặc lịch cũ không đọc được. Trang sẽ giữ nguyên dữ liệu cũ.');
 }

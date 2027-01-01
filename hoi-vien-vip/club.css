@@ -100,3 +100,17 @@ header{font-size:14px;padding:10px 15px}header img{width:34px;height:auto}main{m
 #public-help pre{white-space:pre-wrap;word-break:break-word;color:#124b40;font:500 15px/1.6 system-ui,sans-serif;background:#eff7f1;padding:14px;border-radius:10px}
 #draft-info{background:#e8f5ee;border-radius:12px;padding:12px}
 @media(max-width:640px){#club #calendar .heading>div{width:100%}#club #calendar .heading button{flex:auto}#club .meta-box .actions button{flex:1 1 130px}}
+
+#club #multi{background:#ffdf96;border-color:#f0cb75}
+#bulk{max-width:820px;margin:auto}
+#bulk #batch-input{font-size:16px;line-height:1.45}
+#batch-msg{font-weight:700;color:#884415}
+#batch-list{margin-top:16px}
+#bulk .batch-item{border-top:1px solid var(--line);padding:14px 0;font-size:14px}
+#bulk .batch-item label,#club label.later{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px;margin:4px 0;font-size:16px}
+#bulk .batch-item input,#club .later input{width:23px;height:23px;min-height:0;flex:none;accent-color:var(--forest)}
+#bulk .batch-item summary{padding:8px 0;cursor:pointer;text-decoration:underline}
+#bulk .batch-item .date{margin:0}
+#bulk .batch-submit{position:sticky;bottom:0;background:white;padding:12px 0 max(env(safe-area-inset-bottom),12px);border-top:1px solid var(--line)}
+#batch-save{flex:1}
+@media(max-width:640px){#club #bulk{padding:16px}#bulk .actions button{flex:auto}}
