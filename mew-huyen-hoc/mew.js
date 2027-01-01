@@ -295,6 +295,94 @@ const monthlyNotes=[
   'Luân phiên trò chuyện, đọc sách hoặc hát cho bé nghe.'
  ]
 ];
+// Các nhóm theo thứ tự cột. Độ dài khác nhau để thay đổi cách kết hợp mỗi ngày.
+const dayIdeas=[
+ [
+  'Chọn một khoảng nghỉ hôm nay để ra ngoài đi dạo theo nhịp bạn thấy thoải mái.',
+  'Đặt điện thoại xuống trong bữa ăn tiếp theo và để ý hương vị từng món.',
+  'Khi xong việc đang làm, rời màn hình vài phút và nhìn ra xa.',
+  'Ghi lại lúc bạn thấy tỉnh táo nhất hôm nay để dành khung giờ đó cho việc cần tập trung.',
+  'Dành mười phút cuối ngày cho một việc thư giãn mà bạn thích.',
+  'Chọn một bài nhạc yêu thích và vận động nhẹ theo khả năng của bạn.',
+  'Để sẵn một cốc nước trên bàn trước khi bắt đầu công việc.',
+  'Hẹn một người bạn cùng đi dạo hoặc trò chuyện ngoài trời.',
+  'Chọn giờ kết thúc công việc tối nay và đặt một lời nhắc trên điện thoại.',
+  'Dọn bớt đồ trên bàn để có chỗ ngồi và thay đổi tư thế thoải mái.',
+  'Dành một khoảng trống giữa hai cuộc hẹn để nghỉ và không phải vội vàng.',
+  'Nghĩ sẵn một bữa ăn bạn thích và chuẩn bị nguyên liệu cho ngày mai.',
+  'Tắt thông báo của một ứng dụng hay làm gián đoạn giờ nghỉ.'
+ ],[
+  'Mở lịch sử giao dịch và ghi lại ba khoản chi gần nhất.',
+  'Kiểm tra ngày gia hạn của một ứng dụng trả phí bạn ít sử dụng.',
+  'Ghi tổng giá, gồm cả phí giao hàng, của một món đang định mua.',
+  'Chọn một hóa đơn sắp đến hạn và đặt lời nhắc trước ngày thanh toán.',
+  'Xem lại một khoản chi định kỳ và ghi điều bạn nhận được từ khoản đó.',
+  'Kiểm tra một hóa đơn mua sắm gần đây xem số lượng và giá có đúng không.',
+  'Viết ra một mục tiêu tiết kiệm nhỏ và số tiền còn thiếu.',
+  'So sánh hai phương án di chuyển cho chuyến đi tới, tính cả thời gian và chi phí.',
+  'Chọn một món trong giỏ hàng và tự hỏi bạn sẽ dùng nó vào lúc nào.',
+  'Ghi chi phí ăn uống hôm nay để cuối tuần đối chiếu với dự tính ban đầu.',
+  'Lưu lại ảnh hóa đơn và thời hạn bảo hành của một món đồ mới mua.',
+  'Tìm một khoản phát sinh gần đây và thêm nó vào bảng chi tiêu tháng.',
+  'Trước cuộc hẹn sắp tới, dự tính khoản chi mà bạn thấy thoải mái.',
+  'Xem lại lần mua gần nhất khiến bạn hài lòng và ghi lý do món đó đáng tiền.'
+ ],[
+  'Nhắn cho người bạn quý một lời cảm ơn về việc cụ thể họ từng làm.',
+  'Hỏi thăm một người lâu rồi bạn chưa gặp bằng một kỷ niệm cả hai cùng nhớ.',
+  'Mời người bạn muốn gặp đi cà phê, gợi ý một khung giờ và để họ chọn.',
+  'Khi ai đó kể chuyện khó, hỏi xem họ muốn được lắng nghe hay cùng tìm giải pháp.',
+  'Gửi một lời khen chân thành về nỗ lực mà bạn nhận thấy ở người khác.',
+  'Nhớ lại một sở thích của người bạn quý và hỏi gần đây họ còn theo đuổi không.',
+  'Nói rõ một điều bạn mong đợi trong lần gặp tới bằng một câu ngắn.',
+  'Nếu có hiểu lầm, hỏi lại điều người kia muốn nói trước khi phản hồi.',
+  'Chia sẻ một bức ảnh hoặc câu chuyện vui khiến bạn nhớ đến ai đó.',
+  'Trong cuộc trò chuyện tiếp theo, để người kia kể hết rồi mới chia sẻ chuyện của mình.',
+  'Hỏi một người bạn đang bận xem có việc nhỏ nào bạn có thể giúp.',
+  'Dành một lúc viết ra điều khiến bạn thấy được tôn trọng trong một mối quan hệ.',
+  'Gửi một lời chúc cho người đang chuẩn bị làm việc quan trọng.',
+  'Nếu cần từ chối một lời mời, trả lời sớm và nói rõ khi nào bạn có thể gặp.',
+  'Chọn một cuộc hẹn đã hứa và chủ động xác nhận lại với người kia.'
+ ],[
+  'Hỏi một người thân hôm nay có việc gì khiến họ vui nhất.',
+  'Chủ động nhận một việc nhà thường do người khác làm.',
+  'Gửi một tấm ảnh cũ vào nhóm gia đình và hỏi mọi người còn nhớ dịp đó không.',
+  'Hẹn một cuộc gọi ngắn với người thân đang ở xa.',
+  'Cùng cả nhà thống nhất một món cho bữa ăn kế tiếp.',
+  'Hỏi người lớn trong nhà về một kỷ niệm thời thơ ấu của họ.',
+  'Chọn một góc sinh hoạt chung và dành ít phút sắp xếp lại.',
+  'Rà lịch tuần tới với người thân để tránh trùng giờ đón đưa hoặc thăm hỏi.',
+  'Nhắn cảm ơn người vẫn âm thầm lo một việc thường ngày trong nhà.',
+  'Dành ít phút trò chuyện với người thân và để điện thoại sang một bên.',
+  'Hỏi cả nhà xem ai cần được san sẻ việc gì vào cuối tuần.',
+  'Lưu lại một công thức món ăn hoặc một câu chuyện riêng của gia đình.',
+  'Chọn một dịp sắp tới của gia đình và đặt lời nhắc để chuẩn bị từ sớm.',
+  'Cùng người thân chọn một hoạt động có thể làm tại nhà tối nay.',
+  'Kiểm tra một vật dụng chung xem có cần sửa hoặc thay mới không.',
+  'Kể cho gia đình nghe một chuyện thú vị bạn vừa học được.'
+ ]
+];
+const dayIcons=[
+ 'M2 12h5l3-8 4 16 3-8h5',
+ 'M19 8V4L5 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16V8H5m16 5h-6v3h6',
+ 'M12 21 4 13C-2 7 6 0 12 7 18 0 26 7 20 13Z',
+ 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z'
+];
+function ideasForDay(iso,birth,year,hour){
+ const days=s=>Date.parse(s+'T00:00:00Z')/86400000;
+ const age=get(iso).year-year;
+ const birthDay=birth?days(birth):days(year+'-01-01');
+ const slot=hour===''?12:+hour;
+ const day=days(iso);
+ return dayIdeas.map((bank,i)=>{
+  const num=day+birthDay*[1,3,7,5][i]+slot*[2,3,4,5][i];
+  const pick=n=>((num%n)+n)%n;
+  if(age<18){
+   const notes=monthlyNotes[age<6?2:1];
+   return notes[i+4*pick(3)];
+  }
+  return bank[pick(bank.length)];
+ });
+}
 function renderYear(y,a,best,groups){
  const months=monthsOf(y),l=months[0],band=a<6?2:a<18?1:0;
  const note=band?best[band===2?3:4]:Dao.image(y)[1];
@@ -313,6 +401,7 @@ function renderYear(y,a,best,groups){
  $('firstMonths').innerHTML=list.slice(0,3).join('');
  $('laterMonths').innerHTML=list.slice(3).join('');
  $('moreMonths').textContent='Xem '+(months.length-3)+' tháng còn lại';
+ return months;
 }
 // Điểm giải trí do Mew thiết kế. Mỗi cột có hai chu kỳ để chuyển tiếp êm giữa các tuổi.
 function setupAge(){
@@ -327,7 +416,7 @@ function setupAge(){
  bars.innerHTML=groups.map(([name],i)=>'<div class="ageCol"><strong></strong><svg viewBox="0 0 50 100" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="100" rx="5" fill="#ffffff12"/><rect class="ageFill" width="50" rx="5"/></svg><b>'+name+'</b></div>').join('');
  const cols=[...bars.children];
  const born=$('ageDate'),time=$('ageTime'),today=$('ageToday'),chart=$('ageChartLink');
- const current=get(now().iso).year;
+ let current=get(now().iso).year;
  born.max=now().iso;
  let base,example,offset=1;
  const target=()=>base+Number(age.value)-offset;
@@ -335,7 +424,7 @@ function setupAge(){
   age.value=String(Math.min(120,Math.max(offset,y-base+offset)));
  }
  function setBase(y){
-  base=y;year.value=String(y);setYear(current);
+  actionDay='';base=y;year.value=String(y);setYear(current);
   $('monthDetail').open=false;
  }
  function units(n){
@@ -347,6 +436,84 @@ function setupAge(){
   $('ageLower').textContent=String(n);
   setYear(y);draw();
  }
+ // Người xem có thể chuyển ngày qua Tết. Biểu đồ luôn đi cùng năm âm lịch.
+ const picker=$('actionDate'),tasks=$('dayActions'),done=new Map();
+ let actionDay='',dayKey='',lastToday=now().iso;
+ tasks.innerHTML=groups.map(([name],i)=>
+  '<label><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+dayIcons[i]+'"/></svg>'+name+'</b>'+
+  '<input type="checkbox" autocomplete="off" id="dayCheck'+i+'"><span id="dayText'+i+'"></span></label>').join('');
+ const marks=groups.map((_,i)=>$('dayCheck'+i));
+ const refreshProgress=()=>{
+  const count=marks.filter(box=>box.checked).length;
+  $('dayProgress').textContent=count===4?'Đã hoàn thành 4/4':'Đã làm '+count+'/4';
+ };
+ for(const box of marks)box.onchange=()=>{
+  const state=marks.map(b=>b.checked);
+  if(state.some(Boolean))done.set(dayKey,state);else done.delete(dayKey);
+  refreshProgress();
+ };
+ function daily(y,months){
+  const isoNow=now().iso;
+  const validDate=born.value>=first&&born.value<=born.max&&get(born.value).year===base;
+  const birth=validDate?born.value:'';
+  const hour=birth?hourIndexAt(time.value):'';
+  const min=birth||monthsOf(base)[0].start;
+  const max=monthsOf(base+120-offset).at(-1).end;
+  picker.min=min;picker.max=max;
+  if(!actionDay||actionDay<months[0].start||actionDay>months.at(-1).end){
+   actionDay=y===current?isoNow:months[0].start;
+  }
+  if(actionDay<min)actionDay=min;
+  if(actionDay>max)actionDay=max;
+  picker.value=actionDay;
+  $('dayPrev').disabled=actionDay===min;
+  $('dayNext').disabled=actionDay===max;
+  $('dayNow').disabled=actionDay===isoNow||isoNow>max||isoNow<min;
+  const l=get(actionDay);
+  const dayName=actionDay===isoNow?'Hôm nay':weekdays[dateOf(actionDay).getUTCDay()];
+  $('dayLabel').textContent=dayName+' · '+short(actionDay)+' · '+l.dayName+' · '+pad(l.day)+'/'+pad(l.month)+(l.leap?' nhuận':'')+' âm lịch';
+  const profile=birth?short(birth)+(hour===''?' · Chưa chọn giờ sinh':' · '+time.value+' (giờ '+chi[+hour]+')'):'Năm sinh âm lịch '+base+' · Chưa có ngày, giờ sinh';
+  $('dayBasis').textContent=(example?'Mẫu · ':'')+profile+(y-base<6?' · Dành cho người chăm sóc':'');
+  dayKey=[base,birth,hour,actionDay].join('/');
+  const state=done.get(dayKey)||[];
+  const ideas=ideasForDay(actionDay,birth,base,hour);
+  marks.forEach((box,i)=>{
+   box.checked=!!state[i];
+   $('dayText'+i).textContent=ideas[i];
+  });
+  refreshProgress();
+ }
+ function goDay(iso){
+  if(!iso||iso<picker.min||iso>picker.max){
+   picker.value=actionDay;
+   $('dayLabel').textContent='Chọn ngày từ '+short(picker.min)+' đến '+short(picker.max)+'.';
+   return;
+  }
+  const to=get(iso).year;
+  if(to!==target())$('monthDetail').open=false;
+  actionDay=iso;setYear(to);draw();
+ }
+ picker.onchange=()=>goDay(picker.value);
+ $('dayPrev').onclick=()=>goDay(move(actionDay,-1));
+ $('dayNext').onclick=()=>goDay(move(actionDay,1));
+ $('dayNow').onclick=()=>goDay(now().iso);
+ $('dayProfile').onclick=()=>{
+  const settings=$('ageSettings');
+  settings.open=true;
+  born.focus({preventScroll:true});
+  settings.scrollIntoView({block:'center'});
+ };
+ // Giữ ngày đã chọn thủ công, còn chế độ hôm nay chuyển ngày theo UTC+7.
+ function rollover(){
+  const iso=now().iso;
+  if(iso===lastToday)return;
+  const live=actionDay===lastToday;
+  lastToday=iso;born.max=iso;current=get(iso).year;
+  if(live){actionDay=iso;setYear(current)}
+  draw();
+ }
+ document.addEventListener('visibilitychange',rollover);
+ setInterval(rollover,30000);
  const wave=(x,period)=>Math.sin(2*Math.PI*x/period);
  function draw(){
   const y=target(),a=y-base;
@@ -372,7 +539,8 @@ function setupAge(){
    return points;
   });
   const best=groups[scores.indexOf(Math.max(...scores))];
-  renderYear(y,a,best,groups);
+  const months=renderYear(y,a,best,groups);
+  daily(y,months);
  }
  function updateBirth(){
   chart.disabled=true;
@@ -394,17 +562,18 @@ function setupAge(){
   draw();
  }
  function reset(){
+  actionDay='';done.clear();
   example=true;born.value=sampleBirth.date;time.value=sampleBirth.time;
   setBase(get(born.value).year);units(1);updateBirth();
  }
  minus.onclick=()=>{age.stepDown();draw()};
  plus.onclick=()=>{age.stepUp();draw()};
- today.onclick=()=>{setYear(current);draw()};
+ today.onclick=()=>goDay(now().iso);
  $('ageMu').onclick=()=>units(1);
  $('ageZero').onclick=()=>units(0);
  age.oninput=draw;
  year.oninput=()=>{
-  example=false;born.value='';time.value='';chart.disabled=true;$('ageDateInfo').textContent='';
+  example=false;born.value='';chart.disabled=true;$('ageDateInfo').textContent='';
   if(/^\d{4}$/.test(year.value)&&+year.value>=1899&&+year.value<=current)setBase(+year.value);
   draw();
  };

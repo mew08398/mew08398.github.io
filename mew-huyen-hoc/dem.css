@@ -488,3 +488,37 @@ footer.flex{flex-wrap:wrap}
  .agePicker>div{min-width:126px}
  #ageDisplay{font-size:23px}
 }
+
+/* Gợi ý hằng ngày dùng màu và thứ tự của bốn cột điểm. */
+#goi-y-ngay{scroll-margin-top:90px;margin:22px 0 0;text-align:left;background:#fff;border-radius:22px;border:1px solid #e6deee;padding:clamp(14px,3vw,24px)}
+.dayHeader,.dayFoot,.dayPicker{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.dayHeader h3{font-size:clamp(21px,3vw,27px)}
+.dayHeader button,.dayPicker button{flex:none;background:#f1edfb;color:#493675;font-weight:700;font-size:14px;border-radius:14px;min-height:44px;padding:0 14px}
+.dayPicker{margin:12px 0 8px;justify-content:center}
+.dayPicker button{width:44px;font:500 30px/1 Arial,sans-serif;padding:0 0 4px}
+.dayPicker input{width:178px;height:44px;margin:0;padding:0 7px;font-size:16px;font-weight:600;text-align:center;color:var(--ink)}
+.dayHeader button:enabled:hover,.dayPicker button:enabled:hover{background:#e2dbf7}
+#dayLabel,#dayBasis{text-align:center;font-size:14px;line-height:1.55}
+#dayLabel{color:var(--purple);font-weight:700}
+#dayBasis{font-size:13px;color:var(--sub);margin-top:3px}
+#dayActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+#dayActions label{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:5px 12px;align-content:start;cursor:pointer;border-radius:14px;border:1px solid #2722450a;background:var(--wash);padding:14px;--tone:#006759;--wash:#e7f8f4}
+#dayActions label:nth-child(2){--tone:#875209;--wash:#fff4dc}
+#dayActions label:nth-child(3){--tone:#9e3150;--wash:#ffedf0}
+#dayActions label:nth-child(4){--tone:#544197;--wash:#f2efff}
+#dayActions b{display:flex;align-items:center;gap:8px;color:var(--tone);font-size:15px}
+#dayActions svg{height:19px;width:19px}
+#dayActions span{grid-column:1/-1;font-size:15px;line-height:1.55;font-weight:400}
+#dayActions input{width:20px;height:20px;padding:0;margin:2px 0;cursor:pointer;accent-color:var(--tone)}
+#dayActions input:checked+span{text-decoration:line-through;color:#625b70}
+.dayFoot{color:var(--sub);font-size:13px;flex-wrap:wrap;margin-bottom:-6px}
+.dayFoot button{font-size:13px}
+@media(max-width:600px){
+ #goi-y-ngay{border-radius:17px}
+ .dayHeader button{padding:0 10px;font-size:13px}
+ #dayActions{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+ #dayActions label{padding:11px 13px;gap:3px 8px}
+ #dayActions span,#dayActions b{font-size:14px}
+ #dayLabel{font-size:13px}
+ #dayBasis,.dayFoot,.dayFoot button{font-size:12px}
+}

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=8e0fa280">
+<link rel="stylesheet" href="./dem.css?v=029a4ee9">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
@@ -22,7 +22,7 @@
 <script src="./ban.js?v=2f1afcdf" defer></script>
 <script src="./luan.js?v=f763fe25" defer></script>
 
-<script src="./mew.js?v=9d018e85" defer></script>
+<script src="./mew.js?v=83f9dfb2" defer></script>
 <script src="./tuoi.js?v=87b276cd" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
@@ -73,7 +73,7 @@
  <p id="ageDateInfo" role="status"></p>
  <div class="ageActions"><button type="button" class="secondary" id="resetAge">Dùng mẫu</button>
  <button type="button" class="primary" id="ageChartLink">Xem lá số 12 cung →</button></div>
- <p>Ngày sinh xác định năm âm lịch. Giờ sinh dùng để lập lá số, không thay đổi điểm minh họa theo năm.</p>
+ <p>Ngày sinh xác định năm âm lịch. Ngày và giờ sinh dùng để chọn gợi ý hằng ngày và lập lá số. Điểm minh họa của năm vẫn giữ nguyên khi đổi giờ.</p>
 </details>
 <div class="ageCard">
   <div class="ageUnits" role="group" aria-label="Cách tính tuổi">
@@ -94,6 +94,24 @@
   <div id="ageReflection"></div>
   <p id="ageNote">Thang 10 · Xem vui, không dùng để đánh giá sức khỏe hay dự báo tài chính.</p>
 </div>
+<div id="goi-y-ngay" role="region" aria-labelledby="dailyHeading">
+ <div class="dayHeader">
+  <h3 id="dailyHeading">Gợi ý hành động mỗi ngày</h3>
+  <button type="button" id="dayNow">Hôm nay</button>
+ </div>
+ <div class="dayPicker">
+  <button type="button" id="dayPrev" aria-label="Xem gợi ý ngày trước">‹</button>
+  <input type="date" id="actionDate" aria-label="Ngày xem gợi ý" autocomplete="off">
+  <button type="button" id="dayNext" aria-label="Xem gợi ý ngày sau">›</button>
+ </div>
+ <p id="dayLabel" role="status"></p>
+ <p id="dayBasis"></p>
+ <div id="dayActions"></div>
+ <div class="dayFoot">
+  <span id="dayProgress" role="status"></span>
+  <button type="button" class="link" id="dayProfile">Đổi ngày, giờ sinh ↑</button>
+ </div>
+</div>
 <div class="yearPanel">
  <h3 id="monthHeading"></h3><p id="yearRange"></p>
  <ul id="firstMonths" class="monthCards"></ul>
@@ -101,9 +119,10 @@
  <ul id="laterMonths" class="monthCards"></ul></details>
 </div>
 <details id="ageMethod">
- <summary>Cách tính tuổi và điểm</summary>
+ <summary>Cách tính tuổi, điểm và gợi ý theo ngày</summary>
  <p>Tuổi mụ bằng năm âm lịch đang xem trừ năm sinh âm lịch, cộng 1. Chọn “Từ 0 tuổi” để đếm số năm âm lịch đã qua kể từ năm sinh. Cả hai cách đều tăng một tuổi vào Tết Nguyên đán. Tên năm, nạp âm và tháng nhuận dựa trên lịch âm Việt Nam theo UTC+7. Lịch tương lai chỉ là ước tính.</p>
  <p>Mew tạo bốn đường điểm minh họa theo chu kỳ, mỗi đường có nhịp riêng. Năm sinh xác định điểm bắt đầu, tuổi xác định vị trí trên từng đường. Các điểm này không phải phép tính Tử Vi hay dự báo tuổi thọ.</p>
+ <p>Mỗi ngày, Mew luân phiên chọn một việc cho mỗi chủ đề dựa trên ngày xem, ngày sinh và khung giờ sinh theo 12 địa chi. Nếu chỉ nhập năm, gợi ý sẽ dùng năm sinh. Các việc đã đánh dấu chỉ được giữ trong lần mở trang này.</p>
  <p>Lời luận gợi mở từ biểu tượng nạp âm của năm. Các lời nhắc do Mew biên soạn, luân phiên theo tuổi và con giáp của năm xem. Với trẻ nhỏ, gợi ý dành cho gia đình. Ngày sinh chỉ xử lý trên thiết bị.</p>
 </details>
 </section>
