@@ -1,7 +1,9 @@
 'use strict';
 // Cài như app và xem khi mất mạng: mọi trang gọi mew.js đều có. Giữ nguyên đoạn này khi sửa tệp (README, "Cài như app và xem khi mất mạng").
+if(!document.currentScript?.hasAttribute('data-mw-lite')){
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.MoiCai=e;document.dispatchEvent(new Event('moi-cai'))});
 document.head.append(Object.assign(document.createElement('script'),{src:'/ngoai-tuyen.js'}));
+}
 // Mục lục công khai. Không lưu câu hỏi, biểu mẫu, tham số URL hoặc kết quả do khách tạo.
 (()=>{
 const vi=[
@@ -86,6 +88,11 @@ vi.push(['/hoi-vien-vip/','Hội viên VIP','sự kiện vip lịch riêng sáng
  ['/di-lai/#vincom-thao-dien','Vincom Mega Mall Thảo Điền','trung tâm thương mại An Phú'],
  ['/di-lai/#thao-dien-pearl','Thảo Điền Pearl','siêu thị Thảo Điền'],
  ['/di-lai/#estella','Estella Place','trẻ em An Phú ăn uống']);
+vi.push(['/mew-ky-nang/#goc-cuoi','Góc cười','chuyện vui hài hước facebook threads'],
+ ['/mew-huyen-hoc/#van-menh','Vận mệnh nhanh','tuổi mụ năm tháng'],
+ ['/mew-huyen-hoc/#goi-y-ngay','Tử vi mỗi ngày','gợi ý hôm nay tăng cát hóa giải'],
+ ['/mew-huyen-hoc/#chi-tay','Xem chỉ tay','mẫu bàn tay'],
+ ['/mew-huyen-hoc/#tu-sach','Tủ sách huyền học','sách tử vi phong thủy']);
 const lookup=new Map([...vi,...en,...ai].map(row=>[row[0],row]));
 const norm=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const tips=[
@@ -127,9 +134,10 @@ function answer(q){
  const r=suggest(q);
  return r?{y:'chuyen-trang',chu:r.hint,the:[],them:[r.title+' →',r.url.slice(1)],goi:['Lịch âm hôm nay','Học Excel','Chi tiêu gia đình','Đi chơi với bé']}:null;
 }
-const lang=document.documentElement.lang==='en',t=(a,b)=>lang?b:a;
+const lang=document.documentElement.lang==='en'||!!document.querySelector('.nt-mat [data-l=vi][hidden]'),t=(a,b)=>lang?b:a;
 const path=location.pathname.replace(/index\.html$/,'');
-const current=lookup.get(path);
+const lite=document.currentScript?.hasAttribute('data-mw-lite');
+const current=lite||lookup.get(path);
 if(!current||document.getElementById('mw-sheet'))return;
 const home=path==='/',catalog=lang?en:[...vi,...ai];
 function results(q){
@@ -158,7 +166,7 @@ const $=s=>document.querySelector(s);
 const el=(tag,cl='',txt='')=>{const a=document.createElement(tag);if(cl)a.className=cl;if(txt)a.textContent=txt;return a};
 const urlOf=u=>new URL(lookup.has(u)?u:path,location.origin).href;
 const icon=name=>{
- const d={vip:'M3 7l4 4 5-8 5 8 4-4-2 10H5zM6 21h12',switch:'M3 7h18m-5-5 5 5-5 5M21 17H3l5-5m-5 5 5 5',list:'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',phone:'M6 3h12v18H6zM11 18h2',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',trend:'M3 18l7-7 4 4 7-9M15 6h6v6',edit:'M4 16 17 3l4 4-13 13H4zM14 6l4 4',route:'M4 20 10 4l4 16 6-16',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',talk:'M3 4h14v10H8l-5 4zM19 9h2v12l-5-4h-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
+ const d={top:'M5 4h14M6 13l6-6 6 6M12 7v14',end:'M5 20h14M6 11l6 6 6-6M12 17V3',external:'M6 18 18 6M7 6h11v11',social:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.9',vip:'M3 7l4 4 5-8 5 8 4-4-2 10H5zM6 21h12',switch:'M3 7h18m-5-5 5 5-5 5M21 17H3l5-5m-5 5 5 5',list:'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',phone:'M6 3h12v18H6zM11 18h2',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',trend:'M3 18l7-7 4 4 7-9M15 6h6v6',edit:'M4 16 17 3l4 4-13 13H4zM14 6l4 4',route:'M4 20 10 4l4 16 6-16',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',talk:'M3 4h14v10H8l-5 4zM19 9h2v12l-5-4h-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 };
 function button(label,fn,ico,cls=''){
@@ -172,12 +180,14 @@ sheet.append(bar,content,status);document.body.append(sheet);
 sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX!==0){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
 function open(title,...nodes){
  heading.textContent=title;content.replaceChildren(...nodes);status.textContent='';
- if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+ if(!sheet.open)sheet.showModal();
+ else close.focus({preventScroll:true});
+ sheet.scrollTop=0;
 }
 function link(u,label,cls='mw-row'){
  const a=el('a',cls);a.href=u;a.append(el('span','',label));a.insertAdjacentHTML('beforeend',icon('arrow'));
  a.onclick=()=>{
-  if(!u.startsWith('/en/')&&!u.startsWith('/mew-'))try{sessionStorage.setItem('xem-vi','1')}catch{}
+  if(!lite&&!u.startsWith('/en/')&&!u.startsWith('/mew-'))try{sessionStorage.setItem('xem-vi','1')}catch{}
   if(sheet.open)sheet.close();if($('#menu')?.open)$('#menu').close();
   if(location.pathname===a.pathname&&location.hash===a.hash&&a.hash)document.getElementById(a.hash.slice(1))?.scrollIntoView();
  };return a;
@@ -238,7 +248,7 @@ function share(u=path){
   status.textContent=ok?t('Đã chép. Mở Zalo rồi dán vào cuộc trò chuyện.','Copied. Paste the link into a Zalo chat.'):t('Chép đường dẫn ở trên rồi dán vào Zalo.','Copy the link above and paste into Zalo.');
   status.append(external(t('Mở Zalo Web','Open Zalo Web'),'https://chat.zalo.me/','zalo-web'));
  });
- buttons.append(zalo,external('Facebook','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'facebook'),button(t('Chép liên kết','Copy link'),copy));
+ buttons.append(zalo,external('Facebook','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'facebook'),button(t('Sao chép','Copy link'),copy));
  open(t('Chia sẻ','Share'),el('strong','',title),addr,buttons,el('p','mw-tip',t('Chỉ chia sẻ đường dẫn công khai. Trên điện thoại, chọn Zalo hoặc ứng dụng khác trong bảng chia sẻ của máy.','Only the public URL is shared. Choose Zalo or another app in the share sheet on your phone.')));
 }
 function browse(search=false){
@@ -268,7 +278,7 @@ function actions(u){
  const box=el('div','mw mw-actions');box.append(star(u),button(t('Chia sẻ','Share'),()=>share(u),'share'));return box;
 }
 // Lối tắt luôn hiện. Đường dẫn chỉ trỏ đến nội dung công khai.
-const switchText=t('Chuyển trang','Switch pages'),quickText=t('Menu nhanh','Quick menu');
+const switchText=t('Chuyển trang','Switch pages'),quickText=t('Mục lục','Contents');
 const pages=[
  ['/','Trang chủ','grid'],['/hoi-vien-vip/','Hội viên VIP','vip'],['/mew-ky-nang/','Mew Kỹ Năng','talk'],
  ['/mew-gia-dinh/','Mew Gia Đình','heart'],['/mew-huyen-hoc/','Mew Huyền Học','moon'],
@@ -279,26 +289,26 @@ const pages=[
 ];
 const englishPages=en.slice(0,5).map(([u,label],i)=>[u,label,['grid','date','route','book','save'][i]]);
 const topics=[
- ['/mew-ky-nang/','Mew Kỹ Năng','hen-ho|Hẹn hò & tỏ tình;qua-tang|Chọn quà;ket-hon|Trước khi cưới;ban-be|Bạn bè;doi-tac|Đối tác;vo-chong|Vợ chồng;vun-dap|Giữ kết nối;ranh-gioi|Đặt giới hạn'],
+ ['/mew-ky-nang/','Mew Kỹ Năng','hen-ho|Hẹn hò;goc-cuoi|Góc cười;qua-tang|Chọn quà;ket-hon|Trước khi cưới;ban-be|Bạn bè;doi-tac|Đối tác;vo-chong|Vợ chồng;vun-dap|Giữ kết nối;ranh-gioi|Đặt giới hạn'],
  ['/mew-gia-dinh/','Mew Gia Đình','gan-nhau|Chuyện vợ chồng;cung-con|Nuôi dạy con;bua-com|Thực đơn 7 ngày;van-dong|Tập luyện;bay-ngay|Thử thách gia đình'],
  ['/mew-gia-dinh/','Tài chính & công việc','tai-chinh|Xu hướng nghề;thu|So việc kiếm thêm;chi|Chi tiêu;tietkiem|Tiết kiệm;dautu|Đầu tư'],
- ['/mew-huyen-hoc/','Mew Huyền Học','lich|Lịch âm & giờ tốt;phong-tuc|Phong tục, văn khấn;nhanh|Xem tuổi;goi-y|Chọn năm;xem|Lá số & thần số học'],
- ['/mew-ai/','Mew AI','xu-huong|Xu hướng AI;hoc-nhanh|Học nhanh;ung-dung|Thực hành;kiem-tien|Kiếm tiền với AI;kho-prompt|Kho prompt;bai/bao-cao|Excel'],
+ ['/mew-huyen-hoc/','Mew Huyền Học','lich|Lịch âm & giờ tốt;van-menh|Vận mệnh nhanh;goi-y-ngay|Tử vi mỗi ngày;chi-tay|Xem chỉ tay;phong-tuc|Phong tục, văn khấn;nhanh|Xem tuổi;goi-y|Chọn năm;xem|Lá số & thần số học;tu-sach|Tủ sách'],
+ ['/mew-ai/','Mew AI','trang-chu|Bài nổi bật;xu-huong|Xu hướng AI;hoc-nhanh|Học nhanh;ung-dung|Thực hành;kiem-tien|Kiếm tiền với AI;kho-prompt|Kho prompt;bai/bao-cao|Excel'],
  ['/mew-ai/oppo-find-x9/','OPPO Find X9','listTitle|9 bài thực hành;setup|Cài đặt;bai/x9-snap|Mind Space;bai/x9-recorder|Ghi âm AI;bai/x9-erase|Xóa vật thể;bai/x9-glow|Ảnh chân dung'],
- ['/','Khám phá Sài Gòn','luc-nay|Giờ này đi đâu?;tuyen|Đi bộ;an-uong|Ăn uống;buoi-toi|Buổi tối;dia-diem|Địa điểm;lich-trinh|Lịch trình;loc-tre|Đi cùng trẻ;loc-mien-phi|Miễn phí'],
+ ['/','Khám phá Sài Gòn','luc-nay|Giờ này đi đâu?;tuyen|Đi bộ;an-uong|Ăn uống;buoi-toi|Buổi tối;noi-bat|Nổi bật;dia-diem|Địa điểm;lich-trinh|Lịch trình;di-lai|Cách đi lại;loc-tre|Đi cùng trẻ;loc-mien-phi|Miễn phí'],
  ['/su-kien/','Sự kiện','lich|Lịch sự kiện;sap-toi|Sắp diễn ra;hang-nam|Lễ hội hằng năm'],
- ['/di-lai/','Đi lại','metro|Metro;suoi-tien|Suối Tiên;saigon-centre|Saigon Centre;dong-khoi|Vincom Đồng Khởi;thao-dien-pearl|Thảo Điền Pearl;vincom-thao-dien|Vincom Thảo Điền;estella|Estella Place;san-bay|Sân bay;xe-buyt|Xe buýt;buyt-song|Buýt sông;xe-dap|Xe đạp;tra-tien|Vé & thanh toán'],
- ['/cam-nang/','Cẩm nang','tien|Tiền bạc;tranh-mat-tien|Tránh chặt chém;theo-troi|Theo thời tiết;khan-cap|Số khẩn cấp;ngay-nghi|Ngày nghỉ'],
- ['/ho-chieu/','Hộ chiếu','ban-do|Bản đồ;dong-dau|Đóng dấu;huy-chuong|Huy chương;giu|Sao lưu'],
- ['/xu-huong/','Xu hướng','chu-de|Chủ đề;tin|Tin nổi bật;trend|Mạng xã hội;phim|Phim;mon|Quán ăn;bai-hat|Âm nhạc'],
+ ['/di-lai/','Đi lại','tuyen|Tuyến đi bộ;toi-noi|Đường đến điểm tham quan;metro|Metro;suoi-tien|Suối Tiên;saigon-centre|Saigon Centre;dong-khoi|Vincom Đồng Khởi;thao-dien-pearl|Thảo Điền Pearl;vincom-thao-dien|Vincom Thảo Điền;estella|Estella Place;san-bay|Sân bay;xe-buyt|Xe buýt;buyt-song|Buýt sông;xe-dap|Xe đạp;tra-tien|Vé & thanh toán'],
+ ['/cam-nang/','Cẩm nang','tien|Tiền bạc;tranh-mat-tien|Tránh chặt chém;theo-troi|Theo thời tiết;khan-cap|Số khẩn cấp;ngay-nghi|Ngày nghỉ;san-bay|Sân bay;qua-duong|Qua đường;cu-xu|Ứng xử;an-uong|Ăn uống;gio-dep|Giờ tham quan;can-gap|Khi cần gấp'],
+ ['/ho-chieu/','Hộ chiếu','ban-do|Bản đồ;nhat-ky|Nhật ký;dong-dau|Đóng dấu;huy-chuong|Huy chương;giu|Sao lưu'],
+ ['/xu-huong/','Xu hướng','chu-de|Chủ đề;tin|Tin nổi bật;trend|Mạng xã hội;bai-hat|Âm nhạc;nghe-si|Nghệ sĩ;fan|Ca sĩ được yêu thích;nguoi|Nhân vật;show|Truyền hình;phim|Phim;mon|Quán ăn;su-kien|Sự kiện'],
  ['/bi-quyet/','Bí quyết xây kênh','chung|Nguyên tắc;so-sanh|So sánh kênh;nen-tang|Từng nền tảng;mot-tuan|Lịch đăng bài']
 ];
 const englishTopics=[
- ['/en/','Explore Saigon','luc-nay|Open now;tuyen|Walking routes;an-uong|Food;buoi-toi|Nightlife;dia-diem|Sights;lich-trinh|Itineraries'],
+ ['/en/','Explore Saigon','luc-nay|Open now;tuyen|Walking routes;an-uong|Food;buoi-toi|Nightlife;noi-bat|Highlights;dia-diem|Sights;lich-trinh|Itineraries;di-lai|Getting around'],
  ['/en/events/','Events','lich|Calendar;sap-toi|Coming up;hang-nam|Festivals'],
- ['/en/getting-around/','Transport','metro|Metro;suoi-tien|Suối Tiên;saigon-centre|Saigon Centre;dong-khoi|Vincom Đồng Khởi;thao-dien-pearl|Thảo Điền Pearl;vincom-thao-dien|Vincom Thảo Điền;estella|Estella Place;san-bay|Airport;xe-buyt|Bus;buyt-song|Water bus;xe-dap|Bikes;tra-tien|Tickets'],
- ['/en/guide/','Visitor guide','tien|Money;tranh-mat-tien|Avoid scams;khan-cap|Emergency numbers;cau-noi|Phrases;theo-troi|Weather'],
- ['/en/passport/','Passport','ban-do|Map;dong-dau|Stamps;huy-chuong|Medals;giu|Backup']
+ ['/en/getting-around/','Transport','tuyen|Walking routes;toi-noi|Directions;metro|Metro;suoi-tien|Suối Tiên;saigon-centre|Saigon Centre;dong-khoi|Vincom Đồng Khởi;thao-dien-pearl|Thảo Điền Pearl;vincom-thao-dien|Vincom Thảo Điền;estella|Estella Place;san-bay|Airport;xe-buyt|Bus;buyt-song|Water bus;xe-dap|Bikes;tra-tien|Tickets'],
+ ['/en/guide/','Visitor guide','tien|Money;tranh-mat-tien|Avoid scams;khan-cap|Emergency numbers;cau-noi|Phrases;theo-troi|Weather;ngay-nghi|Holidays;san-bay|Airport;qua-duong|Crossing streets;cu-xu|Etiquette;an-uong|Food;gio-dep|Visiting hours;can-gap|Get help'],
+ ['/en/passport/','Passport','ban-do|Map;nhat-ky|Journal;dong-dau|Stamps;huy-chuong|Medals;giu|Backup']
 ];
 function jump(u,label,cls='mw-target'){
  const a=link(u,label,cls);
@@ -308,7 +318,7 @@ function jump(u,label,cls='mw-target'){
    const [page,fragment]=u.split('#');
    const reader=$('dialog[open]:not(#mw-sheet)');
    if(reader)reader.close();
-   if(page!==path)return;
+   if(lite||page!==path)return;
    // Giữ nguyên dữ liệu đã nhập khi đi tới mục khác trên cùng một trang.
    e.preventDefault();
    if(!fragment){
@@ -319,6 +329,7 @@ function jump(u,label,cls='mw-target'){
      if(location.hash!=='#'+fragment)location.hash=fragment;
      else if(fragment.startsWith('bai/')||fragment.startsWith('loc-')||['chi','thu','tietkiem','dautu','tai-chinh'].includes(fragment))window.dispatchEvent(new HashChangeEvent('hashchange'));
      const node=document.getElementById(fragment);
+     if(fragment==='chi-tay'&&node?.getAttribute('aria-pressed')!=='true')node?.click();
      if(node){
        if(node.tagName==='DETAILS')node.open=true;
        node.scrollIntoView({block:'start'});
@@ -346,67 +357,156 @@ function movePages(){
  }
  open(switchText,grid,button(quickText,quickMenu,'list','mw-alternate'));
 }
+// Giữ đủ năm lối tắt kể cả khi đang đọc một bài dài.
 function quickMenu(){
- const field=el('input');field.type='search';field.autocomplete='off';field.maxLength=100;
- field.placeholder=t('Lọc mục, ví dụ “chọn quà”, “lịch âm”…','Filter topics, e.g. “food”, “metro”…');
- field.setAttribute('aria-label',t('Lọc mục nhanh','Filter topics'));
+ const field=el('input');field.type='search';field.autocomplete='off';field.maxLength=90;
+ field.placeholder=t('Tìm mục trên các trang…','Find a topic on any page…');
+ field.setAttribute('aria-label',field.placeholder);
  const holder=el('div','mw-groups');
- const all=lang?[...englishTopics,...topics.filter(g=>g[0].startsWith('/mew-')||g[0]==='/bi-quyet/'||g[0]==='/xu-huong/')]:[...topics];
- const local=g=>g[0]===path;
- const ordered=[...all.filter(local),...all.filter(g=>!local(g)),['/hoi-vien-vip/','Mèo Siêu Quậy','|Hội viên VIP']];
- const shortcuts=lang?[['/en/#luc-nay','Open now'],['/en/events/#lich','Calendar'],['/en/guide/#khan-cap','Emergency']]:
- [['/mew-huyen-hoc/#lich','Lịch âm'],['/mew-ky-nang/#qua-tang','Chọn quà'],['/mew-gia-dinh/#chi','Chi tiêu'],['/mew-ai/#kho-prompt','Kho prompt'],['/su-kien/#lich','Lịch sự kiện']];
+ const all=lang?[...englishTopics,...topics.filter(g=>!['/','/di-lai/','/su-kien/','/cam-nang/','/ho-chieu/'].includes(g[0]))]:topics;
+ const local=lite?[]:all.filter(g=>g[0]===path);
+ const ordered=[...local,...all.filter(g=>g[0]!==path)];
+ // Chỉ đọc tên các mục, không đưa thông tin riêng, lịch hoặc biểu mẫu vào danh sách.
+ function localButtons(){
+   const box=el('div','mw-jumps');
+   const add=(label,fn)=>box.append(button(label,()=>{sheet.close();fn()},'arrow','mw-local'));
+   if(!lite&&path==='/hoi-vien-vip/'){
+     if($('#room')?.hidden)add('Mở trang hội viên',()=>$('#password')?.focus());
+     else for(const tab of document.querySelectorAll('#tabs button'))add(tab.textContent,()=>tab.click());
+     box.append(jump('/hoi-vien-vip/meta-ai.html','Hướng dẫn Meta AI'));
+   }
+   if(lite){
+     const nodes=document.querySelectorAll('main h1,main h2,main summary,main .khan');
+     for(const node of new Set(nodes)){
+       if(node.closest('[hidden]')||!node.getClientRects().length)continue;
+       const title=node.matches('.khan')?t('Số khẩn cấp','Emergency numbers'):node.textContent.trim();
+       if(title)add(title,()=>{
+         if(node.matches('summary'))node.parentElement.open=true;
+         node.scrollIntoView({block:'start'});node.tabIndex=-1;node.focus({preventScroll:true});
+       });
+     }
+     if(!box.children.length)box.append(jump(t('/','/en/'),t('Về trang chủ','Home')));
+   }
+   return box;
+ }
  function refresh(){
    const key=norm(field.value),terms=key.split(' ');holder.replaceChildren();
    const found=[];
-   if(!key){
-     const chips=el('div','mw-chips');
-     chips.append(jump('/hoi-vien-vip/','Hội viên VIP','mw-pick'));for(const [u,l] of shortcuts)chips.append(jump(u,l,'mw-pick'));
-     holder.append(chips);
+   if(!key&&!local.length){
+     const extra=localButtons();
+     if(extra.children.length){holder.append(extra);found.push(...extra.children)}
    }
-   const direct=key&&ordered.some(g=>g[2].split(';').some(item=>norm(item.split('|')[1]).includes(key)));
-   for(const [base,title,raw] of ordered){
-     if(!key&&base==='/hoi-vien-vip/')continue;
+   const seen=new Set();
+   for(const [base,title,raw] of key?ordered:local){
      const g=el('div','mw-jumps');
      for(const item of raw.split(';')){
-       const [id,l]=item.split('|'),u=id?base+'#'+id:base;
-       const old=lookup.get(u),text=norm(title+' '+l+' '+(old?old.slice(1).join(' '):''));
-       if(key&&(direct?!norm(l).includes(key):!terms.every(t=>(' '+text).includes(' '+t))))continue;
-       const anchor=jump(u,l);g.append(anchor);found.push(anchor);
+       const [id,label]=item.split('|'),u=id?base+'#'+id:base;
+       if(seen.has(u))continue;
+       const old=lookup.get(u),text=norm(title+' '+label+' '+(old?old.slice(1).join(' '):''));
+       if(key&&!terms.every(w=>text.includes(w)))continue;
+       const anchor=jump(u,label);g.append(anchor);found.push(anchor);seen.add(u);
      }
      if(g.children.length){
-       const cap=el('strong','mw-tag',title);
-       if(local([base]))cap.append(el('small','mw-here',t('Đang xem','Current page')));
-       holder.append(cap,g);
+       if(key||local.length>1)holder.append(el('strong','mw-tag',title));
+       holder.append(g);
      }
    }
-   if(!found.length)holder.append(el('p','mw-empty',t('Chưa có mục phù hợp. Thử từ ngắn hơn hoặc xóa ô lọc.','Try a shorter term or clear this filter.')));
+   if(!found.length)holder.append(el('p','mw-empty',t('Chưa tìm thấy. Thử từ khóa ngắn hơn.','Try a shorter search.')));
    field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&found.length){e.preventDefault();found[0].click()}};
    sheet.scrollTop=0;
  }
  field.oninput=refresh;refresh();
- open(quickText,field,holder,button(switchText,movePages,'switch','mw-alternate'));
+ const options=el('div','mw-tools');
+ const travel=$('nav.tc .mn-mo');
+ if(travel)options.append(button(t('Menu du lịch','Travel menu'),()=>{
+   sheet.close();travel.click();
+ },'route'));
+ options.append(button(switchText,movePages,'switch'));
+ open(quickText,field,holder,options);
 }
-function shortcutsBar(inReader=false){
- const dock=el('div','mw '+(inReader?'mw-reader':'mw-dock'));
- dock.setAttribute('role','navigation');dock.setAttribute('aria-label',t('Đi nhanh trong Mèo Siêu Quậy','Mew shortcuts'));
- for(const [label,fn,ico] of [[switchText,movePages,'switch'],[quickText,quickMenu,'list']]){
-   const b=button(label,fn,ico);
-   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','mw-sheet');dock.append(b);
+function channels(){
+ const group=el('div','mw-socials');
+ // Liên kết chuẩn theo nguon/kenh.js. Dùng mã kênh YouTube để tránh phụ thuộc tên người dùng.
+ const profiles=[
+  ['Facebook','mew8398','https://www.facebook.com/mew8398'],
+  ['Threads','@mew08398','https://www.threads.com/@mew08398'],
+  ['TikTok','@mew08398','https://www.tiktok.com/@mew08398'],
+  ['Instagram','@mew08398','https://www.instagram.com/mew08398/'],
+  ['YouTube','Mèo Mơ Mộng','https://www.youtube.com/channel/UCcKOB5UGSo5JV6tHoF_QE7w']
+ ];
+ for(const [name,account,url] of profiles){
+   const row=el('a','mw-row');row.href=url;row.rel='noopener noreferrer me';row.target='_blank';
+   const title=el('span','',name);
+   title.append(el('small','',account));row.append(title);row.insertAdjacentHTML('beforeend',icon('external'));
+   group.append(row);
+ }
+ open(t('Mạng xã hội của Mèo','Follow Mèo'),group);
+}
+function shortcutsBar(reader=null){
+ const dock=el('div','mw '+(reader?'mw-reader':'mw-dock'));
+ dock.setAttribute('role','navigation');dock.setAttribute('aria-label',t('Truy cập nhanh','Quick navigation'));
+ function scroll(end){
+   const area=reader||document.scrollingElement;
+   const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+   (reader||window).scrollTo({top:end?area.scrollHeight:0,behavior});
+ }
+ const choices=[
+  [t('Đầu','Top'),()=>scroll(false),'top',reader?t('Lên đầu bài','Top of article'):t('Lên đầu trang','Top of page')],
+  [t('Đổi trang','Pages'),movePages,'switch',switchText],
+  [t('Mục lục','Topics'),quickMenu,'list',quickText],
+  [t('Kênh Mew','Social'),channels,'social',t('Mạng xã hội của Mèo','Social profiles')],
+  [t('Cuối','End'),()=>scroll(true),'end',reader?t('Xuống cuối bài','End of article'):t('Xuống cuối trang','End of page')]
+ ];
+ for(const [label,fn,ico,desc] of choices){
+   const b=button(label,fn,ico,'mw-'+ico);
+   b.title=desc;b.setAttribute('aria-label',label+' · '+desc);
+   if(ico!=='top'&&ico!=='end'){
+     b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','mw-sheet');
+   }
+   dock.append(b);
  }
  return dock;
 }
-
+function navigation(){
+ const body=document.body,travel=$('nav.tc');
+ body.append(shortcutsBar());body.classList.add('mw-ready');
+ if(travel)body.classList.add('mw-guide');
+ for(const reader of document.querySelectorAll('dialog#xem,dialog#panel,dialog[aria-labelledby="lessonTitle"]')){
+   reader.classList.add('mw-article');reader.append(shortcutsBar(reader));
+ }
+ // Gom chân trang du lịch sau khi dựng để dùng chung cả bản tiếng Anh.
+ const top=$('footer .ch-tren'),bottom=$('footer .ch-duoi');
+ if(top&&bottom){
+   const fold=(label,nodes,cls)=>{
+     const d=el('details',cls);d.append(el('summary','',label),...nodes);return d;
+   };
+   const credits=bottom.querySelector('p.bq'),privacy=[...bottom.querySelectorAll('details')].find(d=>/riêng tư|privacy/i.test(d.querySelector('summary')?.textContent));
+   const legal=fold(t('Quyền riêng tư & bản quyền','Privacy & copyright'),[],'mw-policy');
+   if(privacy){privacy.querySelector('summary').remove();legal.append(...privacy.childNodes);privacy.remove()}
+   if(credits)legal.append(credits);
+   const links=fold(t('Liên kết nhanh','Site links'),[top],'mw-map');
+   const source=bottom.querySelector('details');
+   if(source){
+     source.querySelector('summary')?.remove();
+     source.replaceWith(...source.childNodes);
+   }
+   const title=source?t('Nguồn & cập nhật','Sources & updates'):t('Cập nhật','Updates');
+   const extra=bottom.textContent.trim()?fold(title,[bottom],'mw-origin'):null;
+   const compact=el('div','mw-foot');
+   $('footer .in').append(compact);
+   compact.append(links);if(extra)compact.append(extra);compact.append(legal);
+ }
+}
 function mount(){
  if(path==='/mew-huyen-hoc/'){
    const cal=$('#lich .calendar');
    if(cal)cal.append(actions(path+'#lich'));
  }
  const host=el('div','mw mw-bar'+(home?' mw-home':'')+(path===vi[10][0]?' mw-dark':''));
- const line=el('div','mw-line'),left=button(t('Chuyên trang','Explore'),movePages,'grid','mw-menu');
+ const line=el('div','mw-line');
  const saved=button(t('Thư viện','Library'),savedView,'save');saved.append(pill);
- const search=button(home?'Bạn muốn tìm gì?':t('Tìm','Search'),()=>browse(true),'search','mw-search');
- line.append(left,search,saved,star(path),button(t('Chia sẻ','Share'),()=>share(),'share'));
+ const search=button(t('Tìm kiếm','Search'),()=>browse(true),'search','mw-search');
+ line.append(search,saved,star(path),button(t('Chia sẻ','Share'),()=>share(),'share'));
  host.append(line);
  if(home){
   const cards=el('div','mw-cards');
@@ -421,14 +521,8 @@ function mount(){
  }
  const nav=$('nav.tc')||$('header');
  if(nav)nav.after(host);else document.body.prepend(host);
- const dock=shortcutsBar();
- if($('nav.tc')){dock.className+=' mw-travel';host.before(dock)}else host.after(dock);
- $('#panelBody')?.before(shortcutsBar(true));
- if(path===vi[8][0]){
-   $('#body')?.before(shortcutsBar(true));
-   if(location.hash==='#setup'&&$('#setup'))$('#setup').open=true;
- }
- 
+ navigation();
+ if(path===vi[8][0]&&location.hash==='#setup'&&$('#setup'))$('#setup').open=true;
  if($('#xem[open] .ruot .more')&&lookup.has(path+location.hash)){
   const more=$('#xem .ruot .more');more.querySelector('.go button.nut.sang')?.remove();place(more,location.hash.slice(1));
  }
@@ -492,6 +586,7 @@ function place(box,id){
    const u=path+'#'+id;if(!lookup.has(u))return;
    box.append(actions(u));sync();
  }
+ if(lite){navigation();return}
  window.MewTools={suggest,answer,share,actions,sync,place};
 mount();
 })();

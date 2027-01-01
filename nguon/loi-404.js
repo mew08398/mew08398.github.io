@@ -6,7 +6,7 @@ const VI=`<div data-l="vi"><h1>Mèo không tìm thấy trang này</h1><p>Địa 
 const EN=`<div data-l="en" lang="en" hidden><h1>The cat can’t find this page</h1><p>The address may be incomplete, or the page has moved. Pick a way to carry on.</p>${nut([['/en/#luc-nay','Where to go now'],['/en/events/','Events'],['/en/getting-around/','Getting around'],['/en/guide/','Visitor tips']])}<p class="kia"><a href="/" lang="vi">Bản tiếng Việt</a></p></div>`;
 module.exports=()=>fs.writeFileSync('404.html',require('./bao-ve.js').gan(`<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Không tìm thấy trang | Mèo Siêu Quậy</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
-<link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon.png" type="image/png"><link rel="stylesheet" href="${dau('style.css')}"></head>
+<link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon.png" type="image/png"><link rel="stylesheet" href="${dau('style.css')}"><link rel="stylesheet" href="${dau('nguon/mew.css')}"><script src="${dau('nguon/mew.js')}" data-mw-lite defer></script></head>
 <body><div class="lac"><a class="lac-ten" href="/"><img src="${dau('anh/meo-sieu-quay-nho.webp')}" width="160" height="157" alt="">Mèo Siêu Quậy</a>
 <main class="in">${VI}${EN}<img src="${dau('anh/meo-sieu-quay-vua.webp')}" width="480" height="471" alt=""></main></div>
 <script>let en=/^\\/en(\\/|$)/.test(location.pathname);try{en=en||localStorage.getItem('ngon-ngu')==='en'}catch{}
