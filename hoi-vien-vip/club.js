@@ -90,16 +90,56 @@ function sourceEvent(row,id){
  const mo_ta=[row.ngayHienThi,flags,temporary&&hours&&'Giờ tạm hoặc chưa chính thức · '+hours,partial&&'Giờ kết thúc tạm · '+hours,
    /\bvip\b/.test(labels)&&'VIP đánh dấu sự kiện đông người hoặc ở trung tâm. Ký hiệu này không xác nhận hạng vé.',
    row.ghiChu,...extra].filter(Boolean).join('\n');
- return {id,ten,tu,den,gio,dia_diem,pending,mo_ta,region:areaKey(row.diaGioiCu||row.tinhCu||row.region),synced:true,mien_phi:free,gia:ticket?'Cần vé':'',khu:row.khu||''};
+ return {id,ten,tu,den,gio,dia_diem,pending,mo_ta,region:areaKey(row.diaGioiCu||row.tinhCu||row.region),synced:true,mien_phi:free,gia:priceField(row)||(ticket?'Cần vé':''),khu:row.khu||''};
 }
-function isFree(e){
- if(typeof e.mien_phi==='boolean')return e.mien_phi;
- if(!e.own)return false;
- const title=norm(e.ten),lines=norm(e.mo_ta).split('\n').map(s=>s.trim().replace(/^(?:ghi chu|gia ve|ve|phi vao cong|gia)\s*:\s*/,''));
- const ticket=/^(?:can ve|co phi|ban ve|mat phi|khong mien phi|khong free|[1-9][\d.,]*\s*(?:k\b|d\b|vnd\b))/;
- if(ticket.test(title)||lines.some(l=>ticket.test(l)))return false;
- const label=/^(?:[👌🎫🎟🆓]\s*)?(?:(?:vip|\[check sau\])\s+)*(?:free\b(?!\s+(?:gift|wifi|drink|parking|ship))|mien phi\b|0\s*(?:d|vnd)\b)/;
- return label.test(title)||/\b(?:vao cua|vao cong|tham du|ve vao cong) mien phi\b/.test(title)||lines.some(l=>label.test(l)||/^(?:(?:vao cua|vao cong|ve vao cong|tham du|tham gia|vao xem)\s+(?:tu do|mien phi|free)\b|free entry\b)/.test(l));
+// Filter eligibility and actual admission terms are intentionally separate.
+// A ticket requirement, registration or invitation is not itself a price.
+function priceField(e){
+ for(const v of [e.giaVe,e.gia_ve,e.ticketPrice,e.ticket_price,e.gia,e.price]){
+  if((typeof v==='number'||typeof v==='string')&&String(v).trim())return String(v).trim();
+ }
+ return '';
+}
+const amountPattern=/(?:^|[^\d.,])([1-9]\d*(?:[., ]\d{3})*(?:[.,]\d{1,2})?\s*(?:trieu|nghin|ngan|tr|k|vnd|vndong|dong|d|₫|usd|\$)(?![a-z0-9])|(?:usd|vnd|\$|₫)\s*[1-9]\d*(?:[., ]\d{3})*)/i;
+const optionalCost=/\b(?:qua tang|tang qua|tri gia|giam gia|ma giam|voucher|uu dai|hoa don|don hang|mua hang|mua san|mua san pham|chi tieu|tien coc|dat coc|giu xe|gui xe|nuoc uong|do uong|an uong|tro choi|dich vu|giai thuong|luu niem|combo do|phi ship|banh|di lai)\b/;
+const priceCue=/\b(?:gia ve|ve vao (?:cong|cua)|ve cong|ve tham (?:du|quan|gia)|phi (?:vao (?:cua|cong)|tham (?:du|gia|quan)|dang ky)|gia vao (?:cong|cua)|ve (?:nguoi lon|tre em|vip|thuong|early bird|hang|khu|ban|xem|ngoi)|ban ve|mua ve|ticket(?: price)?|admission|ve)\b/;
+function publicPrice(e){
+ const field=priceField(e),text=norm(field);
+ if(text&&!optionalCost.test(text.slice(0,amountPattern.exec(text)?.index))){
+  if(amountPattern.test(text)||/^(?:tu\s+)?[1-9]\d*(?:[., ]\d{3})*(?:\s*[-–—]\s*\d[\d., ]*)?$/.test(text))return field;
+ }
+ // Match amounts near admission terms, not dates, order totals or gift values.
+ for(const line of norm([e.ten,e.mo_ta].filter(Boolean).join('\n')).split(/[\n;!?]|\.(?=\s|$)/)){
+  const cue=/\b(?:gia ve|phi vao (?:cua|cong)|phi tham (?:du|gia)|gia vao (?:cong|cua))\b/.exec(line)||priceCue.exec(line);
+  const raw=cue?line.slice(cue.index):line.trim();
+  if(!cue&&!/^(?:gia\s*[:·]|(?:tang lau|tang tret|hang ghe)\s)/.test(raw))continue;
+  const m=amountPattern.exec(raw);
+  if(m&&m.index<100){
+   const before=raw.slice(0,m.index);
+   if(optionalCost.test(before)||/\b(?:doi ve|nhan ve|ve moi|ve mien phi|ve 0d|ve vao (?:cua|cong) mien phi|chua (?:ro|cong bo)|chua co gia)\b/.test(before))continue;
+   if(/(?:hoa don|don hang|tang|nhan|doi)\s*(?:\d+\s*)?$/.test(line.slice(0,cue?.index||0))&&/^ve\b/.test(raw))continue;
+   if(/^ve\b/.test(raw)&&!/^ve\s*(?:[:·–—-]|[1-9]|tu\b|gia\b|chi\b|co gia|vao\b|cong\b|tham\b|ban\b|xem\b|ngoi\b|hang\b|khu\b|vip\b|thuong\b|nguoi lon\b|tre em\b|early bird\b|1zone\b|tai\b|tren\b)/.test(raw))continue;
+   return 'Có công bố giá vé · Xem chi tiết';
+  }
+  if(/^(?:gia ve|ve|phi vao (?:cua|cong)|phi tham (?:gia|du)|gia)\s*[:·]?\s*(?:tu\s+)?[1-9]\d{3,}(?:\s|$)|^(?:gia ve|ve|phi vao (?:cua|cong)|gia)\s*[:·]?\s*(?:tu\s+)?[1-9]\d{0,2}(?:[., ]\d{3})+(?:\s|$)/.test(raw))return 'Có công bố giá vé · Xem chi tiết';
+ }
+ return '';
+}
+function isFree(e){return !publicPrice(e)}
+function admissionLabel(e){
+ const price=publicPrice(e);
+ if(price)return price;
+ const field=priceField(e),info=norm([field,e.ten,e.mo_ta].filter(Boolean).join('\n'));
+ if(/\b(?:chi danh cho khach moi|chi danh cho khach co thu moi|su kien rieng tu|private show|private event|chi co thu moi)\b/.test(info))return 'Khách mời · Chưa công bố giá vé';
+ if(/\bgia ve (?:lien he|hoi truc tiep)\b/.test(info))return 'Liên hệ đơn vị tổ chức để hỏi giá vé';
+ if(/\b(?:ve moi|thu moi)\b/.test(info)&&!/\b(?:chua ro|chua chac)\b/.test(info))return 'Vé mời · Chưa công bố giá';
+ if(/\b(?:can ve|can mua ve|ban ve|ve ban)\b/.test(info))return 'Cần vé · Chưa công bố giá';
+ if(e.mien_phi===true||(!/\b(?:khong mien phi|khong free)\b/.test(info)&&e.mien_phi!==false&&(/\b(?:mien ve cong|ve cong mien phi|vao (?:cong|cua) (?:tu do|mien phi)|free entry)\b/.test(info)||/^(?:free\b(?! (?:wifi|gift|parking|drink))|mien phi\b|0\s*(?:d|vnd|₫|dong)?$)/m.test(info)))){
+  if(field&&/mien ve cong/.test(norm(field)))return field;
+  return /\b(?:can|phai) dang ky\b/.test(info)?'Miễn phí · Cần đăng ký':'Miễn phí';
+ }
+ if(/\bdang ky\b/.test(info))return 'Có đăng ký · Chưa công bố giá vé';
+ return 'Chưa công bố giá vé';
 }
 function isCentral(e){
  if(e.khu||(!e.own&&!e.synced))return e.khu==='trung-tam';
@@ -190,7 +230,9 @@ function makeFacets(prefix,anchor,update){
   const b=btn(name,()=>{if(pickedAreas.has(key))pickedAreas.delete(key);else pickedAreas.add(key);update()});
   b.id=prefix+'-'+key;areas.append(b);return b;
  });
- root.append(top,timeRow,dateInfo,row,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
+ const priceHint=el('small','“Miễn phí” gồm cả sự kiện chưa công bố giá vé. Kiểm tra điều kiện đăng ký hoặc vé mời trước khi đi.','date-info');
+ priceHint.id=prefix+'-price-info';priceHint.hidden=true;
+ root.append(top,timeRow,dateInfo,row,priceHint,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
  anchor.before(root);
  function reset(){period='';active.clear();pickedAreas.clear()}
  function paint(b,name,on,count){
@@ -205,6 +247,7 @@ function makeFacets(prefix,anchor,update){
   // The calendar and import preview have already excluded expired events.
   // Multi-day entries that started earlier are still in the selected period.
   const inRange=(i,key=period)=>!key||Boolean(items[i].tu&&items[i].tu<=ends[key]);
+  priceHint.hidden=!active.has('free');
   clear.disabled=!active.size&&!pickedAreas.size&&!period;
   timeButtons.forEach((b,i)=>{
    const [key,name]=periods[i];
@@ -347,9 +390,9 @@ function init(content,key,r,prev,blocked,cur){
    top.append(el('b',[e.synced?'Đồng bộ':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy',tag].filter(Boolean).join(' · ')),el('span',statusText(e)));
    card.append(top,el('h3',e.ten),el('p',[vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):''),hold(e,e.gio||'')||!e.gio?(tag?'Chờ xác nhận giờ':''):e.gio].filter(Boolean).join(' · '),'date'));
    if(e.dia_diem||tag)card.append(el('p',e.dia_diem||'Chờ xác nhận địa điểm'));
-   const labels=facets.filter(([,,test])=>test(e)).map(([,name])=>name);
+   const labels=facets.slice(1).filter(([,,test])=>test(e)).map(([,name])=>name);
    labels.push(areaLabel(e));if(labels.length)card.append(el('small',labels.join(' · '),'facet-tags'));
-   if(!isFree(e)&&e.gia)card.append(el('small',e.gia));
+   card.append(el('small',admissionLabel(e)));
    body.append(el('summary','Xem chi tiết'),el('p',e.mo_ta||'Chưa có mô tả.','notes'));
    if(!e.own&&!e.synced){
     for(const [name,u] of e.nguon||[])if(/^https:\/\//i.test(u))body.append(ext(name+' ↗',u),' ');
@@ -384,7 +427,10 @@ function init(content,key,r,prev,blocked,cur){
   sel.append(new Option('Tự nhận diện',''),new Option(yes,'yes'),new Option(no,'no'));
   label.append(sel);fields.append(label);
  }
- classifier('ticket-type','Vé vào cửa','Miễn phí','Có phí hoặc chưa rõ');
+ classifier('ticket-type','Vé vào cửa','Miễn phí','Cần vé hoặc chưa rõ');
+ const priceLabel=el('label','Giá vé công bố (nếu có)'),priceInput=el('input');
+ priceInput.id='ticket-price';priceInput.maxLength=180;priceInput.placeholder='Ví dụ 150.000đ hoặc để trống';
+ priceLabel.append(priceInput);fields.append(priceLabel);
  classifier('area-type','Khu vực','Trung tâm (Quận 1 cũ)','Ngoài trung tâm hoặc chưa rõ');
  const labelRegion=el('label','Địa giới cũ'),area=el('select');area.id='old-region';
  area.append(new Option('Tự nhận diện',''),...regions.map(([k,n])=>new Option(n,k)));
@@ -395,6 +441,7 @@ function init(content,key,r,prev,blocked,cur){
   notice('');
   $('editform').reset();editing=e?.id||'';$('invalid').textContent='';
   area.value=e?.region||'';$('review-later').checked=!!e?.pending;
+  priceInput.value=priceField(e||{});
   $('ticket-type').value=typeof e?.mien_phi==='boolean'?(e.mien_phi?'yes':'no'):'';
   $('area-type').value=e?.khu?(e.khu==='trung-tam'?'yes':'no'):'';
   $('edTitle').textContent=editing?'Sửa sự kiện':'Dán sự kiện';
@@ -442,6 +489,7 @@ function init(content,key,r,prev,blocked,cur){
   item.region=area.value;
   if(noteTag(item.ten)||noteTag(item.mo_ta))item.pending=true;
   if(item.pending&&(/^12[:h]00\s*[-–—]\s*22[:h]00/.test(item.gio)||(/^12:00$/.test(item.gio)&&/12[:h]00\s*[-–—]\s*22[:h]00/.test(item.mo_ta))))item.gio='';
+  if(val('ticket-price'))item.gia=val('ticket-price');
   if(val('ticket-type'))item.mien_phi=val('ticket-type')==='yes';
   if(val('area-type'))item.khu=val('area-type')==='yes'?'trung-tam':'khac';
   if(!item.tu&&!item.pending){$('invalid').textContent='Nhập ngày hoặc chọn Cần kiểm tra lại nếu chưa có lịch chính thức.';return}
@@ -564,6 +612,7 @@ function init(content,key,r,prev,blocked,cur){
    if(end>den)den=end;
   }
   const item={ten,tu,den,gio,dia_diem,mo_ta,own:true,pending,region:areaKey(row.diaGioiCu||row.tinhCu||row.region),meta:true};
+  if(priceField(row))item.gia=priceField(row);
   const free=row.mienPhi??row.mien_phi;
   if(typeof free==='boolean')item.mien_phi=free;
   else if(/\bcan ve\b/.test(norm(flags)))item.mien_phi=false;
@@ -607,7 +656,7 @@ function init(content,key,r,prev,blocked,cur){
    label.append(tick,el('span',item.ten));
    const date=el('div',vn(item.tu)+(item.den!==item.tu?' – '+vn(item.den):'')+' · '+(item.gio||'Chưa rõ giờ')+(item.pending?' · Cần kiểm tra':''),item.pending?'date':'hint');
    const more=el('details');more.append(el('summary','Ghi chú'),el('p',item.mo_ta,'notes'));
-   card.append(date,label,el('small',(item.dia_diem||'Chưa rõ địa điểm')+' · '+areaLabel(item)),more);
+   card.append(date,label,el('small',(item.dia_diem||'Chưa rõ địa điểm')+' · '+areaLabel(item)),el('small',admissionLabel(item)),more);
    $('batch-list').append(card);candidates.push({item,tick,card});
   }
   message.textContent=[rows.length+' mục',candidates.length+' mục mới',candidates.filter(c=>c.item.pending).length+' cần kiểm tra',expired&&expired+' đã qua (ẩn)',dup&&dup+' trùng tên và ngày',invalid&&invalid+' lỗi tên, ngày hoặc độ dài'].filter(Boolean).join(' · ');
