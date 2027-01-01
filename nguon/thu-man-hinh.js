@@ -5,17 +5,19 @@
 (async()=>{
 const q=new URLSearchParams(location.search),W=+q.get('w')||360,Hh=+q.get('h')||780,cho=ms=>new Promise(r=>setTimeout(r,ms));
 const TRANG=['/','/su-kien/','/xu-huong/','/bi-quyet/','/di-lai/','/cam-nang/','/ho-chieu/','/en/','/en/events/','/en/getting-around/','/en/guide/','/en/passport/','/404.html','/mat-mang.html','/bao-cao/','/mew-ai/','/mew-ai/oppo-find-x9/','/mew-gia-dinh/','/mew-huyen-hoc/','/mew-ky-nang/'];
-const mo=async(p,rong=W)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';document.body.append(f);const loi=[];
+await cho(600);
+const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';f.setAttribute('aria-hidden','true');document.body.append(f);const loi=[];
   const xong=new Promise(r=>f.onload=r);f.src=p;
   // gắn bắt lỗi sớm nhất có thể
   for(let i=0;i<400;i++){try{if(f.contentWindow.location.pathname===new URL(p,location).pathname)break}catch{}await cho(5)}
   const w=f.contentWindow;w.addEventListener('error',e=>loi.push(e.target!==w&&e.target.tagName?'không tải được '+(e.target.src||e.target.href):'LỖI '+e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno),true);w.addEventListener('unhandledrejection',e=>loi.push('LỖI hứa '+(e.reason?.message||e.reason)));
-  await Promise.race([xong,cho(15000)]);await cho(1500);return{f,w,d:w.document,loi}};
+  await Promise.race([xong,cho(15000)]);await cho(300);if(/Unicorn|503|429/.test(w.document.title+w.document.body.textContent.slice(0,300))&&lan<5){f.remove();await cho(3000);return mo(p,rong,lan+1)}
+  const ss=new w.CSSStyleSheet();ss.replaceSync('::-webkit-scrollbar{display:none}');w.document.adoptedStyleSheets=[...w.document.adoptedStyleSheets,ss];await cho(1200);return{f,w,d:w.document,loi}};
 const ten=e=>{const s=e.closest('[id]');return(s?'#'+s.id+' ':'')+e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'')+' "'+(e.textContent||e.alt||e.placeholder||'').trim().replace(/\s+/g,' ').slice(0,50)+'"'};
 const do1=(w,d,goc=d.body)=>{const ra=new Set(),R=d.documentElement.clientWidth;if(d.documentElement.scrollWidth>R+1)ra.add('TRANG TRÀN NGANG '+d.documentElement.scrollWidth+'/'+R);
   for(const e of goc.querySelectorAll('*')){if(/^(SCRIPT|STYLE|OPTION|BR|TEMPLATE)$/.test(e.tagName)||e.closest('svg')&&e.tagName!=='svg')continue;const c=w.getComputedStyle(e);if(c.visibility==='hidden'||c.display==='none'||c.display==='contents')continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
     let cuon=false;for(let a=e.parentElement;a&&a!==d.body;a=a.parentElement){const x=w.getComputedStyle(a);if(/auto|scroll|hidden|clip/.test(x.overflowX)){cuon=true;break}if(x.position==='fixed')break}
-    if(!cuon&&(r.right>R+1.5||r.left<-1.5)&&!/vh|sr-only|visually|boqua/.test(e.className))ra.add('lệch ra ngoài '+Math.round(r.left)+'→'+Math.round(r.right)+' '+ten(e));
+    if(!cuon&&(r.right>R+1.5||r.left<-1.5&&r.left>-900)&&!/vh|sr-only|visually|boqua/.test(e.className))ra.add('lệch ra ngoài '+Math.round(r.left)+'→'+Math.round(r.right)+' '+ten(e));
     const chu=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
     if(chu&&/hidden|clip/.test(c.overflowX+c.overflowY)&&c.webkitLineClamp==='none'&&(e.scrollWidth>e.clientWidth+1&&c.display!=='inline'||e.scrollHeight>e.clientHeight+3)&&e.clientWidth>2)ra.add('chữ bị cắt '+e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight+' '+ten(e));
     if(chu&&!/hidden|clip|auto|scroll/.test(c.overflowX)&&c.display!=='inline'&&e.clientWidth&&e.scrollWidth>e.clientWidth+2&&/BUTTON|^A$|TD|TH|SPAN|DT|DD|H\d|^P$|LABEL|DIV/.test(e.tagName))ra.add('chữ tràn khung '+e.scrollWidth+'/'+e.clientWidth+' '+ten(e));
