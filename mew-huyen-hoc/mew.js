@@ -57,12 +57,12 @@ $('now').onclick=()=>{select(now().iso,true);dialog.close()};
 render();
 get(selected).hours.forEach((h,i)=>$('bornAt').add(new Option(h.name+' · '+formatHour(h),i)));
 const buttons=[...document.querySelectorAll('[data-mode]')];
-let mode='birth',points=[],picture=null,version=0,tone=0;
+let mode='birth',picture=null,version=0,tone=0;
 const canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 const clearResult=()=>{$('out').hidden=true;$('out').replaceChildren();$('error').textContent=''};
 function resetPhoto(){
- version++;picture?.close?.();picture=null;points=[];canvas.width=canvas.height=1;
- $('camera').value=$('file').value='';$('studio').hidden=true;$('shape').selectedIndex=0;clearResult();
+ version++;picture?.close?.();picture=null;canvas.width=canvas.height=1;
+ $('camera').value=$('file').value='';$('studio').hidden=true;$('palmKey').replaceChildren();$('palmStatus').textContent='';clearResult();
 }
 function choose(m){
  if(m===mode)return;
@@ -70,18 +70,22 @@ function choose(m){
  $('birth').hidden=m!=='birth';$('photos').hidden=m==='birth';if(m==='birth')return;
  const palm=mode==='palm';
  $('photoTitle').textContent=palm?'Xem đường chỉ tay':'Tướng số qua chân dung';
- $('photoDesc').textContent=palm?'Chụp lòng bàn tay mở dưới ánh sáng đều. Chọn một đường rồi chạm ba điểm trên ảnh hoặc tự chọn dáng đường.':'Chụp chân dung rồi chọn vầng trán, ánh mắt hoặc nụ cười. Mew ghép chủ đề với sắc màu của cả ảnh để gợi chuyện, không suy đoán con người qua đường nét.';
+ $('photoDesc').textContent=palm?'Chụp là xem ngay. Đặt lòng bàn tay ở giữa, gần kín chiều ngang ảnh, cổ tay bên dưới và ngón tay hướng lên. Dùng ánh sáng đều để nét tay hiện rõ.':'Chụp chân dung rồi chọn vầng trán, ánh mắt hoặc nụ cười. Mew ghép chủ đề với sắc màu của cả ảnh để gợi chuyện, không suy đoán con người qua đường nét.';
  $('camera').setAttribute('capture',palm?'environment':'user');
- $('focusLabel').textContent=palm?'Chọn đường chỉ tay':'Chọn nét muốn tìm hiểu';
- $('focus').replaceChildren();(palm?Mew.palm:Mew.face).forEach(([name],i)=>$('focus').add(new Option(name,i)));
- $('palmTools').hidden=!palm;canvas.className=palm?'touch':'';cue();
+ $('faceControls').hidden=palm;$('palmAuto').hidden=!palm;
+ if(palm)return;
+ $('focusLabel').textContent='Chọn nét muốn tìm hiểu';
+ $('focus').replaceChildren();Mew.face.forEach(([name],i)=>$('focus').add(new Option(name,i)));
+ cue();
 }
 buttons.forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+function palmLink(){if(globalThis.location?.hash==='#chi-tay')choose('palm')}
+addEventListener('hashchange',palmLink);palmLink();
 function result(data){
  const el=$('out');
  el.innerHTML='<div class="over">✦ &nbsp; GÓC CHIÊM NGHIỆM &nbsp; ✦</div><h2>'+data.title+'</h2><p>'+data.subtitle+'</p>'+
  '<div class="stats">'+data.stats.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'+
- data.deep+'<div class="cards">'+data.parts.map((p,i)=>'<article><h3><span>✧</span> '+Mew.subjects[i]+'</h3><p>'+p+'</p></article>').join('')+'</div>'+
+ data.deep+(data.parts.length?'<div class="cards">'+data.parts.map((p,i)=>'<article><h3><span>✧</span> '+Mew.subjects[i]+'</h3><p>'+p+'</p></article>').join('')+'</div>':'')+
  '<p class="basis">'+data.basis+'</p><p class="fine">Xem vui để tự suy ngẫm. Không dùng kết quả để chẩn đoán bệnh hay quyết định đầu tư.</p><button id="reset" class="secondary">Xóa dữ liệu &amp; xem lại</button>';
  el.hidden=false;$('error').textContent='';el.focus({preventScroll:true});el.scrollIntoView({block:'start'});
  $('reset').onclick=()=>{resetPhoto();$('birth').reset();$('xem').scrollIntoView()};
@@ -97,7 +101,7 @@ $('birth').onsubmit=e=>{
  BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value);
 };
 $('example').onclick=()=>{$('dd').value='18';$('mm').value='10';$('yyyy').value='1973';$('bornAt').value='2';$('tvSex').value='m';$('birth').requestSubmit()};
-$('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
+$('snap').onclick=$('retake').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){
  const {width:w,height:h}=canvas,px=ctx.getImageData(0,0,w,h).data;
@@ -111,24 +115,110 @@ function palette(){
  }
  return votes.indexOf(Math.max(...votes));
 }
-function paint(){
- if(!picture)return;
- ctx.drawImage(picture,0,0,canvas.width,canvas.height);
- if(!points.length)return;
- const w=canvas.width;
- ctx.lineWidth=w/110;ctx.strokeStyle='#352655';ctx.fillStyle='#ffe293';
- ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
- ctx.lineWidth=w/220;ctx.strokeStyle='#ffe293';ctx.stroke();
- points.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,w/55,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#352655';ctx.stroke()});
+// Ước lượng vệt tối trong vùng lòng bàn tay đặt giữa ảnh, không xác định danh tính.
+function palmTraces({data},w,h){
+ const side=Math.min(w,h),n=180,step=side/n,ox=(w-side)/2,oy=(h-side)/2;
+ if(side<180||data.length!==4*w*h)return [];
+ const grey=new Float32Array(n*n);
+ let light=0,usable=0,noise=0,edges=0;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const left=Math.floor(ox+x*step),top=Math.floor(oy+y*step);
+   const right=Math.floor(ox+(x+1)*step),bottom=Math.floor(oy+(y+1)*step);
+   let sum=0;
+   for(let j=top;j<bottom;j++)for(let i=left;i<right;i++){
+     const k=4*(j*w+i);
+     if(data[k+3]>200)sum+=.299*data[k]+.587*data[k+1]+.114*data[k+2];
+   }
+   const k=x+y*n,v=grey[k]=sum/((right-left)*(bottom-top));
+   if(x>42&&x<138&&y>42&&y<138){
+     light+=v;usable+=v>22&&v<246?1:0;
+     noise+=Math.abs(v-grey[k-1]-grey[k-n]+grey[k-n-1]);
+     edges+=Math.abs(v-grey[k-1])+Math.abs(v-grey[k-n]);
+   }
+ }
+ const area=95*95;
+ if(usable<.72*area||light/area<34||light/area>237||edges/area>42||noise/area>14)return [];
+ // Tìm nét tối hơn cả hai bên ở hai độ rộng khác nhau.
+ const threshold=Math.max(4,noise/area*1.7);
+ function valleys(stride){
+   const scores=new Float32Array(n*n);
+   for(let y=6;y<n-6;y++)for(let x=6;x<n-6;x++){
+     const k=x+y*n;
+     let best=0;
+     for(const r of [2,4]){
+       const a=(grey[k-r*stride]+grey[k-(r+1)*stride])/2-grey[k];
+       const b=(grey[k+r*stride]+grey[k+(r+1)*stride])/2-grey[k];
+       best=Math.max(best,Math.min(a,b));
+     }
+     scores[k]=best<threshold?0:Math.min(24,best);
+   }
+   return scores;
+ }
+ const across=valleys(n),down=valleys(1);
+ // Nối các vệt liên tục bằng cung parabol. Chỉ giữ cung có nét ở cả ba đoạn.
+ function trace(vertical,start,end,low,high){
+   const signal=vertical?down:across;
+   let best=null,record=0;
+   for(let mid=low;mid<=high;mid+=2)for(let slope=-28;slope<=28;slope+=4)for(let bend=-22;bend<=22;bend+=2){
+     if(mid-bend-Math.abs(slope)<17||mid-bend+Math.abs(slope)>163)continue;
+     let sum=0,hits=0,run=0,maxMiss=0;
+     for(let j=0;j<30;j++){
+       const u=j/29,t=u*2-1;
+       const a=Math.round(start+(end-start)*u),b=Math.round(mid+slope*t-bend*t*t);
+       const k=vertical?b+a*n:a+b*n,d=vertical?1:n;
+       const score=Math.max(signal[k],.88*signal[k-d],.88*signal[k+d],.65*signal[k-2*d],.65*signal[k+2*d]);
+       sum+=score;
+       if(score>=threshold*.8){hits++;run=0}else{run++;maxMiss=Math.max(maxMiss,run)}
+     }
+     if(hits<18||maxMiss>7||sum<165)continue;
+     const score=sum+hits*5-maxMiss*3-Math.abs(bend)*.4;
+     if(score<=record)continue;
+     record=score;
+     const path=Array.from({length:30},(_,j)=>{
+       const t=2*j/29-1,a=start+(end-start)*j/29,b=mid+slope*t-bend*t*t;
+       return [ox+(vertical?b:a)*step,oy+(vertical?a:b)*step];
+     });
+     const curve=Math.abs(bend)/Math.hypot(end-start,2*slope);
+     best={mid,path,score,shape:curve<.065?0:curve<.19?1:2};
+   }
+   return best;
+ }
+ const top=trace(false,45,135,43,78),middle=trace(false,45,135,82,113);
+ const life=trace(true,77,148,49,131);
+ const lines=[top,middle,life];
+ if(top&&middle&&(middle.mid-top.mid<15||top.path.filter((p,i)=>p[1]+7*step>=middle.path[i][1]).length>=10)){
+   lines[top.score>=middle.score?1:0]=null;
+ }
+ return lines;
+}
+function markTraces(lines){
+ const colors=['#ffe086','#93ffdf','#efc5ff'],side=Math.min(canvas.width,canvas.height);
+ lines.forEach((line,i)=>{
+   if(!line)return;
+   ctx.beginPath();
+   line.path.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));
+   ctx.lineWidth=side/110;ctx.strokeStyle='#291a42';ctx.stroke();
+   ctx.lineWidth=side/180;ctx.strokeStyle=colors[i];ctx.stroke();
+ });
+}
+function readPalm(){
+ const lines=palmTraces(ctx.getImageData(0,0,canvas.width,canvas.height),canvas.width,canvas.height);
+ const total=lines.filter(Boolean).length;
+ $('palmStatus').textContent=total?'Các nét ước lượng trên ảnh':'Chưa thấy nếp tay đủ rõ';
+ $('palmKey').innerHTML=Mew.palm.map(([name],i)=>'<span class="trace'+i+'">'+name+' · '+(lines[i]?['Gần thẳng','Cong nhẹ','Cong rõ'][lines[i].shape]:'Chưa rõ')+'</span>').join('');
+ if(!total){
+   $('error').textContent='Hãy chụp gần hơn để lòng bàn tay nằm giữa và gần kín chiều ngang ảnh. Đặt cổ tay bên dưới, hướng các ngón lên trên, giữ máy ổn định và tránh bóng đổ.';
+   $('studio').scrollIntoView({block:'start'});return;
+ }
+ markTraces(lines);
+ result(Mew.palmReport(lines));
 }
 function cue(){
- clearResult();points=[];$('shape').selectedIndex=0;paint();
+ clearResult();
  const i=+$('focus').value;
- $('cue').textContent=mode==='palm'?'Tìm '+Mew.palm[i][1]+'. Chạm lần lượt vào điểm đầu, điểm giữa rồi điểm cuối của đường.':'Chủ đề gợi mở về '+Mew.face[i][1]+'. Tông màu ảnh có thể thay đổi theo ánh sáng và phông nền.';
- $('marks').textContent='Đã chọn 0/3 điểm';
+ $('cue').textContent='Chủ đề gợi mở về '+Mew.face[i][1]+'. Tông màu ảnh có thể thay đổi theo ánh sáng và phông nền.';
 }
-$('focus').onchange=$('undo').onclick=cue;
-$('shape').onchange=()=>{clearResult();points=[];paint();$('marks').textContent=$('shape').selectedIndex?'Đã chọn dáng thủ công':'Đã chọn 0/3 điểm'};
+$('focus').onchange=cue;
 $('file').onchange=$('camera').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  resetPhoto();const token=version;
@@ -142,28 +232,21 @@ $('file').onchange=$('camera').onchange=async e=>{
   if(version!==token){pic.close?.();return}
   if(pic.width<40||pic.height<40||pic.width*pic.height>80000000||Math.max(pic.width/pic.height,pic.height/pic.width)>4){pic.close?.();throw Error()}
   const ratio=Math.min(1,1000/Math.max(pic.width,pic.height));
-  canvas.width=Math.round(pic.width*ratio);canvas.height=Math.round(pic.height*ratio);picture=pic;paint();tone=palette();$('studio').hidden=false;cue();$('studio').scrollIntoView({block:'nearest'});
+  canvas.width=Math.round(pic.width*ratio);canvas.height=Math.round(pic.height*ratio);picture=pic;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(pic,0,0,canvas.width,canvas.height);
+  $('studio').hidden=false;
+  if(mode==='palm'){
+    $('error').textContent='Đang dò nét trên máy…';
+    await new Promise(resolve=>setTimeout(resolve,20));
+    if(version!==token)return;
+    readPalm();return;
+  }
+  tone=palette();cue();$('studio').scrollIntoView({block:'nearest'});
  }catch{if(token===version){resetPhoto();$('error').textContent='Không đọc được ảnh. Hãy dùng ảnh JPEG hoặc PNG rõ nét, không quá dài hoặc quá lớn.'}}
 };
-canvas.onclick=e=>{
- if(!picture||mode!=='palm')return;
- clearResult();if(points.length===3)points=[];$('shape').selectedIndex=0;
- const r=canvas.getBoundingClientRect();points.push([(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]);
- paint();$('marks').textContent='Đã chọn '+points.length+'/3 điểm';
-};
 $('interpret').onclick=()=>{
- if(!picture)return;
- let j=0;
- if(mode==='palm'){
-  j=$('shape').selectedIndex-1;
-  if(j<0){
-   if(points.length!==3){$('error').textContent='Chọn đủ 3 điểm hoặc chọn dáng đường bằng tay.';return}
-   const [[x,y],[u,v],[a,b]]=points,dx=a-x,dy=b-y,dist=dx*dx+dy*dy,t=((u-x)*dx+(v-y)*dy)/dist;
-   if(dist<(.08*Math.min(canvas.width,canvas.height))**2||t<=.05||t>=.95){$('error').textContent='Chạm “Đánh dấu lại”. Chọn hai đầu cách nhau xa hơn và đặt điểm thứ hai ở giữa đường.';return}
-   const curve=Math.abs(dx*(v-y)-dy*(u-x))/dist;j=curve<.065?0:curve<.19?1:2;
-  }
- }
- result(Mew.photo(mode==='palm',+$('focus').value,j,tone));
+ if(picture&&mode==='face')result(Mew.photo(+$('focus').value,tone));
 };
 addEventListener('pagehide',()=>{resetPhoto();$('birth').reset()});
 })();

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=6">
+<link rel="stylesheet" href="./dem.css?v=efb06741">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
@@ -20,10 +20,10 @@
 <script src="./dao.js?v=5" defer></script>
 <script src="./tuvi.js?v=50e00c16" defer></script>
 <script src="./ban.js?v=9109a01e" defer></script>
-<script src="./luan.js?v=4" defer></script>
+<script src="./luan.js?v=a67b5af9" defer></script>
 
-<script src="./mew.js?v=b2068abf" defer></script>
-<script src="./tuoi.js?v=5.1" defer></script>
+<script src="./mew.js?v=08aa0b50" defer></script>
+<script src="./tuoi.js?v=87b276cd" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://mew08398.github.io/mew-huyen-hoc/","name":"Mew Huyền Học · Lịch vạn niên, tử vi và thần số học","inLanguage":"vi","isPartOf":{"@type":"WebSite","name":"Mèo Siêu Quậy","url":"https://mew08398.github.io/"},"publisher":{"@type":"Person","name":"Mèo Siêu Quậy","url":"https://mew08398.github.io/"},"copyrightHolder":{"@type":"Person","name":"Mèo Siêu Quậy","url":"https://mew08398.github.io/"},"copyrightYear":2026}</script></head>
@@ -91,7 +91,7 @@
 <section class="wrap reading" id="goi-y">
 <div class="over">✦ &nbsp; TRA CỨU THEO NHU CẦU &nbsp; ✦</div>
 <h2>Tìm tuổi &amp; chọn năm</h2>
-<p class="finderIntro">Chưa có năm cụ thể? Nhập năm sinh âm lịch để so sánh các lựa chọn và xem lý do gợi ý.</p>
+<p class="finderIntro">Nhập năm sinh âm lịch để tra cứu. Khi tìm tuổi vợ chồng, bạn có thể chọn khoảng tuổi và so sánh điểm trên thang 10.</p>
 <div class="paper finder">
 <div id="findModes" role="group" aria-label="Bạn muốn tìm gì?">
 <button type="button" data-find="0">Tìm tuổi vợ</button>
@@ -106,8 +106,22 @@
 <div class="findGrid">
 <label><span id="findLabel"></span><input id="findA" inputmode="numeric" maxlength="4"></label>
 <label id="otherField"><span id="otherLabel"></span><input id="findB" inputmode="numeric" maxlength="4"></label>
+<div id="rangeUnits" role="group" aria-label="Chọn cách nhập khoảng tìm kiếm" hidden>
+<button type="button" id="byAge">Tuổi mụ</button><button type="button" id="byYear">Năm sinh</button>
+</div>
 <label><span id="rangeStart"></span><input id="findMin" inputmode="numeric" maxlength="4"></label>
-<label>Đến năm<input id="findMax" inputmode="numeric" maxlength="4"></label>
+<label><span id="rangeEnd">Đến năm</span><input id="findMax" inputmode="numeric" maxlength="4"></label>
+</div>
+<div id="ageTools" hidden>
+<div id="agePresets" role="group" aria-label="Chênh lệch năm sinh tối đa">
+<span>Chênh tối đa</span>
+<button type="button" data-gap="3">±3 tuổi</button>
+<button type="button" data-gap="5">±5 tuổi</button>
+<button type="button" data-gap="10">±10 tuổi</button>
+<button type="button" data-gap="20">±20 tuổi</button>
+<button type="button" data-gap="all">Tất cả</button>
+</div>
+<p id="agePreview" aria-live="polite"></p>
 </div>
 <div class="row flex"><button class="primary" type="submit">Tìm gợi ý <span>→</span></button><button class="link" type="button" id="findSample">Thử mẫu</button><button type="button" id="findClear">Xóa ô tìm</button></div>
 <p id="findError" role="alert"></p>
@@ -121,7 +135,7 @@
 <h2>Tử Vi &amp; phong thủy</h2>
 <div class="tabs" role="group" aria-label="Cách xem">
 <button data-mode="birth" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m4 15 4-9 9 6 3-8M7 17l10-5M6 4l2-2 2 2-2 2zM2 17l2-2 2 2-2 2zm13-5 2-2 2 2-2 2zM11 16v6m-3-3h6"/></svg>Ngày sinh</button>
-<button data-mode="palm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21 3 12q-1-3 2-2l3 4V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 4-3 7H9zM8 14q5 0 5 5m-2-6 6 1"/></svg>Chỉ tay</button>
+<button id="chi-tay" data-mode="palm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 21 3 12q-1-3 2-2l3 4V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7q0 4-3 7H9zM8 14q5 0 5 5m-2-6 6 1"/></svg>Chỉ tay</button>
 <button data-mode="face" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M8 9v2m8-2v2m-7 4q3 3 6 0"/></svg>Khuôn mặt</button>
 </div>
 <div class="paper">
@@ -146,11 +160,14 @@
 <p class="fine">Dùng ảnh của chính bạn, tối đa 20 MB. Nếu camera không mở, hãy chọn ảnh từ thư viện.</p>
 <div id="studio" hidden>
 <div class="preview"><canvas id="canvas" aria-label="Ảnh xem trước trên máy"></canvas><button id="clearImg" aria-label="Xóa ảnh">×</button></div>
-<div>
+<div id="faceControls">
 <label id="focusLabel" for="focus"></label><select id="focus"></select><p id="cue"></p>
-<div id="palmTools"><p id="marks" role="status"></p><button class="link" id="undo">Đánh dấu lại</button>
-<label>Hoặc tự chọn dáng đường<select id="shape"><option value="">Dùng 3 điểm trên ảnh</option><option>Gần thẳng</option><option>Cong nhẹ</option><option>Cong rõ</option></select></label></div>
 <button class="primary" id="interpret">Xem lời luận <span>→</span></button>
+</div>
+<div id="palmAuto" hidden>
+<h3 id="palmStatus" role="status"></h3><div id="palmKey"></div>
+<p class="fine">Mew ước lượng theo vị trí và độ cong của nét tối. Bóng đổ hoặc nền ảnh có thể làm lệch nét.</p>
+<button type="button" id="retake" class="secondary">Chụp lại</button>
 </div>
 </div>
 </div>
@@ -179,7 +196,7 @@
 <p>Lịch áp dụng quy tắc âm lịch Việt Nam với múi giờ cố định UTC+7 trong giai đoạn 1900–2099, kể cả khi tra ngày sinh. Ngày sóc và kinh độ Mặt Trời được tính gần đúng. Một số ngày trong lịch sử hoặc sát thời điểm chuyển tháng có thể lệch so với lịch từng địa phương. Năm tuổi chuyển vào Tết âm lịch.</p>
 <p>Ngày hoàng đạo, hắc đạo dựa vào chi của ngày và tháng âm. Tháng nhuận dùng cùng quy tắc với tháng thường. Sáu giờ tốt và sáu giờ xấu dựa vào địa chi ngày. Từ 23h, ô giờ hiện tại dùng giờ Tý của ngày kế tiếp. Cách gọi giữa các ấn phẩm có thể khác nhau.</p>
 <p>Lá số dùng ngày dân sự đã nhập, kể cả lúc 23 giờ. Tháng nhuận dùng cùng số tháng. Giờ sinh tính theo khung giờ Việt Nam. Có trường phái quy đổi khác. Số chủ đạo cộng các chữ số ngày, tháng, năm sinh dương lịch và rút gọn, giữ 11, 22, 33. Năm cá nhân cộng ngày, tháng sinh với năm dương lịch hiện tại rồi rút gọn còn một chữ số.</p>
-<p>Ảnh chỉ tay dùng ba điểm bạn đánh dấu hoặc dáng đường bạn chọn. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
+<p>Mew dò các nét tối liền nhau ở giữa ảnh và ước lượng độ cong. Vị trí của nét chỉ gợi ý tên đường theo cách đặt tay được hướng dẫn. Trang không xác minh ảnh có phải là bàn tay hay không. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
 <p>Xem nhanh dùng năm âm lịch, đối chiếu ngũ hợp thiên can, lục hợp, cùng nhóm tam hợp, lục xung, lục hại và hành nạp âm. Tuổi mụ bằng năm xem trừ năm sinh âm lịch rồi cộng một. Theo cách tính ở đây, Kim Lâu ứng với tuổi mụ chia 9 dư 1, 3, 6, 8. Tam Tai dựa trên nhóm địa chi. Kết quả không dùng để quyết định kết hôn, sinh con hay đầu tư.</p>
 <p>Bát Trạch dùng năm âm lịch, nam lấy 2 trừ năm sinh, nữ lấy năm sinh cộng 4 rồi quy về 1–9 theo số dư khi chia 9, dư 0 lấy 9. Số 5 quy về Khôn cho nam, Cấn cho nữ. Hoang Ốc lần lượt khởi tại Nhất Cát cho 10 tuổi, Nhì Nghi cho 20 tuổi và tiếp tục theo vòng sáu cung, rồi đếm tiến phần tuổi lẻ.</p>
 <p>Quy tắc lập bảng và phong tục được đối chiếu với các tài liệu dưới đây. Phần diễn giải, gợi ý giờ làm lễ, lời khấn và cách hóa giải do Mew biên soạn để tham khảo. Không có bảo đảm đổi vận. Không cần mua vật phẩm hoặc trả phí giải hạn.</p>

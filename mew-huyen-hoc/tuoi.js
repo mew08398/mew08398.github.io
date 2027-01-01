@@ -39,6 +39,30 @@
    const conflict=delta!==5&&[2,3].includes(sr.d);
    return {a,b,r,hard,sr,conflict,branch,z,canText,canPair:can(a)+' và '+can(b),risk,tense:hard||risk||conflict};
  }
+ // Quy ước so sánh của Mew. Luôn truyền chồng trước, vợ sau.
+ function coupleScore(q){
+   const phi=Dao.match(q.a.y,q.b.y);
+   const parts=[
+    ['Thiên can',q.canText,q.conflict?0:q.canText==='Ngũ hợp'||[1,4].includes(q.sr.d)?2:1,2],
+    ['Địa chi',q.z,q.risk?0:[1,2].includes(q.branch)?3:1.5,3],
+    ['Nạp âm',q.r.text,q.hard?0:q.r.d===0?1.5:3,3],
+    ['Cung phi',phi.name,phi.good?2:0,2]
+   ];
+   return {parts,total:parts.reduce((sum,p)=>sum+p[2],0)};
+ }
+ const fmt=n=>String(n).replace('.',',');
+ const scoreRule='<details class="scoreRule"><summary>Cách tính điểm trên thang 10</summary>'+
+   '<p>Đây là quy ước riêng của Mew để so sánh năm sinh theo quan niệm dân gian. Điểm số không dự báo hạnh phúc hôn nhân.</p>'+
+   '<p><b>Thiên can · 2 điểm</b> cho ngũ hợp hoặc tương sinh, 1 điểm khi cùng hành, 0 khi tương khắc. Ưu tiên ngũ hợp.</p>'+
+   '<p><b>Địa chi · 3 điểm</b> cho lục hợp hoặc cùng nhóm tam hợp, 0 khi lục xung hoặc lục hại. Các trường hợp khác được 1,5 điểm.</p>'+
+   '<p><b>Nạp âm · 3 điểm</b> khi tương sinh, 1,5 khi cùng hành và 0 khi tương khắc.</p>'+
+   '<p><b>Cung phi · 2 điểm</b> cho Sinh Khí, Thiên Y, Diên Niên hoặc Phục Vị. Bốn quẻ còn lại được 0 điểm.</p></details>';
+ function scorePanel(q){
+   const {parts,total}=coupleScore(q);
+   return '<div class="scorePanel"><div><b>Điểm tham khảo</b><strong>'+fmt(total)+'/10</strong></div>'+
+    parts.map(([label,why,value,max])=>'<div><span><b>'+label+'</b> · '+why+'</span><b>'+fmt(value)+'/'+max+'</b></div>').join('')+
+    scoreRule+'</div>';
+ }
  function discuss(q,t){
    const {a,b,r,hard,sr,conflict,branch,z,canText,canPair,risk,tense}=q;
    const group=['Thân – Tý – Thìn','Tỵ – Dậu – Sửu','Dần – Ngọ – Tuất','Hợi – Mão – Mùi'][a.chi%4];
@@ -181,6 +205,7 @@
      const triple=family&&people.length===3&&new Set(people.map(p=>p.chi)).size===3&&people.every(p=>p.chi%4===target.chi%4);
      const brief=pairs.map(q=>q.a.label+' và '+q.b.label.toLowerCase()+' · '+q.z.toLowerCase()+' về địa chi, '+q.r.text.replace(/^Cùng/,'cùng')+' về nạp âm.').join(' ');
      summary=lead(triple?'Đủ bộ tam hợp '+people.map(p=>Lich.chi[p.chi]).join(' – '):['Duyên đôi lứa','Nếp nhà và cách gần con','Đón con năm '+target.name,'','','Cách phối hợp'][topic],brief+' '+(family?'Mỗi quan hệ có nét riêng. Khi hai phía khác nhau, người lớn nên tự thống nhất cách ứng xử, đừng đặt con vào vai hòa giải.':'Nên đọc từng lớp riêng vì can, chi và nạp âm có thể cho những góc nhìn khác nhau.'));
+     if(topic===0)summary=scorePanel(pairs[0])+summary;
      text=pairs.map(q=>discuss(q,topic===1&&q.b.label==='Mẹ'?0:topic)).join('');
      after=topic===0?marriage(...people):tension?fix(...exercises[topic]):lines('Việc có thể thử · '+exercises[topic][0],exercises[topic][1]);
    }
@@ -221,11 +246,52 @@
   $('found').onclick=null;$('found').replaceChildren();$('found').hidden=true;$('findError').textContent='';
   if(openedFromList){openedFromList=false;setup(topic,false)}
  }
+ let inAges=true,gapChoice='20';
+ const ageOf=y=>lunarNow()+1-y;
+ function typedBounds(){
+   const a=$('findMin').value.trim(),b=$('findMax').value.trim();
+   const useAge=mode<2&&inAges,range=useAge?/^\d{1,3}$/:/^\d{4}$/;
+   if(!range.test(a)||!range.test(b))return null;
+   return useAge?[ageOf(+b),ageOf(+a)]:[+a,+b];
+ }
+ function writeBounds(lo,hi){
+   const useAge=mode<2&&inAges;
+   $('findMin').value=useAge?ageOf(hi):lo;
+   $('findMax').value=useAge?ageOf(lo):hi;
+ }
+ function preview(){
+   if(mode>=2)return;
+   const range=typedBounds(),last=adultLimit();
+   const [lo,hi]=range||[];
+   const span=(a,b)=>a===b?a:a+'–'+b;
+   document.querySelectorAll('[data-gap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gap===gapChoice));
+   $('agePreview').textContent=range&&lo>=1899&&lo<=hi&&hi<=last?
+     span(ageOf(hi),ageOf(lo))+' tuổi mụ · Sinh năm '+span(lo,hi)+' âm lịch':
+     (inAges?'Nhập tuổi mụ từ 20 đến '+ageOf(1899):'Nhập năm sinh từ 1899 đến '+last)+'.';
+ }
+ function rangeLabels(){
+   const couple=mode<2,ages=couple&&inAges;
+   $('rangeUnits').hidden=$('ageTools').hidden=!couple;
+   $('byAge').setAttribute('aria-pressed',ages);
+   $('byYear').setAttribute('aria-pressed',!ages);
+   $('rangeStart').textContent=ages?'Từ tuổi':findingAge()?'Tìm từ năm sinh':'Từ năm';
+   $('rangeEnd').textContent=ages?'Đến tuổi':'Đến năm';
+ }
+ function switchUnit(ages){
+   if(mode>=2||ages===inAges)return;
+   const bounds=typedBounds();
+   clearList();inAges=ages;rangeLabels();
+   if(bounds&&bounds.every(y=>y>=1899&&y<=adultLimit()))writeBounds(...bounds);
+   else{$('findMin').value=$('findMax').value='';manualRange=true;gapChoice=''}
+   preview();
+ }
  function defaults(){
   const age=findingAge(),last=adultLimit(),pivot=+$('findA').value;
   const y=pivot>=1899&&pivot<=last?pivot:Math.min(last,1991);
-  $('findMin').value=age?Math.max(1899,y-20):yearNow();
-  $('findMax').value=age?Math.min(last,y+20):Math.min(2099,yearNow()+9);
+  if(mode<2){
+    const gap=gapChoice==='all'?Infinity:+gapChoice;
+    writeBounds(Math.max(1899,y-gap),Math.min(last,y+gap));preview();
+  }else writeBounds(age?Math.max(1899,y-20):yearNow(),age?Math.min(last,y+20):Math.min(2099,yearNow()+9));
  }
  function chooseFind(i,values){
   clearList();mode=i;manualRange=false;
@@ -234,8 +300,8 @@
   $('findLabel').textContent=a;$('otherLabel').textContent=b;$('otherField').hidden=!b;
   $('findA').value=values?values[0]:(i===1?2007:1991);
   $('findB').value=b?(values?values[1]:2007):'';
-  $('rangeStart').textContent=age?'Tìm từ năm sinh':'Từ năm';
-  $('findHelp').textContent=age?'Chọn khoảng năm sinh của '+name+'. Chỉ tìm tuổi người trưởng thành, tối đa năm '+adultLimit()+' vì chưa biết ngày sinh cụ thể.':
+  inAges=true;gapChoice='20';rangeLabels();
+  $('findHelp').textContent=i<2?'Chọn khoảng tuổi của '+name+' hoặc nhập năm sinh. Tuổi mụ tính bằng '+lunarNow()+' − năm sinh âm lịch + 1. Chỉ gợi ý từ 20 tuổi mụ vì chưa biết ngày sinh cụ thể.':age?'Chọn khoảng năm sinh của '+name+'. Chỉ tìm tuổi người trưởng thành, tối đa năm '+adultLimit()+' vì chưa biết ngày sinh cụ thể.':
    (i===2?'Có thể nhập một hoặc cả hai phụ huynh. ':'')+'Chọn khoảng năm âm lịch cho '+(i===2?'việc đón con':name)+'. Có thể đổi cả hai mốc để xem xa hơn.';
   defaults();
  }
@@ -243,6 +309,8 @@
   const id=findModes[i][4],candidate=member('',y);
   const args=i===0||i===5?[vals[0],y]:i===1?[y,vals[0]]:i===4?[vals[0],y]:[...vals,y];
   const members=args.map((v,j)=>v?member(guides[id][1][j],+v):null).filter(Boolean);
+  const gap=Math.abs(+vals[0]-y);
+  if(i<2)return {y,args,candidate,gap,...coupleScore(read(...members))};
   let concerns=0,support=0,notes=[];
   if(i===3||i===4){
    for(const p of members.slice(0,-1)){
@@ -264,17 +332,37 @@
     support+=Number(q.canText==='Ngũ hợp'||(!q.conflict&&[1,4].includes(q.sr.d)))+Number([1,2].includes(q.branch))+Number([1,4].includes(q.r.d));
     notes.push((i===2?person.label+' và con · ':'')+'Thiên can · '+q.canText+'. Địa chi · '+q.z+'. Nạp âm · '+q.r.text+'.');
    }
-   if(i<2){
-    const match=Dao.match(+args[0],+args[1]);
-    concerns+=Number(!match.good);support+=Number(match.good);
-    notes.push('Cung phi · '+match.name+(match.good?'':' (tên quẻ dân gian, không phải điềm báo)'));
-   }
   }
-  return {y,args,notes,concerns,support,candidate,gap:Math.abs(+vals[0]-y)};
+  return {y,args,notes,concerns,support,candidate,gap};
+ }
+ function spouseResults(rows,base,low,high){
+   rows.sort((a,b)=>b.total-a.total||a.gap-b.gap||a.y-b.y);
+   const item=({y,candidate,gap,total,parts})=>
+     '<button type="button" class="spouseRow" data-suggestion="'+y+'">'+
+     '<span class="spouseMain"><b>'+y+' · '+candidate.name+'</b><span>'+ageOf(y)+' tuổi mụ · '+(gap?(y>base?'Kém ':'Hơn ')+gap+' tuổi':'Bằng tuổi')+'</span></span>'+
+     '<span class="spouseParts">'+parts.map(([label,,value])=>'<span>'+label+' <b>'+fmt(value)+'</b></span>').join('')+'</span>'+
+     '<strong>'+fmt(total)+'/10</strong><span aria-hidden="true" class="spouseArrow">›</span></button>';
+   const list=arr=>'<div class="spouseList">'+arr.map(item).join('')+'</div>';
+   return '<h3>'+findModes[mode][0]+'</h3><p>'+findModes[mode][1]+' '+base+' · '+rows.length+' năm đối chiếu ('+low+(low===high?'':'–'+high)+').</p>'+
+    '<p>Điểm tham khảo từ cao xuống thấp. Khi bằng điểm, ưu tiên gần tuổi hơn rồi đến năm sinh sớm hơn. Chạm vào từng năm để xem luận giải và cách hóa giải.</p>'+
+    scoreRule+list(rows.slice(0,5))+(rows.length>5?'<details><summary>Xem thêm '+(rows.length-5)+' năm còn lại</summary>'+list(rows.slice(5))+'</details>':'');
+ }
+ function otherResults(rows,vals,i,age,low,high){
+   rows.sort((a,b)=>a.concerns-b.concerns||b.support-a.support||(age?a.gap-b.gap:0)||a.y-b.y);
+   const item=({y,notes,candidate,concerns})=>'<button type="button" data-suggestion="'+y+'"><b>'+y+' · '+candidate.name+'</b><span>'+candidate.nap+'</span><strong class="'+(concerns?'mixed':'')+'">'+(concerns?concerns+' điểm cần lưu ý':'Không vướng mục đang xét')+'</strong>'+
+     notes.map(n=>'<span>'+n+'</span>').join('')+'<em>Xem luận giải'+(concerns?' &amp; hóa giải':'')+' →</em></button>';
+   const first=rows.slice(0,3),extra=rows.slice(3);
+   const rule=i===3?'Tính riêng Tam Tai của từng người và Kim Lâu của cô dâu.':i===4?'Đối chiếu Kim Lâu, Tam Tai và ba cung Hoang Ốc thường kiêng khi làm nhà.':
+    'Mỗi quan hệ khắc của thiên can hoặc nạp âm, lục xung hay lục hại của địa chi được tính một điểm cần lưu ý. '+(i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp.';
+   const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','').replace('của bạn','người sinh năm')+' '+v:'').filter(Boolean).join(' · ');
+   return '<h3>'+findModes[i][0]+'</h3><p>Đã đối chiếu '+rows.length+' năm ('+low+'–'+high+') cho '+names+'. '+(rows[0].concerns?'Tất cả lựa chọn đều có điểm cần lưu ý. Các mục ít vướng hơn được đưa lên trước.':'Ưu tiên các năm không vướng tiêu chí đang xét.')+'</p>'+
+    '<div class="matches">'+first.map(item).join('')+'</div>'+
+    (extra.length?'<details><summary>Xem thêm '+extra.length+' năm còn lại</summary><div class="matches">'+extra.map(item).join('')+'</div></details>':'')+
+    '<details><summary>Vì sao các năm này được gợi ý?</summary><p>Đây là cách sắp xếp của Mew, không phải tỷ lệ thành công. Ưu tiên ít điểm cần lưu ý. '+rule+' Nếu vẫn ngang nhau, xếp theo '+(age?'chênh lệch năm sinh gần nhất rồi năm sinh sớm hơn':'năm gần nhất trong khoảng đã chọn')+'. Nhấn từng năm để xem cách tính và gợi ý ứng xử.</p></details>';
  }
  function search(){
    clearList();
-   const i=mode,age=findingAge(),low=$('findMin').value.trim(),high=$('findMax').value.trim();
+   const i=mode,age=findingAge(),ages=i<2&&inAges;
    const vals=[$('findA').value.trim(),$('findB').value.trim()];
    const error=m=>{$('findError').textContent=m};
    const ok=(v,min,max)=>/^\d{4}$/.test(v)&&+v>=min&&+v<=max;
@@ -285,21 +373,12 @@
     if(!ok(vals[j],1899,last))return error(findModes[i][j+1]+' · Nhập năm từ 1899 đến '+last+'.');
    }
    const min=age?1899:lunarNow(),max=age?last:2099;
-   if(!ok(low,min,max)||!ok(high,min,max))return error('Nhập đủ hai mốc năm từ '+min+' đến '+max+'.');
-   if(+low>+high)return error('Năm bắt đầu phải bằng hoặc trước năm kết thúc.');
-   const rows=[];
-   for(let y=+low;y<=+high;y++)rows.push(evaluateYear(i,vals,y));
-   rows.sort((a,b)=>a.concerns-b.concerns||b.support-a.support||(age?a.gap-b.gap:0)||a.y-b.y);
-   const item=({y,notes,candidate,concerns})=>'<button type="button" data-suggestion="'+y+'"><b>'+y+' · '+candidate.name+'</b><span>'+candidate.nap+'</span><strong class="'+(concerns?'mixed':'')+'">'+(concerns?concerns+' điểm cần lưu ý':'Không vướng mục đang xét')+'</strong>'+
-     notes.map(n=>'<span>'+n+'</span>').join('')+'<em>Xem luận giải'+(concerns?' &amp; hóa giải':'')+' →</em></button>';
-   const first=rows.slice(0,3),extra=rows.slice(3),out=$('found');
-   const rule=i===3?'Tính riêng Tam Tai của từng người và Kim Lâu của cô dâu.':i===4?'Đối chiếu Kim Lâu, Tam Tai và ba cung Hoang Ốc thường kiêng khi làm nhà.':
-    'Mỗi quan hệ khắc của thiên can hoặc nạp âm, lục xung hay lục hại của địa chi được tính một điểm cần lưu ý. '+(i<2?'Cung phi thuộc nhóm kém thuận tính thêm một điểm. ':i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp'+(i<2?' hay cung phi thuận':'')+'.';
-   const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','').replace('của bạn','người sinh năm')+' '+v:'').filter(Boolean).join(' · ');
-   out.innerHTML='<h3>'+findModes[i][0]+'</h3><p>Đã đối chiếu '+rows.length+' năm ('+low+'–'+high+') cho '+names+'. '+(rows[0].concerns?'Tất cả lựa chọn đều có điểm cần lưu ý. Các mục ít vướng hơn được đưa lên trước.':'Ưu tiên các năm không vướng tiêu chí đang xét.')+'</p>'+
-    '<div class="matches">'+first.map(item).join('')+'</div>'+
-    (extra.length?'<details><summary>Xem thêm '+extra.length+' năm còn lại</summary><div class="matches">'+extra.map(item).join('')+'</div></details>':'')+
-    '<details><summary>Vì sao các năm này được gợi ý?</summary><p>Đây là cách sắp xếp của Mew, không phải tỷ lệ thành công. Ưu tiên ít điểm cần lưu ý. '+rule+' Nếu vẫn ngang nhau, xếp theo '+(age?'chênh lệch năm sinh gần nhất rồi năm sinh sớm hơn':'năm gần nhất trong khoảng đã chọn')+'. Nhấn từng năm để xem cách tính và gợi ý ứng xử.</p></details>';
+   const [low,high]=typedBounds()||[];
+   if(!(low>=min&&low<=max&&high>=min&&high<=max))return error(ages?'Nhập đủ hai mốc tuổi mụ từ 20 đến '+ageOf(1899)+'.':'Nhập đủ hai mốc năm từ '+min+' đến '+max+'.');
+   if(low>high)return error(ages?'Tuổi bắt đầu phải nhỏ hơn hoặc bằng tuổi kết thúc.':'Năm bắt đầu phải bằng hoặc trước năm kết thúc.');
+   const rows=[],out=$('found');
+   for(let y=low;y<=high;y++)rows.push(evaluateYear(i,vals,y));
+   out.innerHTML=i<2?spouseResults(rows,+vals[0],low,high):otherResults(rows,vals,i,age,low,high);
    out.onclick=e=>{
     const b=e.target.closest('button[data-suggestion]');if(!b)return;
     const row=rows.find(r=>r.y===+b.dataset.suggestion);if(!row)return;
@@ -312,17 +391,28 @@
    const next=+b.dataset.find;
    const both=n=>n===2||n===3;
    chooseFind(next,both(mode)&&both(next)?[$('findA').value,$('findB').value]:undefined)};
+ $('byAge').onclick=()=>switchUnit(true);
+ $('byYear').onclick=()=>switchUnit(false);
+ $('agePresets').onclick=e=>{
+   const b=e.target.closest('[data-gap]');if(!b||mode>=2)return;
+   clearList();
+   const value=$('findA').value.trim();
+   if(b.dataset.gap!=='all'&&(!/^\d{4}$/.test(value)||+value<1899||+value>adultLimit())){
+     $('findError').textContent='Hãy nhập năm sinh từ 1899 đến '+adultLimit()+' trước khi chọn khoảng chênh lệch.';$('findA').focus();return;
+   }
+   manualRange=false;gapChoice=b.dataset.gap;defaults();
+ };
  $('findForm').onsubmit=e=>{e.preventDefault();search()};
  $('findForm').oninput=e=>{
    clearList();
-   if(e.target===$('findMin')||e.target===$('findMax'))manualRange=true;
+   if(e.target===$('findMin')||e.target===$('findMax')){manualRange=true;gapChoice='';preview()}
    if(e.target===$('findA')&&!manualRange&&findingAge()&&e.target.value.length===4)defaults();
  };
  $('findSample').onclick=()=>{chooseFind(mode);search()};
  $('findClear').onclick=()=>{
    clearList();manualRange=false;
    for(const id of ['findA','findB','findMin','findMax'])$(id).value='';
-   $('findA').focus();
+   gapChoice='';manualRange=mode<2;preview();$('findA').focus();
  };
  $('findFromQuick').onclick=()=>{
    const v=inputs().map(f=>f.value.trim());

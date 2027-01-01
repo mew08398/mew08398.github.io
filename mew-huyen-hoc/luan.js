@@ -63,32 +63,58 @@ const Mew=(()=>{
  ['Ánh mắt','sự chú ý','Điều gì gần đây đáng để bạn dành thêm thời gian quan sát?'],
  ['Nụ cười','giao tiếp','Gửi một lời hỏi thăm cụ thể tới người bạn đang nhớ.']
  ];
- function photo(isPalm,i,j,tone){
-  const names=['Gần thẳng','Cong nhẹ','Cong rõ'];
+ function photo(i,tone){
   const colors=['Kim','Mộc','Thủy','Hỏa','Thổ'];
   const e=colors[tone], [color,obj,meaning]=space[e];
-  const theme=(isPalm?palm:face)[i];
-  const n=isPalm?[[1,2,3],[4,7,5],[8,6,9]][i][j]:[[4,5,7,1,8],[7,2,5,3,6],[3,9,2,5,6]][i][tone];
-  const question=isPalm?theme[3][j]+'.':theme[2];
-  const heading=isPalm?theme[0]+' · '+names[j]:theme[0]+' · Hành '+e;
-  const detail=isPalm?'Đường '+theme[0].toLowerCase()+' là biểu tượng về '+theme[2]+'.':'Chủ đề '+theme[0].toLowerCase()+' gợi suy ngẫm về '+theme[1]+'.';
+  const theme=face[i];
+  const n=[[4,5,7,1,8],[7,2,5,3,6],[3,9,2,5,6]][i][tone];
+  const question=theme[2];
+  const heading=theme[0]+' · Hành '+e;
+  const detail='Chủ đề '+theme[0].toLowerCase()+' gợi suy ngẫm về '+theme[1]+'.';
   const [title,character,love,money]=traits[n];
+  const [challenge,exercise]=[
+    ['Khi dự tính quá nhiều','Viết ra việc cần hoàn thành hôm nay và một điều có thể hoãn mà không ảnh hưởng tới ai.'],
+    ['Khi mất tập trung','Chọn một cuộc nói chuyện để đặt điện thoại sang bên. Sau đó thử kể lại điều người kia thực sự cần.'],
+    ['Khi khó mở lời','Kể một kỷ niệm cụ thể thay vì một lời khen chung chung. Hỏi điều người kia nhớ nhất về lần ấy.']
+  ][i];
+  const deep=Dao.lead('Cách đọc biểu tượng','Bạn chọn chủ đề '+theme[1]+'. Màu ảnh được liên tưởng với '+meaning+'. Hãy thử nhìn lại một tình huống gần đây liên quan đến chủ đề này. Ảnh không dùng để suy đoán nhân cách hay vận mệnh.')+Dao.fix(challenge,exercise);
+  return {deep,title:heading,subtitle:detail,stats:[['Biểu tượng',title],['Tông ảnh',color]],parts:[
+    'Hình tượng “'+title+'” gợi một câu hỏi. '+character.slice(character.indexOf('. ')+2),
+    question+' '+actions[(n+tone-1)%9+1],love,rest[(tone+i)%5],money,'Bảng màu hành '+e+' tượng trưng cho '+meaning+'. Để thử tông '+color+', bạn có thể dùng '+obj+'.'],
+    basis:('Bạn đã chọn chủ đề '+theme[0].toLowerCase()+'. ')+
+    'Mew quy màu tổng thể của ảnh về một trong năm hành. Ánh sáng và phông nền có thể làm đổi kết quả. Đây là trò chơi liên tưởng, không phân tích sinh trắc học.'};
+ }
   const examples=[
    [['Giữ lời nói thẳng nhưng mềm','Đổi câu “Bạn chẳng bao giờ nghe” thành “Khi câu chuyện bị ngắt, mình thấy hụt hẫng. Mình nói nốt được không?”'],['Lắng nghe mà vẫn giữ chính kiến','Sau khi nhắc lại điều đã nghe, thêm một câu về điều bạn thực sự mong muốn.'],['Chia sẻ khi cảm xúc đang mạnh','Viết riêng điều đã xảy ra và điều mình suy diễn. Chỉ đem phần đầu ra hỏi lại.']],
    [['Tìm ngoại lệ cho lập luận','Chọn một giả định bạn tin chắc nhất rồi tìm một ví dụ khiến bạn có thể đổi ý.'],['Chốt lựa chọn khi còn phân vân','Viết hai phương án và điều sẽ mất khi chọn từng phương án. Chọn bước đầu có thể đảo ngược.'],['Biến ý tưởng thành việc làm','Vẽ ba nhánh cho vấn đề, đánh dấu nhánh có thể kiểm tra ngay rồi đặt một cuộc hẹn để thử.']],
    [['Giữ nếp mà không cứng nhắc','Chọn một thói quen và một phiên bản ngắn hơn cho ngày quá bận.'],['Để ý nhịp nghỉ','Quan sát ba ngày liên tiếp xem lúc nào bạn thường nhận thêm việc dù lịch đã kín. Chủ động để trống một khoảng.'],['Thử điều mới có chừng mực','Khi đổi lịch sinh hoạt, thử từng điều một để nhận ra thay đổi nào thực sự phù hợp.']]
   ];
-  const [challenge,exercise]=isPalm?examples[i][j]:[
-    ['Khi dự tính quá nhiều','Viết ra việc cần hoàn thành hôm nay và một điều có thể hoãn mà không ảnh hưởng tới ai.'],
-    ['Khi mất tập trung','Chọn một cuộc nói chuyện để đặt điện thoại sang bên. Sau đó thử kể lại điều người kia thực sự cần.'],
-    ['Khi khó mở lời','Kể một kỷ niệm cụ thể thay vì một lời khen chung chung. Hỏi điều người kia nhớ nhất về lần ấy.']
-  ][i];
-  const deep=Dao.lead('Cách đọc biểu tượng',isPalm?'Bạn chọn '+theme[1]+', dáng '+names[j].toLowerCase()+'. Ở đây nét thẳng gợi sự trực tiếp, nét cong nhẹ gợi cân bằng và nét cong rõ gợi sự linh hoạt. Không lấy chiều dài đường tay để luận tuổi thọ.':'Bạn chọn chủ đề '+theme[1]+'. Màu ảnh được liên tưởng với '+meaning+'. Hãy thử nhìn lại một tình huống gần đây liên quan đến chủ đề này. Ảnh không dùng để suy đoán nhân cách hay vận mệnh.')+Dao.fix(challenge,exercise);
-  return {deep,title:heading,subtitle:detail,stats:[['Biểu tượng',title],['Tông ảnh',color]],parts:[
-    'Hình tượng “'+title+'” gợi một câu hỏi. '+character.slice(character.indexOf('. ')+2),
-    question+' '+actions[(n+tone-1)%9+1],love,rest[(tone+i+j)%5],money,'Bảng màu hành '+e+' tượng trưng cho '+meaning+'. Để thử tông '+color+', bạn có thể dùng '+obj+'.'],
-    basis:(isPalm?'Dáng đường do bạn chọn hoặc xác định bằng độ lệch của điểm giữa so với đoạn nối hai đầu. ':'Bạn đã chọn chủ đề '+theme[0].toLowerCase()+'. ')+
-    'Mew quy màu tổng thể của ảnh về một trong năm hành. Ánh sáng và phông nền có thể làm đổi kết quả. Đây là trò chơi liên tưởng, không phân tích sinh trắc học.'};
+ function palmReport(lines){
+  const names=['Gần thẳng','Cong nhẹ','Cong rõ'];
+  const themes=['Tình cảm','Cách suy nghĩ','Nhịp sống'];
+  const sense=[
+   ['Nét thẳng gợi cách nói trực tiếp. Một lời cảm ơn cụ thể có thể dễ đón nhận hơn lời nhận xét chung.','Độ cong nhẹ gợi sự cân bằng giữa lắng nghe và bày tỏ. Sau khi nghe đối phương, hãy nói điều bạn cần bằng một câu ngắn.','Nét cong rõ gợi sức biểu đạt. Khi cảm xúc lên cao, thử gọi tên cảm xúc trước khi diễn giải ý định của người khác.'],
+   ['Nét thẳng gợi tư duy có trình tự. Trước một lựa chọn, thử tách dữ kiện, giả định và việc còn phải kiểm tra.','Độ cong nhẹ gợi khả năng nhìn từ hai phía. Hãy đặt cạnh nhau lợi ích trước mắt và điều bạn muốn giữ lâu dài.','Nét cong rõ gợi sự liên tưởng. Phác ra vài hướng đi rồi chọn một hướng đủ nhỏ để thử ngay.'],
+   ['Nét thẳng gợi nếp sinh hoạt ổn định. Một thói quen nhỏ dễ duy trì hơn một lịch trình quá chặt.','Độ cong nhẹ gợi sự điều độ. Thử giữ một khoảng nghỉ giữa hai việc cần tập trung.','Nét cong rõ gợi sự linh hoạt. Khi lịch thay đổi, hãy giữ lại một hoạt động quen thuộc giúp bạn thấy thoải mái.']
+  ];
+  const stats=[],sections=[],symbols=[],mapping=[[1,2,3],[4,7,5],[8,6,9]];
+  palm.forEach(([name,where,,ideas],i)=>{
+   const line=lines[i];
+   stats.push([name,line?names[line.shape]:'Chưa rõ']);
+   if(!line)return;
+   const j=line.shape;
+   symbols.push(mapping[i][j]);
+   sections.push('<article><h3>'+name+' · '+themes[i]+'</h3><p>'+sense[i][j]+'</p>'+
+    Dao.lines('Thử hôm nay',ideas[j]+'.')+Dao.fix(...examples[i][j])+'</article>');
+  });
+  const unclear=palm.filter((_,i)=>!lines[i]).map(([name])=>name).join(', ');
+  const ideasFor=i=>traits[lines[i]?mapping[i][lines[i].shape]:symbols[0]];
+  const [symbol,character]=ideasFor(1);
+  const tips=['Hình tượng “'+symbol+'” gợi một câu hỏi. '+character.slice(character.indexOf('. ')+2),actions[symbols[0]],ideasFor(0)[2],rest[(symbols.at(-1)-1)%5],ideasFor(1)[3],['Giữ một khoảng trống trên bàn để bắt đầu việc mới.','Thử tạo một góc yên tĩnh dành cho cuộc trò chuyện cuối ngày.','Đặt một vật gợi kỷ niệm đẹp ở nơi cả nhà thường gặp nhau.'][(symbols[0]-1)%3]];
+  const more='<details class="chapter"><summary>Gợi ý thực hành theo 6 chủ đề</summary><div class="inside">'+tips.map((v,i)=>Dao.lines(subjects[i],v)).join('')+'</div></details>';
+  return {title:'Lời luận chỉ tay',subtitle:'Ước lượng được '+sections.length+'/3 đường. '+(unclear?'Chưa đủ nét để luận '+unclear+'. ':'')+'Xem vui theo biểu tượng dân gian.',
+   stats,parts:[],deep:'<a class="backFind" href="#studio">↑ Xem nét trên ảnh hoặc chụp lại</a><div class="pairs">'+sections.join('')+'</div>'+more,
+   basis:'Mew ước lượng nét tối theo vùng ảnh và độ cong. Nét có thể lệch do tư thế hoặc ánh sáng. Đường sinh đạo không cho biết sức khỏe hay tuổi thọ.'};
  }
- return {birth,photo,subjects,palm,face};
+ return {birth,photo,subjects,palm,face,palmReport};
 })();
