@@ -1,4 +1,7 @@
 'use strict';
+// Cài như app và xem khi mất mạng: mọi trang gọi mew.js đều có. Giữ nguyên đoạn này khi sửa tệp (README, "Cài như app và xem khi mất mạng").
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.MoiCai=e;document.dispatchEvent(new Event('moi-cai'))});
+document.head.append(Object.assign(document.createElement('script'),{src:'/ngoai-tuyen.js'}));
 // Mục lục công khai. Không lưu câu hỏi, biểu mẫu, tham số URL hoặc kết quả do khách tạo.
 (()=>{
 const vi=[

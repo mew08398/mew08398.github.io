@@ -126,7 +126,7 @@ ${menu.bang('')}
 <script src="${v('trang.js')}"></script><script src="${v('gan-ban.js')}"></script>${require('../hoi-meo/nguon/du-lieu.js').the('')}
 </body></html>`;
 require('../ngon-ngu/dich.js').ghi('index.html',html.replace('<body>','<body id="top">'));
-fs.writeFileSync('.nojekyll','');require('./loi-404.js')();
+fs.writeFileSync('.nojekyll','');require('./loi-404.js')();require('./mat-mang.js').ghi();
 // Dữ liệu cho robot Hỏi Mèo, lấy từ chính nội dung ở trên
 require('../hoi-meo/nguon/du-lieu.js')({areas,to,sum,thich,short,trips,M,html,gan});
 // Dữ liệu cho "Gần bạn lúc này". Món ăn và sự kiện đọc thẳng từ xu-huong.json, su-kien.json

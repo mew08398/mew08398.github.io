@@ -46,6 +46,34 @@ Chủ trang yêu cầu (31/12/2026): các trang phải thật xịn xò và chuy
 - `manifest.webmanifest`, `en/manifest.webmanifest`: tên và hình khi khách thêm trang ra màn hình chính
 - Ảnh có tệp `ten-vua.webp` (1080 px) thì `nguon/build.js` tự dùng cho điện thoại. Ảnh bìa trang chủ cần tệp này để mở nhanh
 
+## Cài như app và xem khi mất mạng (`sw.js`, `ngoai-tuyen.js`)
+
+Chủ trang yêu cầu (1/1/2027): “lam luôn phần có thể cài như app và có thể chạy khi không có mạng”. Google Play, App Store, tên miền riêng và đăng nhập mạng xã hội để sau.
+
+**Quy tắc gốc:** có mạng thì luôn lấy bản trên mạng trước. Bản lưu trên máy khách chỉ dùng khi mạng hỏng, hoặc chậm quá 4 giây. Không đổi sang “lấy bản lưu trước”, vì trang được sửa nhiều lần mỗi ngày.
+
+- `sw.js`: chạy ngầm trên máy khách, lưu và trả bản lưu. Sau lần xem đầu tự lưu sẵn năm trang chính theo ngôn ngữ (`CHINH`): trang chủ, sự kiện, đi lại, mẹo, hộ chiếu, khoảng 1,1 MB, làm mới nhiều nhất 6 giờ một lần. Tệp đi kèm từng trang được tự đọc từ HTML, CSS, JS, không khai báo ở đâu. Ảnh chỉ lưu khi khách đã xem. Máy tiết kiệm dữ liệu hoặc mạng 2G chỉ lưu trang khách mở
+- `ngoai-tuyen.js`, `ngoai-tuyen.css`: thanh báo mất mạng, mạng yếu (kèm giờ lưu và ngày cập nhật sự kiện, xu hướng), báo có bản mới, lời mời cài. Được gọi từ đầu `nguon/mew.js`
+- `mat-mang.html`: hiện khi mất mạng mà mở trang chưa lưu. Do `nguon/mat-mang.js` tạo, không sửa tay
+- `manifest.webmanifest`, `en/manifest.webmanifest`: tên, hình, trang mở đầu của app. Không đổi `id`, đổi là máy coi thành app khác
+- Không bao giờ lưu: `/bao-cao/`, khung đếm `nguon/luot-xem.html`, Google Analytics và mọi trang ngoài. Xem `BO` trong `sw.js`
+- App đang mở mà có bản mới: khách quay lại sau 10 phút thì được báo, sau 30 phút mà chưa gõ hay bấm gì thì tự mở bản mới
+
+**TẮT KHẨN CẤP khi phần này gây lỗi:** mở `sw.js`, đổi dòng `const BAT=true;` thành `const BAT=false;` rồi đăng, không cần dựng lại gì. Máy khách mở trang lần kế tiếp thì tự xóa bản lưu và gỡ phần này, dấu hộ chiếu còn nguyên. Bật lại thì đổi về `true`. **Không xóa hay đổi tên `sw.js`**: xóa thì máy đã lưu giữ phần cũ mãi.
+
+**Phiên làm việc nào sửa trang cũng cần nhớ:**
+
+- Trang mới chỉ cần hai thứ trong `<head>`: `<link rel="manifest" href="/manifest.webmanifest">` và `<script src="/nguon/mew.js" defer></script>`. Trang đó tự được lưu khi khách mở, không phải sửa `sw.js`
+- Sửa `nguon/mew.js` thì giữ nguyên đoạn đầu tệp (bắt `beforeinstallprompt` và gọi `/ngoai-tuyen.js`), rồi chạy lại các tệp `build.js` và đổi `?v=` ở các trang Mew viết tay
+- Dữ liệu mới nên là tệp `.json` có đường dẫn đầy đủ trong mã (`'/su-kien/su-kien.json'`) để tự được lưu sẵn. Ghép tên tệp lúc chạy thì mất mạng sẽ không có
+- Không đăng ký thêm service worker nào khác, không đặt tên kho lưu bắt đầu bằng `meo-trang-`, `meo-tep-`, `meo-anh-`. Đổi cách lưu trong `sw.js` thì tăng số ở cuối tên kho trong `KHO`
+- Trước khi đăng chạy `node nguon/kiem-tra-app.js`. `kiem-tra.js` của trang sự kiện cũng chạy phần này và nhắc nếu thiếu
+- Content-Security-Policy của trang phải cho phép, đều là `'self'`: `worker-src` (hoặc `script-src`), `manifest-src`, `script-src`, `style-src`, `img-src`, `font-src`. Phần này không có mã hay kiểu chèn thẳng trong HTML, không gọi trang ngoài, nên không cần `unsafe-inline`. Trang có `connect-src 'none'` vẫn chạy
+
+**Trên iPhone** app ngoài màn hình chính có chỗ lưu riêng, không chung với Safari: dấu hộ chiếu không tự sang, và phải mở app một lần khi còn mạng. Hướng dẫn cài có nhắc cả hai.
+
+Số liệu chỉ đếm là có: `select_content` với `content_type` là `cai-app`, `content_id` là `da-cai`, `mo-tu-man-hinh` hoặc `xem-khi-mat-mang` (ghi khi có mạng lại). Không đếm ở các trang Mew.
+
 ## Menu (mọi trang công khai)
 
 Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ và đi phương tiện công cộng, tra được mọi phần chính từ một nút Menu ở bất cứ đâu trên trang.
@@ -310,6 +338,7 @@ Chủ trang yêu cầu (1/1/2027): “Hãy tự động thống kê và phân t�
 | | `gan-ban` | `mo` (từ Menu), `mo-trang-chu`*, `quanh`, `chi-duong`* | Khách có dùng “Gần bạn lúc này” không |
 | | `lich`* | `chon-ngay` | Khách xem lịch hay xem danh sách |
 | | `bo-loc`, `hoi-meo`, `ngon-ngu`, `dia-diem`, `chi-duong`, `su-kien`, `xu-huong`, `danh-gia` | tên bộ lọc, loại câu hỏi, tên nội dung | Nội dung và bộ lọc được dùng nhiều |
+| | `cai-app`* | `da-cai`, `mo-tu-man-hinh`, `xem-khi-mat-mang` | Có đáng làm app riêng không |
 | `share` | | | Cách chia sẻ |
 
 - **Không bao giờ ghi:** vị trí, tên chỗ trong bảng “Gần bạn lúc này” và ba gợi ý, nick, dấu, cảm nhận trong hộ chiếu, chữ người xem gõ. Không bật tín hiệu quảng cáo. Thêm thứ gì mới để đo thì phải trả lời được nó đổi quyết định bố cục nào, và sửa câu ở “Quyền riêng tư” cho khớp (cả bản tiếng Anh)

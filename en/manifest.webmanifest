@@ -2,9 +2,10 @@
  "name": "Mèo Siêu Quậy: Beautiful Saigon",
  "short_name": "Mèo Saigon",
  "lang": "en",
+ "id": "/en/",
  "start_url": "/en/",
  "scope": "/",
- "display": "minimal-ui",
+ "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#ffffff",
  "icons": [

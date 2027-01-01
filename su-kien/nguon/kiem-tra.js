@@ -35,5 +35,7 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
 // Lễ hội hằng năm và chữ do mã tạo ra cũng cần tiếng Anh
 {const co=require('../../ngon-ngu/en-le-hoi.js');for(const l of require('../le-hoi.js'))if(!co[l.id])an.push('  - lễ hội '+l.id+': thêm vào ngon-ngu/en-le-hoi.js');
  for(const t of['.','su-kien','xu-huong','di-lai','hoi-meo','cam-nang'].filter(t=>fs.existsSync(t)))for(const f of fs.readdirSync(t).filter(x=>x.endsWith('.js')&&x!=='tra-loi-en.js'))for(const m of fs.readFileSync(t+'/'+f,'utf8').matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g))if(NN.chu[m[1]]===undefined)an.push('  - '+t+'/'+f+': chữ “'+m[1]+'” thêm vào ngon-ngu/en.js')}
+// Phần cài như app và xem khi mất mạng: chỉ nhắc, không chặn việc cập nhật sự kiện
+{const l=require('../../nguon/kiem-tra-app.js')();if(l.length)console.warn('CẢNH BÁO, phần xem khi mất mạng (README, “Cài như app và xem khi mất mạng”):\n'+l.map(x=>'  - '+x).join('\n'))}
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}if(an.length)console.warn('CẢNH BÁO: '+an.length+' mục chưa có tiếng Anh, đang bị ẩn ở bản tiếng Anh:\n'+an.join('\n'));
 console.log('OK,',d.su_kien.length,'sự kiện,',d.su_kien.filter(e=>!NN.THIEU(e).length).length,'có tiếng Anh');
