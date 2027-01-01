@@ -103,8 +103,12 @@ function priceField(e){
 const amountPattern=/(?:^|[^\d.,])([1-9]\d*(?:[., ]\d{3})*(?:[.,]\d{1,2})?\s*(?:trieu|nghin|ngan|tr|k|vnd|vndong|dong|d|₫|usd|\$)(?![a-z0-9])|(?:usd|vnd|\$|₫)\s*[1-9]\d*(?:[., ]\d{3})*)/i;
 const optionalCost=/\b(?:qua tang|tang qua|tri gia|giam gia|ma giam|voucher|uu dai|hoa don|don hang|mua hang|mua san|mua san pham|chi tieu|tien coc|dat coc|giu xe|gui xe|nuoc uong|do uong|an uong|tro choi|dich vu|giai thuong|luu niem|combo do|phi ship|banh|di lai)\b/;
 const priceCue=/\b(?:gia ve|ve vao (?:cong|cua)|ve cong|ve tham (?:du|quan|gia)|phi (?:vao (?:cua|cong)|tham (?:du|gia|quan)|dang ky)|gia vao (?:cong|cua)|ve (?:nguoi lon|tre em|vip|thuong|early bird|hang|khu|ban|xem|ngoi)|ban ve|mua ve|ticket(?: price)?|admission|ve)\b/;
+const noSale=/\b(?:(?:khong|ko|k) (?:co |mo |duoc )?ban ve|ve (?:vao (?:cua|cong) )?(?:khong|ko|k) (?:duoc |mo )?ban|chi (?:phat |co |dung )?ve (?:moi|tang))\b/;
+const notForSale=e=>noSale.test(norm([e.ten,priceField(e),e.mo_ta].join('\n')));
 function publicPrice(e){
  const field=priceField(e),text=norm(field);
+ // A face value printed on an invitation is not a sale price.
+ if(notForSale(e))return '';
  if(text&&!optionalCost.test(text.slice(0,amountPattern.exec(text)?.index))){
   if(amountPattern.test(text)||/^(?:tu\s+)?[1-9]\d*(?:[., ]\d{3})*(?:\s*[-–—]\s*\d[\d., ]*)?$/.test(text))return field;
  }
@@ -130,9 +134,13 @@ function admissionLabel(e){
  const price=publicPrice(e);
  if(price)return price;
  const field=priceField(e),info=norm([field,e.ten,e.mo_ta].filter(Boolean).join('\n'));
+ if(notForSale(e))return 'Miễn phí · Vé không bán, xem điều kiện nhận vé';
+ if(/\b(?:doi ve|doi diem|nhan ve|ve doi)\b/.test(info)&&!e.mien_phi&&/\b(?:doi diem|hoa don|doi ve|ve doi)\b/.test(info))return 'Vé đổi · Xem điều kiện nhận vé';
+ if(/\b(?:chua thay|chua co|chua ro) (?:mo ban ve|dang ky)|\bkha nang (?:gala )?moi khach\b/.test(info))return 'Chưa xác nhận cách vào cửa';
+ if(/\b(?:ve moi|ve tang)\b/.test(info)&&!/\b(?:chua ro|chua chac|hay ve moi)\b/.test(info))return 'Miễn phí · Cần vé mời hoặc vé tặng';
  if(/\b(?:chi danh cho khach moi|chi danh cho khach co thu moi|su kien rieng tu|private show|private event|chi co thu moi)\b/.test(info))return 'Khách mời · Chưa công bố giá vé';
  if(/\bgia ve (?:lien he|hoi truc tiep)\b/.test(info))return 'Liên hệ đơn vị tổ chức để hỏi giá vé';
- if(/\b(?:ve moi|thu moi)\b/.test(info)&&!/\b(?:chua ro|chua chac)\b/.test(info))return 'Vé mời · Chưa công bố giá';
+ if(/\bthu moi\b/.test(info)&&!/\b(?:chua ro|chua chac)\b/.test(info))return 'Vé mời · Chưa công bố giá';
  if(/\b(?:can ve|can mua ve|ban ve|ve ban)\b/.test(info))return 'Cần vé · Chưa công bố giá';
  if(e.mien_phi===true||(!/\b(?:khong mien phi|khong free)\b/.test(info)&&e.mien_phi!==false&&(/\b(?:mien ve cong|ve cong mien phi|vao (?:cong|cua) (?:tu do|mien phi)|free entry)\b/.test(info)||/^(?:free\b(?! (?:wifi|gift|parking|drink))|mien phi\b|0\s*(?:d|vnd|₫|dong)?$)/m.test(info)))){
   if(field&&/mien ve cong/.test(norm(field)))return field;
@@ -148,8 +156,12 @@ function isCentral(e){
  if(/\b(?:quan|q)\.?\s*\d+\b|\b(?:thu thiem|an khanh|vung tau|ha noi|da nang)\b/.test(s))return false;
  return /\b(?:phuong (?:sai gon|ben thanh|cau ong lanh|tan dinh)|nha hat thanh pho|pho di bo nguyen hue|nguyen hue|cho ben thanh|nha hat ben thanh|phong tra ben thanh|ga (?:metro )?ben thanh|ben bach dang|cong truong lam son|dinh doc lap|thao cam vien|union square|duong sach nguyen van binh|san van dong hoa lu|renaissance riverside sai gon)\b/.test(s);
 }
+function overnight(e){
+ const range=clockRange(e.gio||'');
+ return !!range&&range[0]>range[1]&&(!e.den||e.den===e.tu||midnight(e.den)-midnight(e.tu)===86400000);
+}
 function oneDay(e){
- if(!e.tu||e.den&&e.den!==e.tu)return false;
+ if(!e.tu||e.den&&e.den!==e.tu&&!overnight(e))return false;
  // Some imported calendars store just a visit day for a longer festival.
  if((e.own||e.synced)&&e.mo_ta){
   const ranges=norm(e.mo_ta).matchAll(/\b(\d{1,2})(?:\/(\d{1,2})(?:\/(20\d{2}))?)?\s*[–—-]\s*(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/g);
@@ -158,8 +170,7 @@ function oneDay(e){
    if(start<end&&day>=start&&day<=end)return false;
   }
  }
- const times=norm(e.gio).match(/(\d{1,2})[:h](\d{2})?\s*(?:-|–|—|den|toi)\s*(\d{1,2})[:h](\d{2})?/);
- return !times||(+times[3]*60+Number(times[4]||0))>=(+times[1]*60+Number(times[2]||0));
+ return true;
 }
 // Administrative units in Decision 19/2025/QĐ-TTg, grouped by pre-merger territory.
 const regions=[['hcm','TP.HCM cũ'],['vt','Vũng Tàu cũ'],['bd','Bình Dương cũ'],['unknown','Chưa rõ khu vực']];
@@ -188,7 +199,7 @@ function region(e){
   const key=wardNames.get(ward)||plainNames.get(norm(ward));if(key)return key;
  }
  if(/\bthuan an\b/.test(s))return 'bd';
- if(isCentral(e)||/\b(?:secc|sc vivocity|thiso mall sala|gigamall|nha hat hoa binh|aeon (?:mall )?tan phu|aeon (?:mall )?binh tan|go! an lac|dam sen|phu my hung|thao dien|san van dong thong nhat|sala an khanh)\b/.test(s))return 'hcm';
+ if(isCentral(e)||/\b(?:secc|sc vivocity|thiso mall sala|gigamall|nha hat hoa binh|aeon (?:mall )?tan phu|aeon (?:mall )?binh tan|go! an lac|dam sen|phu my hung|an khanh|thao dien|san van dong thong nhat|sala an khanh)\b/.test(s))return 'hcm';
  if(/\b(?:vincom plaza quang trung|nha thi dau tan binh|parc mall|nha hat kich 5b|nha thieu nhi tp\.?\s*hcm|cong vien gia dinh)\b/.test(s))return 'hcm';
  const title=norm(e.ten);
  if(/\b(?:vung tau|ba ria|con dao)\b/.test(title))return 'vt';
@@ -213,6 +224,9 @@ function makeFacets(prefix,anchor,update){
  const clear=btn('Bỏ lọc',()=>{reset();update()});clear.id=prefix+'-clear';
  top.append(heading,clear);
  let period='';
+ if(prefix==='quick'&&new URLSearchParams(location.search).get('loc')==='3ngay'){
+  period='three';active.add('free');active.add('day');
+ }
  const timeRow=el('div','','facets dates'),dateInfo=el('small','','date-info');
  timeRow.setAttribute('role','group');timeRow.setAttribute('aria-label','Thời gian');
  dateInfo.setAttribute('role','status');dateInfo.id=prefix+'-range';
@@ -230,10 +244,12 @@ function makeFacets(prefix,anchor,update){
   const b=btn(name,()=>{if(pickedAreas.has(key))pickedAreas.delete(key);else pickedAreas.add(key);update()});
   b.id=prefix+'-'+key;areas.append(b);return b;
  });
- const priceHint=el('small','“Miễn phí” gồm cả sự kiện chưa công bố giá vé. Kiểm tra điều kiện đăng ký hoặc vé mời trước khi đi.','date-info');
+ const priceHint=el('small','“Miễn phí” gồm cả vé không bán và sự kiện chưa công bố giá vé. Xem điều kiện nhận vé trước khi đi.','date-info');
  priceHint.id=prefix+'-price-info';priceHint.hidden=true;
  root.append(top,timeRow,dateInfo,row,priceHint,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
  anchor.before(root);
+ const dayHint=el('small','“Chỉ 1 ngày” gồm cả buổi diễn liền mạch qua nửa đêm.','date-info');
+ dayHint.hidden=true;row.after(dayHint);
  function reset(){period='';active.clear();pickedAreas.clear()}
  function paint(b,name,on,count){
   b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',name+', '+count+' sự kiện');
@@ -248,6 +264,7 @@ function makeFacets(prefix,anchor,update){
   // Multi-day entries that started earlier are still in the selected period.
   const inRange=(i,key=period)=>!key||Boolean(items[i].tu&&items[i].tu<=ends[key]);
   priceHint.hidden=!active.has('free');
+  dayHint.hidden=!active.has('day');
   clear.disabled=!active.size&&!pickedAreas.size&&!period;
   timeButtons.forEach((b,i)=>{
    const [key,name]=periods[i];
@@ -350,7 +367,7 @@ function init(content,key,r,prev,blocked,cur){
    }));
    if(!alive()||seq!==fetchNo)return;
    official=rows;
-   syncInfo.textContent='Nguồn đồng bộ cập nhật '+source.meta.updatedAt+'. Chọn “Lịch đồng bộ” để xem riêng các mục còn hiệu lực.';
+   syncInfo.textContent='Đã đồng bộ '+rows.length+' mục · '+source.meta.updatedAt+'. Chọn “Lịch đồng bộ” để xem riêng các mục còn hiệu lực.';
    list();
   }catch{
    if(alive()&&seq===fetchNo)syncInfo.textContent='Chưa tải được lịch đồng bộ.'+(official.length?' Vẫn hiển thị bản trước.':'')+' Bấm Cập nhật để thử lại.';
@@ -390,7 +407,7 @@ function init(content,key,r,prev,blocked,cur){
    top.append(el('b',[e.synced?'Đồng bộ':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy',tag].filter(Boolean).join(' · ')),el('span',statusText(e)));
    card.append(top,el('h3',e.ten),el('p',[vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):''),hold(e,e.gio||'')||!e.gio?(tag?'Chờ xác nhận giờ':''):e.gio].filter(Boolean).join(' · '),'date'));
    if(e.dia_diem||tag)card.append(el('p',e.dia_diem||'Chờ xác nhận địa điểm'));
-   const labels=facets.slice(1).filter(([,,test])=>test(e)).map(([,name])=>name);
+   const labels=facets.slice(1).filter(([,,test])=>test(e)).map(([k,name])=>k==='day'&&overnight(e)?'1 buổi qua đêm':name);
    labels.push(areaLabel(e));if(labels.length)card.append(el('small',labels.join(' · '),'facet-tags'));
    card.append(el('small',admissionLabel(e)));
    body.append(el('summary','Xem chi tiết'),el('p',e.mo_ta||'Chưa có mô tả.','notes'));
