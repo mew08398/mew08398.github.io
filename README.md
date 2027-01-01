@@ -70,7 +70,9 @@ Chủ trang yêu cầu (1/1/2027): “lam luôn phần có thể cài như app v
 - Trước khi đăng chạy `node nguon/kiem-tra-app.js`. `kiem-tra.js` của trang sự kiện cũng chạy phần này và nhắc nếu thiếu
 - Content-Security-Policy của trang phải cho phép, đều là `'self'`: `worker-src` (hoặc `script-src`), `manifest-src`, `script-src`, `style-src`, `img-src`, `font-src`. Phần này không có mã hay kiểu chèn thẳng trong HTML, không gọi trang ngoài, nên không cần `unsafe-inline`. Trang có `connect-src 'none'` vẫn chạy
 
-**Trên iPhone** app ngoài màn hình chính có chỗ lưu riêng, không chung với Safari: dấu hộ chiếu không tự sang, và phải mở app một lần khi còn mạng. Hướng dẫn cài có nhắc cả hai.
+**Trên iPhone và Mac (Safari)** app đã cài có chỗ lưu riêng, không chung với Safari: dấu hộ chiếu không tự sang, và phải mở app một lần khi còn mạng. Hướng dẫn cài có nhắc cả hai.
+
+**Ai được mời cài:** Chrome, Edge khi trình duyệt báo cài được (điện thoại và máy tính), iPhone, iPad, trình duyệt khác trên Android, và Safari 17 trở lên trên Mac (Tệp > Thêm vào Dock, cần macOS 14, theo support.apple.com/vi-vn/104996). Firefox trên máy tính không cài được nên không mời. Máy tính hiện chữ “Cài vào máy tính”, điện thoại hiện “Cài ra màn hình chính”.
 
 Số liệu chỉ đếm là có: `select_content` với `content_type` là `cai-app`, `content_id` là `da-cai`, `mo-tu-man-hinh` hoặc `xem-khi-mat-mang` (ghi khi có mạng lại). Không đếm ở các trang Mew.
 

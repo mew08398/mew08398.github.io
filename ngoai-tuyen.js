@@ -84,6 +84,9 @@ if(trangMat){
 // ---- Cài ra màn hình chính
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,and=/Android/.test(ua);
 const trongApp=/FBAN|FBAV|FB_IAB|Instagram|Zalo|musical_ly|Bytedance|TikTok|trill|Barcelona|Line\/|MicroMessenger|; wv\)/i.test(ua)||ios&&!/Safari\//.test(ua);
+// Safari trên Mac từ bản 17: có Tệp > Thêm vào Dock nếu máy chạy macOS 14 trở lên. Safari 17 cũng có trên macOS cũ hơn mà trình duyệt không nói ra, nên hướng dẫn có câu dự phòng
+const mac=!ios&&/Macintosh/.test(ua)&&/^Apple/.test(navigator.vendor)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(ua)&&+(/Version\/(\d+)[\d.]* Safari\//.exec(ua)||[])[1]>=17;
+const mayTinh=!ios&&!and&&!trongApp,NHAN=mayTinh?t('Cài vào máy tính','Install on this computer'):t('Cài ra màn hình chính','Add to home screen');
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){kho('cai-app','xong');
   // Xin trình duyệt đừng tự xóa dấu hộ chiếu và bản lưu
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
@@ -93,24 +96,27 @@ let the=null,muc=null;
 const thoi=x=>{kho('cai-app',x);if(the)the.remove();the=null;if(x==='xong'&&muc){muc.remove();muc=null}};
 const coDau=()=>{try{return JSON.parse(kho('ho-chieu')).dau.length>0}catch{return false}};
 const huongDan=()=>{
-  const d=el('dialog','nt-hd'),h=el('h2','',trongApp?t('Mở bằng trình duyệt trước đã','Open this in your browser first'):t('Cài Mèo ra màn hình chính','Add Mèo to your home screen')),o=el('ol');h.id='nt-hd-ten';d.setAttribute('aria-labelledby','nt-hd-ten');
+  const d=el('dialog','nt-hd'),h=el('h2','',trongApp?t('Mở bằng trình duyệt trước đã','Open this in your browser first'):mayTinh?t('Cài Mèo vào máy tính','Install Mèo on this computer'):t('Cài Mèo ra màn hình chính','Add Mèo to your home screen')),o=el('ol');h.id='nt-hd-ten';d.setAttribute('aria-labelledby','nt-hd-ten');
   const b=trongApp?[t('Bấm nút ba chấm ⋯ hoặc ⋮ ở góc màn hình.','Tap the three dots ⋯ or ⋮ in the corner.'),ios?t('Chọn mở bằng trình duyệt hoặc Safari.','Choose to open in your browser or Safari.'):t('Chọn mở bằng trình duyệt hoặc Chrome.','Choose to open in your browser or Chrome.'),t('Không thấy mục đó thì chép link dưới đây rồi dán vào trình duyệt.','If you can’t find it, copy the link below and paste it into your browser.')]
     :ios?[t('Bấm nút Chia sẻ, hình ô vuông có mũi tên lên. Không thấy thì bấm ⋯ trước.','Tap Share, the square with an arrow pointing up. If it isn’t there, tap ⋯ first.'),t('Kéo xuống, chọn “Thêm vào MH chính”.','Scroll down and choose “Add to Home Screen”.'),t('Bấm Thêm.','Tap Add.'),t('Mở Mèo từ màn hình chính một lần khi còn mạng, để máy lưu sẵn nội dung.','Open Mèo from your home screen once while online, so it can save its pages.')]
+    :mac?[t('Trên thanh menu ở đầu màn hình, chọn Tệp, rồi “Thêm vào Dock”.','In the menu bar at the top of the screen, choose File, then “Add to Dock”.'),t('Bấm Thêm.','Click Add.'),t('Mở Mèo từ Dock một lần khi còn mạng, để máy lưu sẵn nội dung.','Open Mèo from the Dock once while online, so it can save its pages.')]
+    :mayTinh?[t('Mở menu ⋮ hoặc ⋯ ở góc trình duyệt.','Open the ⋮ or ⋯ menu in the corner of your browser.'),t('Tìm mục cài trang này thành ứng dụng.','Look for the option to install this site as an app.')]
     :[t('Bấm nút ba chấm ⋮ ở góc trình duyệt.','Tap the three dots ⋮ in your browser.'),t('Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.','Choose “Install app” or “Add to Home screen”.'),t('Bấm Cài đặt hoặc Thêm.','Tap Install or Add.')];
   b.forEach(x=>o.append(el('li','',x)));d.append(h,o);
-  if(ios&&!trongApp&&coDau()){const p=el('p','nt-luu'),a=el('a','',t('Lưu bản sao trước','Save a backup first'));a.href=t('/ho-chieu/#giu','/en/passport/#giu');a.addEventListener('click',()=>d.close());
-    p.append(t('Trên iPhone, dấu hộ chiếu trong trình duyệt không tự sang app. ','On iPhone, passport stamps in the browser don’t move to the app by themselves. '),a,t(', rồi mở bản sao đó trong app.',', then open that backup in the app.'));d.append(p)}
+  if(mac)d.append(el('p','nt-luu',t('Không thấy “Thêm vào Dock”? Mục này cần macOS 14 trở lên. Máy cũ hơn thì mở trang bằng Chrome hoặc Edge để cài.','No “Add to Dock”? It needs macOS 14 or later. On an older Mac, open this site in Chrome or Edge to install it.')));
+  if((ios||mac)&&!trongApp&&coDau()){const p=el('p','nt-luu'),a=el('a','',t('Lưu bản sao trước','Save a backup first'));a.href=t('/ho-chieu/#giu','/en/passport/#giu');a.addEventListener('click',()=>d.close());
+    p.append(mac?t('Dấu hộ chiếu trong Safari không tự sang app. ','Passport stamps in Safari don’t move to the app by themselves. '):t('Trên iPhone, dấu hộ chiếu trong trình duyệt không tự sang app. ','On iPhone, passport stamps in the browser don’t move to the app by themselves. '),a,t(', rồi mở bản sao đó trong app.',', then open that backup in the app.'));d.append(p)}
   const hang=el('p','nt-nuts');if(trongApp)hang.append(nut(t('Chép link','Copy link'),'nt-chinh',async e=>{const u=location.origin+duong,n=e.target;try{await navigator.clipboard.writeText(u);n.textContent=t('Đã chép','Copied')}catch{n.textContent=u}}));
   hang.append(nut(t('Đóng','Close'),'nt-phu',()=>d.close()));d.append(hang);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()};
 const cai=async()=>{const m=document.querySelector('#menu');if(m&&m.open)m.close();const e=window.MoiCai;if(!e)return huongDan();
   window.MoiCai=null;e.prompt();const r=await e.userChoice.catch(()=>({}));thoi(r.outcome==='accepted'?'xong':'de-sau')};
 const ve=()=>{
-  const da=kho('cai-app');if(da==='xong'||!(window.MoiCai||ios||trongApp||and))return;
-  const ruot=document.querySelector('#menu .mn-ruot');if(ruot&&!muc){muc=nut(t('Cài ra màn hình chính','Add to home screen'),'nt-muc',cai);ruot.append(muc)}
+  const da=kho('cai-app');if(da==='xong'||!(window.MoiCai||ios||mac||trongApp||and))return;
+  const ruot=document.querySelector('#menu .mn-ruot');if(ruot&&!muc){muc=nut(NHAN,'nt-muc',cai);ruot.append(muc)}
   // Chrome trên Android báo riêng khi cài được, và không báo nữa khi đã cài: chưa báo thì chưa mời
-  if(da||the||!(window.MoiCai||ios||trongApp||!/Chrome\//.test(ua)))return;
-  the=el('aside','nt-cai');the.setAttribute('aria-label',t('Cài ra màn hình chính','Add to home screen'));const i=el('img');i.src='/anh/bieu-tuong-192.png';i.width=i.height=56;i.alt='';i.loading='lazy';
-  const c=el('div');c.append(el('b','',t('Cài Mèo ra màn hình chính','Keep Mèo on your home screen')),el('p','',t('Mở một chạm, xem được cả khi mất mạng. Miễn phí, không cần kho ứng dụng.','Opens in one tap and works offline. Free, no app store needed.')));
+  if(da||the||!(window.MoiCai||ios||mac||trongApp||!/Chrome\//.test(ua)))return;
+  the=el('aside','nt-cai');the.setAttribute('aria-label',NHAN);const i=el('img');i.src='/anh/bieu-tuong-192.png';i.width=i.height=56;i.alt='';i.loading='lazy';
+  const c=el('div');c.append(el('b','',mayTinh?t('Cài Mèo vào máy tính','Install Mèo on this computer'):t('Cài Mèo ra màn hình chính','Keep Mèo on your home screen')),el('p','',mayTinh?t('Có cửa sổ riêng, xem được cả khi mất mạng. Miễn phí, không cần kho ứng dụng.','Opens in its own window and works offline. Free, no app store needed.'):t('Mở một chạm, xem được cả khi mất mạng. Miễn phí, không cần kho ứng dụng.','Opens in one tap and works offline. Free, no app store needed.')));
   const g=el('p','nt-nuts');g.append(nut(window.MoiCai?t('Cài ngay','Install'):t('Xem cách cài','Show me how'),'nt-chinh',cai),nut(t('Để sau','Not now'),'nt-phu',()=>thoi('de-sau')));the.append(i,c,g);
   const l3=document.querySelector('.loi3'),f=document.querySelector('body>footer')||document.querySelector('footer');l3?l3.after(the):f?f.before(the):document.body.append(the)};
 document.addEventListener('moi-cai',()=>{if(kho('cai-app')==='xong')kho('cai-app',null);if(the){the.remove();the=null}ve()});
