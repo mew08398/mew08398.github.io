@@ -12,7 +12,7 @@ if(!BAT){
 const CHINH={vi:['/','/su-kien/','/di-lai/','/cam-nang/','/ho-chieu/'],en:['/en/','/en/events/','/en/getting-around/','/en/guide/','/en/passport/','/']};
 const MAT='/mat-mang.html';
 // Không bao giờ đụng tới: báo cáo có mật khẩu, khung đếm lượt xem. Google Analytics, thời tiết, bản đồ là trang khác nên cũng không đụng
-const BO=/^\/bao-cao(\/|$)|^\/nguon\/luot-xem|^\/sw\.js$/;
+const BO=/^\/hoi-vien-vip(\/|$)|^\/bao-cao(\/|$)|^\/nguon\/luot-xem|^\/sw\.js$/;
 const HASH=/^\?v=[0-9a-f]{8}$/;                 // mã phiên bản do build.js tạo
 const CHO={trang:4000,json:4000,tep:3000,anh:3000,gan:8000}; // mili giây chờ mạng khi đã có bản lưu
 const GIU={trang:60,anh:80,ban:3};              // số trang, số ảnh, số phiên bản của mỗi tệp được giữ

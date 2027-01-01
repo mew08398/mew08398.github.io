@@ -36,3 +36,16 @@
 .toi,.xe{grid-template-columns:1fr}.toi li{padding:14px 16px}.xe li{padding:16px;gap:14px}.so-xe{min-width:58px;font-size:21px}.tuyen{margin-top:20px}.dl-trang .chang h3 a,.dl-trang .toi h3 a{display:inline-block;padding-block:4px;margin-block:-4px}
 .mot dl{grid-template-columns:1fr;gap:2px}.mot dd{margin-bottom:12px}
 }
+
+.ga-tat{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:16px}
+.ga-tat strong{font-size:16px;margin-right:8px}
+.ga-tat a,.tau .ga-nghi div a:first-child{display:inline-flex;align-items:center;min-height:40px;border-radius:25px;padding:8px 13px;color:#0b513b;background:#e2f4ec;text-decoration:none;font-size:14px;font-weight:700}
+.tau ul .ga-nghi{min-width:0;margin:6px 0;padding:9px 12px 8px;background:#f6faf7;border:1px solid #d7e9df;border-radius:15px;scroll-margin-top:10px}
+.tau .ga-nghi:target{outline:2px solid #0b7759;background:#eefaf4}
+.tau .ga-nghi small{display:block;color:#0b6043;font-size:14px;font-weight:700}
+.tau .ga-ten{font-weight:700;line-height:1.4}
+.tau .ga-nghi p{font-size:15px;margin:5px 0;color:#354741;line-height:1.5}
+.tau .ga-nghi div{display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:13px}
+.tau .ga-nghi div a{padding:10px 2px}.tau .ga-nghi div a:first-child{background:#0b5945;color:white}
+.ga-tat a:focus-visible,.ga-nghi a:focus-visible{outline:3px solid #c8201a}
+@media(max-width:640px){.ga-tat strong{width:100%}.tau .ga-nghi div a:first-child{font-size:13px}.tau .ga-nghi div{gap:6px}}

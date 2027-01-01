@@ -119,3 +119,10 @@ body:has(input:focus,textarea:focus)>.mw-dock:not(.mw-travel){visibility:hidden}
 #mw-sheet .mw-page svg{width:16px}
 }
 @media print{.mw.mw-dock,.mw.mw-reader{display:none}body:has(>.mw-dock)::after{display:none}}
+
+.mw .mw-card:nth-child(6),.mw .mw-event-vip a{background:#153f38;color:#fce3a4}
+.mw .mw-event-vip{display:flex;justify-content:center;margin:6px 0}
+.mw .mw-event-vip a{min-height:44px;font-size:14px;padding:8px 17px}
+.mw .mw-event-vip a svg{width:19px;height:19px}
+@media(min-width:981px){.mw .mw-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.mw .mw-card:nth-child(5){grid-column:auto;justify-content:flex-start}.mw .mw-card:nth-child(5) span{display:block}.mw .mw-card:nth-child(5) small{margin-top:2px}}

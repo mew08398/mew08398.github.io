@@ -33,7 +33,7 @@ const hienBao=async(k,chu,nutChu)=>{
 const anBao=()=>{kieu='';if(bao){bao.remove();bao=null}};
 const mat=()=>{if(trangMat)return;H.classList.add('mat-mang');kho('xem-mat-mang','1');
   hienBao('mat',[t('Không có mạng.','You are offline.'),luuLuc?t('Đang xem bản lưu '+gio(luuLuc)+'.','Showing the copy saved '+gio(luuLuc)+'.'):t('Trang này vẫn xem được. Link ra ngoài và bản đồ cần có mạng.','This page still works. Outside links and maps need a connection.')])};
-const yeu=luc=>{if(trangMat||kieu)return;hienBao('yeu',[t('Mạng yếu.','Slow connection.'),t('Đang xem bản lưu '+gio(luc)+'.','Showing the copy saved '+gio(luc)+'.')])};
+const yeu=luc=>{if(trangMat||kieu)return;hienBao('yeu',[t('Chưa tải được bản mới.','Latest version not loaded yet.'),t('Đang xem bản lưu '+gio(luc)+'.','Showing the copy saved '+gio(luc)+'.')])};
 const coMoi=()=>hienBao('moi',[t('Có bản mới.','A newer version is ready.'),t('Tải lại để xem nội dung mới nhất.','Reload to see the latest.')],t('Tải lại','Reload'));
 
 // ---- Bản mới: app cài ra màn hình chính có thể mở suốt nhiều ngày, nên khi khách quay lại thì so với bản trên mạng

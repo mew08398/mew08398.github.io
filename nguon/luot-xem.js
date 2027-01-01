@@ -2,6 +2,7 @@
 (()=>{
  // Trang đo riêng không nhận dữ liệu biểu mẫu, ảnh hay lựa chọn cá nhân.
  const page=new Map([
+  ['#vip',['hoi-vien-vip','Hội viên VIP']],
   ['#ky-nang',['mew-ky-nang','Mew Kỹ Năng']],
   ['#gia-dinh',['mew-gia-dinh','Mew Gia Đình']],
   ['#huyen-hoc',['mew-huyen-hoc','Mew Huyền Học']]

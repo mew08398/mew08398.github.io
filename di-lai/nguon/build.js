@@ -40,6 +40,21 @@ const caTuyen='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=
 
 // Ga metro và các nơi đi bộ được từ ga đó
 const quanh=ga=>Object.entries(B.bo).filter(([id,x])=>x[0]===ga&&x[1]<=1700).sort((a,b)=>a[1][1]-b[1][1]);
+// Điểm dừng có hướng dẫn lối ra riêng. Không suy đoán cự ly đi bộ.
+const haiTieng=f=>'<!--vi-->'+f(0)+'<!--/vi--><!--en '+f(1)+' en-->';
+const nghi=d.metro.dung_chan;
+for(const n of nghi)if(!d.metro.ga.some(([ga])=>ga===n.ga)||!n.dich||!/^https:\/\//.test(n.nguon)||n.goi_y.length!==2||nghi.filter(x=>x.id===n.id).length!==1)throw Error('Điểm dừng '+n.id);
+const loiTat=i=>'<div class="ga-tat"><strong>'+['Ăn uống & vui chơi gần ga','Food & fun near the stations'][i]+'</strong>'+[['saigon-centre','Trung tâm','City centre'],['vincom-landmark','Landmark 81','Landmark 81'],['thao-dien-pearl','Thảo Điền','Thảo Điền'],['vincom-thao-dien','An Phú','An Phú'],['suoi-tien','Suối Tiên','Suối Tiên']].map(a=>'<a href="#'+a[0]+'">'+a[i+1]+'</a>').join('')+'</div>';
+function diemNghi(n,i){
+ const ten=e(i&&n.ten_en||n.ten),u='https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(n.dich)+'&amp;travelmode=walking';
+ return '<li id="'+n.id+'" class="ga-nghi"><a class="ga-ten" href="'+u+'" target="_blank" rel="noopener noreferrer">'+ten+' ↗</a><small>'+e(n.nhan[i])+'</small><p>'+e(n.goi_y[i])+'</p><div><a href="'+u+'" target="_blank" rel="noopener noreferrer">'+['Chỉ đường đi bộ','Walking directions'][i]+'</a><a href="'+e(n.nguon)+'" target="_blank" rel="noopener noreferrer">'+['Nguồn','Source'][i]+'</a></div></li>';
+}
+function tram([t,id]){
+ const q=id?quanh(id):[],ds=nghi.filter(n=>n.ga===t);
+ const near=q.map(([x,[,m]])=>'<li>'+lien(x,tenNoi[x])+' <span>'+met(m)+'</span></li>').join('');
+ const rest=ds.length?haiTieng(i=>ds.map(x=>diemNghi(x,i)).join('')):'';
+ return '<li'+(near||rest?' class="chinh"':'')+'><b>'+e(t)+'</b>'+(near||rest?'<ul>'+near+rest+'</ul>':'')+'</li>';
+}
 const xe=(x,i)=>`<li><b class="so-xe">${e(x.so)}</b><div><h3>${e(x.ten)}</h3>${x.y?y(x.y):`<p>${e(x.di)}</p>${y([['Giờ chạy',x.gio],['Vé',x.gia]])}`}</div></li>`;
 const nhay=[['di-bo','Đi bộ','tuyen'],['ghim','Tới từng điểm','toi-noi'],['metro','Metro','metro'],['may-bay','Từ sân bay','san-bay'],['buyt','Xe buýt','xe-buyt'],['tau','Buýt sông','buyt-song'],['xe-dap','Xe đạp','xe-dap'],['the','Trả tiền','tra-tien']];
 require('../../ngon-ngu/dich.js').ghi('di-lai/index.html',`<!DOCTYPE html>
@@ -63,7 +78,7 @@ ${khung.thanh('di-lai/')}
 <p class="ghi">Quãng đi bộ đo theo bản đồ OpenStreetMap từ giữa ga, số phút tính 75 m mỗi phút.</p></div></section>
 <section id="metro"><div class="in">${dau(d.metro,'metro')}
 <p class="bao" data-het="${d.metro.bao.den}">${e(d.metro.bao.chu)} <span class="src">Nguồn: <a href="${e(d.metro.bao.nguon[1])}" target="_blank" rel="noopener">${e(d.metro.bao.nguon[0])}</a></span></p>
-<div class="hai-cot"><ol class="tau">${d.metro.ga.map(([t,id])=>{const q=id?quanh(id):[];return`<li${q.length?' class="chinh"':''}><b>${e(t)}</b>${q.length?`<ul>${q.map(([x,[,m]])=>`<li>${lien(x,tenNoi[x])} <span>${met(m)}</span></li>`).join('')}</ul>`:''}</li>`}).join('')}</ol><div>${y(d.metro.y)}${ng(d.metro)}</div></div></div></section>
+${haiTieng(loiTat)}<div class="hai-cot"><ol class="tau">${d.metro.ga.map(tram).join("")}</ol><div>${y(d.metro.y)}${ng(d.metro)}</div></div></div></section>
 <section id="san-bay" class="xam"><div class="in">${dau(d.san_bay,'may-bay')}<ul class="xe">${d.san_bay.xe.map(xe).join('')}</ul><p class="ghi">${e(d.san_bay.ghi)}</p>${ng(d.san_bay)}</div></section>
 <section id="xe-buyt"><div class="in">${dau(d.xe_buyt,'buyt')}<ul class="xe">${d.xe_buyt.xe.map(xe).join('')}</ul>${ng(d.xe_buyt)}</div></section>
 <section id="buyt-song" class="xam"><div class="in">${dau(d.buyt_song,'tau')}
