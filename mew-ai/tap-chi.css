@@ -436,3 +436,10 @@ dialog::backdrop{background:#11121488;backdrop-filter:blur(4px)}
 @media(min-width:701px) and (max-width:995px){.card.t-shop .cover img{object-position:78% center}}
 @media(max-width:700px){#heroImage{object-position:50% 14%}}
 
+
+.x9-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 18px;margin-top:16px;font-size:15px;font-weight:700;border-radius:100px;background:var(--yellow);color:var(--ink)}
+.x9-link:hover{background:#ffbf09}
+.x9-link i{margin-left:5px}
+@media(min-width:996px){nav .x9-menu{display:none}}
+@media(max-width:995px){nav.show{max-height:calc(100dvh - var(--head));overflow:auto}}
+@media(max-width:700px){.x9-link{width:100%;margin-top:12px}}

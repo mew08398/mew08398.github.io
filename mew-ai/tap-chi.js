@@ -206,6 +206,7 @@ function openPanel(type,value='',push=true){
  }
  if($('#viewPrompt')&&viewer.at(-1)?.draft!==undefined)$('#viewPrompt').value=viewer.at(-1).draft;
  if(!panel.open)panel.showModal();panel.scrollTop=viewer.at(-1)?.y||0;sync();
+ if(type==='article'&&push)window.mewGA?.open(value);
  const input=$('.searchInput');
  if(input){input.value=value;input.oninput=()=>{viewer.at(-1).value=input.value;$('#matches').innerHTML=search(input.value,type==='ask')};input.oninput();input.focus({preventScroll:true})}
  else{$('[data-action="close"]').focus({preventScroll:true})}
@@ -213,8 +214,14 @@ function openPanel(type,value='',push=true){
 panel.addEventListener('close',()=>{viewer=[];note.hidden=true;document.body.append(note);if(location.hash.startsWith('#bai/'))history.replaceState(null,'',location.pathname+location.search+'#xu-huong')});
 panel.addEventListener('click',e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}});
 async function copy(text,el){
- try{await navigator.clipboard.writeText(text);notify(el?'Đã sao chép prompt':'Đã chép liên kết')}
- catch{const box=el||document.createElement('textarea');if(!el){area.append(box);box.value=text}box.focus();box.select();if(document.execCommand('copy')){notify('Đã sao chép');if(!el)box.remove()}else notify('Chọn Sao chép để lấy nội dung đã bôi đen.')}
+ try{await navigator.clipboard.writeText(text);notify(el?'Đã sao chép prompt':'Đã chép liên kết');return true}
+ catch{
+  const box=el||document.createElement('textarea');
+  if(!el){area.append(box);box.value=text}
+  box.focus();box.select();
+  try{if(document.execCommand('copy')){notify('Đã sao chép');if(!el)box.remove();return true}}catch{}
+  notify('Chọn Sao chép để lấy nội dung đã bôi đen.');return false;
+ }
 }
 function menu(show){$('#nav').classList.toggle('show',show);const b=$('.menu');b.setAttribute('aria-expanded',show);b.setAttribute('aria-label',show?'Đóng trình đơn':'Mở trình đơn');b.innerHTML=icon(show?'x':'menu')}
 document.addEventListener('click',e=>{
@@ -223,7 +230,9 @@ document.addEventListener('click',e=>{
  if($('#nav').classList.contains('show'))menu(false);
  if(!b)return;
  if(d.save){
- toggle(saved,d.save);const ok=writeList('saved',saved);sync();notify((saved.has(d.save)?'Đã lưu bài':'Đã bỏ lưu')+(ok?'':' trong phiên này'));return;
+ toggle(saved,d.save);const ok=writeList('saved',saved);sync();notify((saved.has(d.save)?'Đã lưu bài':'Đã bỏ lưu')+(ok?'':' trong phiên này'));
+ if(ok&&saved.has(d.save))window.mewGA?.save(d.save);
+ return;
  }
  if(d.done){
  toggle(done,d.done);const ok=writeList('done',done);b.setAttribute('aria-pressed',done.has(d.done));b.innerHTML=icon('check')+(done.has(d.done)?'Đã học xong':'Đánh dấu đã học');drawLessons();notify(ok?'Đã cập nhật tiến độ':'Tiến độ chỉ lưu trong phiên này');return;
@@ -233,7 +242,15 @@ document.addEventListener('click',e=>{
  if(d.filter){selected=d.filter;expanded=false;drawTrends();return}
  if(d.field){currentField=d.field;limit=6;drawLessons();return}
  if(d.topic!==undefined){drawPrompt(Number(d.topic));if(small())$('#promptBox').scrollIntoView({block:'nearest'});return}
- if(d.copy){const box=document.getElementById(d.copy);if(!box.value.trim())return notify('Nhập prompt trước khi sao chép.');copy(box.value,box);return}
+ if(d.copy){
+  const box=document.getElementById(d.copy);
+  if(!box.value.trim())return notify('Nhập prompt trước khi sao chép.');
+  // Giữ mã bài trước khi đợi clipboard, kể cả khi người đọc đổi mẫu ngay sau đó.
+  const inLibrary=d.copy==='boxPrompt';
+  const id=inLibrary?topics[activeTopic][0]:viewer.at(-1)?.value;
+  copy(box.value,box).then(ok=>{if(ok)window.mewGA?.copy(id,inLibrary)});
+  return;
+ }
  if(d.restore){document.getElementById(d.restore).value=find(d.id).prompt;notify('Đã khôi phục mẫu');return}
  if(d.query){$('.searchInput').value=d.query;$('.searchInput').oninput();return}
  switch(d.action){

@@ -11,18 +11,22 @@
 <meta property="og:image" content="https://mew08398.github.io/mew-ai/assets/tieu-diem.webp">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/webp" href="./assets/mew.webp?v=2">
-<link rel="stylesheet" href="./tap-chi.css">
+<link rel="stylesheet" href="./tap-chi.css?v=x9">
 <link rel="canonical" href="https://mew08398.github.io/mew-ai/">
 <script src="./data.js?v=2" defer></script>
 <script src="./hoc-nhanh.js" defer></script>
-<script src="./tap-chi.js" defer></script>
+<script src="../nguon/do-luong.js?v=ai1" data-mew-ai defer></script>
+<script src="./analytics.js?v=x9" defer></script>
+<script src="./tap-chi.js?v=ga1" defer></script>
+<link rel="stylesheet" href="./cuon.css">
+<script src="./cuon.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#xu-huong">Đến phần xu hướng</a>
 <header><div class="wrap top">
 <a class="brand" href="#trang-chu" aria-label="Mew AI, trang chủ"><img src="./assets/mew.webp?v=2" width="46" height="46" alt=""><span>Mew <b>AI</b></span></a>
 <nav id="nav" aria-label="Chuyên mục">
-<a href="#trang-chu" class="active">Trang chủ</a><a href="#xu-huong">Xu hướng</a><a href="#hoc-nhanh">Học nhanh</a><a href="#ung-dung">Thực hành</a><a href="#kiem-tien">Kiếm tiền</a><a href="#kho-prompt">Kho prompt</a>
+<a href="#trang-chu" class="active">Trang chủ</a><a href="#xu-huong">Xu hướng</a><a class="x9-menu" href="./oppo-find-x9/index.html">AI trên OPPO Find X9</a><a href="#hoc-nhanh">Học nhanh</a><a href="#ung-dung">Thực hành</a><a href="#kiem-tien">Kiếm tiền</a><a href="#kho-prompt">Kho prompt</a>
 <a class="travel" href="../" title="Du lịch cùng Mèo Siêu Quậy"><i data-icon="map"></i>Du lịch</a>
 </nav>
 <div class="tools">
@@ -38,6 +42,7 @@
 <h1 id="headline">AI Agent có thể<br>làm gì thay bạn?</h1>
 <p id="lead">Giao cho AI tìm địa điểm hội thảo, so sánh chi phí và dẫn nguồn. Bạn cần kiểm tra những gì trước khi quyết định?</p>
 <div class="inline featureActions"><button class="btn primary" id="read" data-open="tro-ly-ai"><i data-icon="book"></i>Đọc bài viết</button><button class="saveLink" data-save="tro-ly-ai"><i data-icon="bookmark"></i>Lưu bài</button></div>
+<a class="x9-link" href="./oppo-find-x9/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M9 6h6"/></svg>AI trên OPPO Find X9<i data-icon="arrow"></i></a>
 </div>
 <div class="featureArt">
 <button id="featurePicture" data-open="tro-ly-ai" tabindex="-1" aria-label="Đọc bài tiêu điểm">
@@ -101,7 +106,10 @@
 </div></section>
 </main>
 <footer><div class="wrap foot">
-<div><a class="brand" href="#trang-chu" aria-label="Mew AI, trang chủ"><img src="./assets/mew.webp?v=2" width="46" height="46" alt=""><span>Mew <b>AI</b></span></a><p>Học AI qua từng công việc hằng ngày.</p></div>
+<div><a class="brand" href="#trang-chu" aria-label="Mew AI, trang chủ"><img src="./assets/mew.webp?v=2" width="46" height="46" alt=""><span>Mew <b>AI</b></span></a><p>Học AI qua từng công việc hằng ngày.</p>
+<details class="small"><summary>Quyền riêng tư</summary>
+<p>Mew AI dùng Google Analytics và cookie để đếm lượt xem, mở bài, sao chép prompt và lưu bài. Mew AI không gửi nội dung prompt, câu hỏi hay từ khóa bạn nhập cho Google Analytics. <a class="textBtn" href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener noreferrer">Cách Google sử dụng dữ liệu</a></p>
+</details></div>
 <div class="footLinks"><a href="../">Du lịch cùng Mèo Siêu Quậy</a><button data-action="about">Về Mew AI</button><a href="#trang-chu">Lên đầu trang</a></div>
 </div></footer>
 <dialog id="panel" aria-labelledby="dlgTitle"><div class="modalTop"><button class="round" id="goBack" data-action="back" aria-label="Quay lại"><i data-icon="left"></i></button><strong id="panelKind"></strong><button class="round" data-action="close" aria-label="Đóng"><i data-icon="x"></i></button></div><div id="panelBody"></div></dialog>

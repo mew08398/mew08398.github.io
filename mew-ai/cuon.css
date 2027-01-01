@@ -1,0 +1,17 @@
+.scroll-rail{position:fixed;z-index:19;right:max(12px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:#191a1c;color:white;box-shadow:0 4px 16px #0002;border:1px solid #fff5;border-radius:28px;overflow:hidden}
+.scroll-rail[hidden]{display:none}
+.scroll-rail button{display:grid;place-items:center;background:none;color:inherit;border:0;width:44px;height:45px;padding:0;cursor:pointer}
+.scroll-rail button+button{border-top:1px solid #ffffff40}
+.scroll-rail button+button svg{transform:rotate(180deg)}
+.scroll-rail button:disabled{opacity:.4;cursor:default}
+.scroll-rail button:focus-visible{outline:2px solid #ffcf37;outline-offset:-5px;border-radius:20px}
+@media(hover:hover){.scroll-rail button:enabled:hover{color:#ffcf37}}
+dialog .scroll-rail{right:max(8px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:850px){
+ dialog .scroll-rail{position:static;flex-direction:row;box-shadow:none;border-radius:24px;flex-shrink:0;margin:0 6px 0 auto}
+ dialog .scroll-rail button{width:40px;height:40px}
+ dialog .scroll-rail button+button{border:0;border-left:1px solid #ffffff40}
+ dialog .scroll-rail button svg{width:18px}
+ .modalTop strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:850px){.modalTop{gap:5px;padding-inline:10px}.modalTop .round{flex-shrink:0}.scroll-rail{bottom:calc(12px + env(safe-area-inset-bottom));right:max(6px,env(safe-area-inset-right))}}

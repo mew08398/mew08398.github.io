@@ -1,12 +1,15 @@
-// Mã đo lượt xem Google Analytics, dùng chung cho hai trang. Để trống MA thì trang không đo gì.
+(()=>{
+// Google Analytics dùng chung cho trang du lịch và Mew AI. Để trống MA thì trang không đo gì.
 // Chỉ đo trên trang thật, không đo khi xem thử ở nơi khác. Tắt tín hiệu quảng cáo của Google.
 const MA='G-8Y5FKGYDS3';
 // Chạy trong trang: đếm lượt mở trang, lượt bấm và nguồn của link riêng cho từng bài đăng.
-const chay=function(MA){
+const chay=function(MA,cauHinhRieng){
   if(location.hostname!=='mew08398.github.io')return;
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;document.head.append(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
   const cd={allow_google_signals:false,allow_ad_personalization_signals:false};
+  // Mew AI tự lọc dữ liệu và chỉ ghi các thao tác đã hoàn tất.
+  if(cauHinhRieng)return cauHinhRieng(MA,cd);
   // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài.
   // Google chỉ nhận nguồn chắc chắn khi utm nằm trên địa chỉ thật, nên đổi sang utm, đợi đếm xong rồi mới dọn địa chỉ cho gọn
   const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
@@ -34,6 +37,14 @@ const chay=function(MA){
     if(a.hash&&a.pathname===location.pathname){const d=document.getElementById(a.hash.slice(1));if(d&&d.matches('article'))ghi('dia-diem',d.querySelector('h3').textContent)}
   },true);
 };
+if(typeof module==='undefined'||!module.exports){
+  // Trang tĩnh gọi trực tiếp, không chạy bộ lắng nghe lượt bấm của trang du lịch.
+  if(MA&&document.currentScript?.hasAttribute('data-mew-ai')){
+    window.khoiTaoMewGA=configure=>chay(MA,configure);
+  }
+  return;
+}
 const the=MA?`<script>(${chay.toString().replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*/g,'\n').replace(/\n+/g,'\n')})('${MA}')</script>`:'';
 // Điều khoản Google Analytics yêu cầu báo cho người xem biết trang có dùng công cụ này, nên phần "Quyền riêng tư" phải nằm ở trang công khai.
 module.exports={the,ghiChu:MA?'<details class="anh-cr"><summary>Quyền riêng tư</summary><p>Dấu, cảm nhận và nick trong Hộ chiếu Sài Gòn chỉ lưu trên máy bạn, trang không nhận được.</p><p>Trang dùng Google Analytics và cookie để đếm lượt xem và lượt bấm, không hỏi tên hay số điện thoại của bạn. <a href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener">Google dùng dữ liệu này thế nào</a>.</p></details>':''};
+})();
