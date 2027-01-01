@@ -157,6 +157,14 @@ function region(e){
 }
 const areaLabel=e=>regions.find(([id])=>id===region(e))[1];
 const facets=[['free','Miễn phí',isFree],['day','Chỉ 1 ngày',oneDay],['center','Trung tâm',isCentral]];
+// localDay gives the Vietnam calendar date. Use UTC arithmetic on that date
+// so the viewer's device time zone cannot shift the Sunday boundary.
+const periods=[['today','Hôm nay'],['three','Trong 3 ngày tới'],['week','Tuần này']];
+function periodEnds(today){
+ const start=Date.parse(today);
+ const plus=n=>new Date(start+n*86400000).toISOString().slice(0,10);
+ return {today,three:plus(2),week:plus((7-new Date(start).getUTCDay())%7)};
+}
 function makeFacets(prefix,anchor,update){
  const root=el('div','','facet-box'),top=el('div','','facet-top'),row=el('div','','facets'),active=new Set();
  row.setAttribute('role','group');row.setAttribute('aria-label','Lọc sự kiện theo nhiều tiêu chí');
@@ -164,6 +172,14 @@ function makeFacets(prefix,anchor,update){
  heading.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Lọc sự kiện';
  const clear=btn('Bỏ lọc',()=>{reset();update()});clear.id=prefix+'-clear';
  top.append(heading,clear);
+ let period='';
+ const timeRow=el('div','','facets dates'),dateInfo=el('small','','date-info');
+ timeRow.setAttribute('role','group');timeRow.setAttribute('aria-label','Thời gian');
+ dateInfo.setAttribute('role','status');dateInfo.id=prefix+'-range';
+ const timeButtons=periods.map(([key,name])=>{
+  const b=btn(name,()=>{period=period===key?'':key;update()});
+  b.id=prefix+'-'+key;timeRow.append(b);return b;
+ });
  const buttons=facets.map(([key,name])=>{
   const b=btn(name,()=>{if(active.has(key))active.delete(key);else active.add(key);update()});
   b.id=prefix+'-'+key;b.setAttribute('aria-label',name);row.append(b);return b;
@@ -174,9 +190,9 @@ function makeFacets(prefix,anchor,update){
   const b=btn(name,()=>{if(pickedAreas.has(key))pickedAreas.delete(key);else pickedAreas.add(key);update()});
   b.id=prefix+'-'+key;areas.append(b);return b;
  });
- root.append(top,row,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
+ root.append(top,timeRow,dateInfo,row,el('b','Địa giới cũ','geo-title'),areas,el('small','Có thể chọn nhiều vùng. Vũng Tàu cũ gồm cả tỉnh Bà Rịa – Vũng Tàu trước sáp nhập. Trung tâm là khu Quận 1 cũ.'));
  anchor.before(root);
- function reset(){active.clear();pickedAreas.clear()}
+ function reset(){period='';active.clear();pickedAreas.clear()}
  function paint(b,name,on,count){
   b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',name+', '+count+' sự kiện');
   b.replaceChildren(el('span',(on?'✓ ':'')+name),el('b',String(count)));
@@ -185,16 +201,30 @@ function makeFacets(prefix,anchor,update){
   const flags=items.map(item=>facets.map(([,,test])=>test(item))),keys=items.map(region);
   const matches=(v,skip)=>facets.every(([key],j)=>j===skip||!active.has(key)||v[j]);
   const selected=i=>!pickedAreas.size||pickedAreas.has(keys[i]);
-  clear.disabled=!active.size&&!pickedAreas.size;
+  const today=localDay(),ends=periodEnds(today);
+  // The calendar and import preview have already excluded expired events.
+  // Multi-day entries that started earlier are still in the selected period.
+  const inRange=(i,key=period)=>!key||Boolean(items[i].tu&&items[i].tu<=ends[key]);
+  clear.disabled=!active.size&&!pickedAreas.size&&!period;
+  timeButtons.forEach((b,i)=>{
+   const [key,name]=periods[i];
+   paint(b,name,period===key,flags.filter((v,j)=>selected(j)&&matches(v)&&inRange(j,key)).length);
+  });
+  dateInfo.hidden=!period;
+  if(period){
+   const last=ends[period],unknown=items.filter((e,j)=>!e.tu&&selected(j)&&matches(flags[j])).length;
+   const range=today===last?'Hôm nay, '+vn(today):'Từ '+vn(today)+' đến hết '+vn(last);
+   dateInfo.textContent=range+(unknown?' · Có '+unknown+' mục chưa rõ ngày. Bấm lại nút thời gian để xem.':'');
+  }else dateInfo.textContent='';
   buttons.forEach((b,i)=>{
    const [key,name]=facets[i];
-   paint(b,name,active.has(key),flags.filter((v,j)=>selected(j)&&v[i]&&matches(v,i)).length);
+   paint(b,name,active.has(key),flags.filter((v,j)=>selected(j)&&inRange(j)&&v[i]&&matches(v,i)).length);
   });
   choices.forEach((b,i)=>{
    const [key,name]=regions[i];
-   paint(b,name,pickedAreas.has(key),flags.filter((v,j)=>keys[j]===key&&matches(v)).length);
+   paint(b,name,pickedAreas.has(key),flags.filter((v,j)=>keys[j]===key&&inRange(j)&&matches(v)).length);
   });
-  return items.filter((_,i)=>selected(i)&&matches(flags[i]));
+  return items.filter((_,i)=>selected(i)&&inRange(i)&&matches(flags[i]));
  }
  return {apply,reset};
 }
@@ -259,7 +289,7 @@ function init(content,key,r,prev,blocked,cur){
  const all=()=>[...official,...r.items,...feed];
  const syncInfo=el('p','','hint');syncInfo.id='sync-info';syncInfo.setAttribute('role','status');
  $('fresh').after(syncInfo);
- $('scope').replaceChildren(...[['next','Đang và sắp diễn ra'],['today','Hôm nay'],['mine','Lịch của tôi'],['private','Đã nhập tay'],['official','Lịch đồng bộ']].map(([v,t])=>new Option(t,v)));
+ $('scope').replaceChildren(...[['next','Đang và sắp diễn ra'],['mine','Lịch của tôi'],['private','Đã nhập tay'],['official','Lịch đồng bộ']].map(([v,t])=>new Option(t,v)));
  $('scope').value='next';
  async function syncCalendar(seq){
   try{
