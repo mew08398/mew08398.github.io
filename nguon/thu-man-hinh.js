@@ -1,13 +1,14 @@
 'use strict';
 // Công cụ cho người sửa trang, không có link nào dẫn tới. Trình duyệt thử không thu hẹp dưới 500 px nên đặt trang vào khung hẹp cùng tên miền.
 // ?p=/su-kien/&w=360&h=780&y=1200  xem một trang, cuộn tới y. &bam=chữ trên nút  bấm một nút trước (nhiều nút cách nhau bằng |)
+// ?luoi=1&p=/su-kien/&h=1300&tu=0  nhiều khúc của một trang cạnh nhau, tu là khúc đầu. p có nhiều trang thì mỗi trang một khúc
 // ?ra=1&w=360[&p=/a/,/b/]          đo mọi trang: tràn ngang, chữ bị cắt, ảnh hỏng, lỗi mã. &bam=1 thì bấm hết các nút rồi đo lại
 (async()=>{
 const q=new URLSearchParams(location.search),W=+q.get('w')||360,Hh=+q.get('h')||780,cho=ms=>new Promise(r=>setTimeout(r,ms));
 const TRANG=['/','/su-kien/','/xu-huong/','/bi-quyet/','/di-lai/','/cam-nang/','/ho-chieu/','/en/','/en/events/','/en/getting-around/','/en/guide/','/en/passport/','/404.html','/mat-mang.html','/bao-cao/','/mew-ai/','/mew-ai/oppo-find-x9/','/mew-gia-dinh/','/mew-huyen-hoc/','/mew-ky-nang/'];
 const o=document.createElement('div');const hop=o.attachShadow({mode:'closed'});hop.innerHTML='<style>iframe{display:block;border:0;outline:1px solid #c33}</style>'; // khung nằm trong vùng kín để bản đọc trang của trình duyệt thử không dài
 document.body.append(o);await cho(300);
-const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';hop.append(f);const loi=[];
+const mo=async(p,rong=W,lan=0)=>{const f=document.createElement('iframe');f.style.width=rong+'px';f.style.height=Hh+'px';(hop.querySelector('div')||hop).append(f);const loi=[];
   const xong=new Promise(r=>f.onload=r);f.src=p;
   // gắn bắt lỗi sớm nhất có thể
   for(let i=0;i<400;i++){try{if(f.contentWindow.location.pathname===new URL(p,location).pathname)break}catch{}await cho(5)}
@@ -25,6 +26,9 @@ const do1=(w,d,goc=d.body)=>{const ra=new Set(),R=d.documentElement.clientWidth;
     if(chu&&parseFloat(c.fontSize)<10.4)ra.add('chữ nhỏ '+c.fontSize+' '+ten(e));
     if(e.tagName==='IMG'&&e.complete&&!e.naturalWidth&&e.getAttribute('src'))ra.add('ảnh hỏng '+e.src)}
   return ra};
+if(q.get('luoi')){hop.innerHTML='<style>:host{display:block}iframe{border:0;outline:1px solid #c33;flex:none}div{display:flex;gap:6px;zoom:'+(q.get('z')||.74)+'}</style>';const k=document.createElement('div');hop.append(k);const n=+q.get('n')||7,tu=+q.get('tu')||0;
+  for(const p of q.get('p').split(','))for(let i=0;i<(q.get('p').includes(',')?1:n);i++)mo(p).then(({w,d,f})=>{d.querySelectorAll('img[loading=lazy]').forEach(a=>a.loading='eager');setTimeout(()=>w.scrollTo({top:(tu+i)*Hh,behavior:'instant'}),900)});
+  return}
 if(!q.get('ra')){const{d,w}=await mo(q.get('p')||'/');for(const t of(q.get('bam')||'').split('|').filter(Boolean)){const b=[...d.querySelectorAll('button,summary,a,label')].filter(x=>(x.getAttribute('aria-label')||x.textContent).replace(/\s+/g,' ').trim().includes(t)&&x.getClientRects().length);b[0]?.click();await cho(700)}
   if(q.has('y'))w.scrollTo({top:+q.get('y'),behavior:'instant'});const t=q.get('toi')&&d.querySelector(q.get('toi'));t?.scrollIntoView({behavior:'instant'});return}
 const luu={...localStorage},pre=document.createElement('pre');document.body.prepend(pre);const in1=s=>pre.textContent+=s+'\n';

@@ -135,7 +135,7 @@ dialog{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radiu
 .ruot .go{position:sticky;bottom:0;background:#fff;padding-block:12px calc(12px + env(safe-area-inset-bottom));margin-top:10px;gap:10px}.ruot .go .nut{flex:1 1 0;padding-inline:8px;white-space:nowrap;font-size:15.5px}.ruot .more{padding-bottom:20px}.ruot .cr{margin-top:8px}
 .trips .grid{margin-top:22px;gap:16px}.trips .grid>div>:not(img){margin-inline:18px}.move .grid,.js .move .grid{grid-template-columns:1fr;margin-top:22px;gap:12px}
 ol li a,.move a,footer a,.cr a{padding-block:10px;margin-block:-10px;display:inline-block}ol li a{display:block}
-#chia-se .in{flex-direction:column;text-align:center;gap:16px}#chia-se img{width:150px}#chia-se .nuts{justify-content:center}
+#chia-se .in{flex-direction:column;text-align:center;gap:16px}#chia-se img{width:150px}#chia-se .nuts{justify-content:center}#chia-se .in>div{max-width:100%}#chia-se .gui{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:359px){.mn-nhom ul{grid-template-columns:repeat(3,1fr)}header .nuts{flex-wrap:wrap}header .nut{flex-basis:100%}}
