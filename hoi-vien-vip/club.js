@@ -35,6 +35,33 @@ const vn=d=>d.split('-').reverse().join('/');
 function ended(e){return (e.den||e.tu)<localDay()||Boolean(e.het&&Date.parse(e.het)<Date.now())}
 // Public entries use the website's classifications. Older personal entries
 // can still be filtered without rewriting the encrypted calendar.
+async function openCalendar(key,v){
+ if(v.version!==2)throw Error('version');
+ if(v.empty===true&&!v.data)return null;
+ const source=await read(key,v,'mew:vip:feed:2');
+ if(!Array.isArray(source.suKien)||source.suKien.length!==source.meta.total)throw Error('count');
+ return source;
+}
+function sourceEvent(row,id){
+ const ten=row.tieuDeGoc,tu=row.ngay,dia_diem=row.diaDiem,flags=row.phanLoai.join(' · '),hours=row.gio;
+ const labels=norm(flags+' '+ten);
+ const flagged=/check sau|note tam|can kiem tra/.test(labels);
+ const temporary=row.gioTamGiuCho||/gio tam|giu cho|chua (?:phai |co )?gio chinh thuc|du kien/.test(norm(hours))||
+   (flagged&&/^\s*12[:h]00\s*[-–—]\s*22[:h]00/.test(hours));
+ const partial=/gio ket thuc tam/.test(norm(hours));
+ const gio=temporary?'':partial?(hours.match(/^\d{1,2}:\d\d/)?.[0]||''):hours;
+ let den=row.den||row.ngayKetThuc||row.ngayDen||tu;
+ const next=new Date(Date.parse(tu)+86400000).toISOString().slice(0,10);
+ if(gio.includes('('+vn(next).slice(0,5)+')')&&den===tu)den=next;
+ const pending=flagged||temporary||partial||!gio||!dia_diem;
+ const ticket=/\bcan ve\b/.test(labels),free=!ticket&&/\b(?:free|mien phi)\b/.test(labels);
+ const extra=Object.entries(row).filter(([k])=>!['id','tieuDeGoc','ngay','ngayHienThi','den','ngayKetThuc','ngayDen','gio','gioTamGiuCho','diaDiem','phanLoai','ghiChu'].includes(k))
+  .map(([k,v])=>k+' · '+(typeof v==='string'?v:JSON.stringify(v)));
+ const mo_ta=[row.ngayHienThi,flags,temporary&&hours&&'Giờ tạm hoặc chưa chính thức · '+hours,partial&&'Giờ kết thúc tạm · '+hours,
+   /\bvip\b/.test(labels)&&'VIP đánh dấu sự kiện đông người hoặc ở trung tâm. Ký hiệu này không xác nhận hạng vé.',
+   row.ghiChu,...extra].filter(Boolean).join('\n');
+ return {id,ten,tu,den,gio,dia_diem,pending,mo_ta,synced:true,mien_phi:free,gia:ticket?'Cần vé':'',khu:row.khu||''};
+}
 function isFree(e){
  if(typeof e.mien_phi==='boolean')return e.mien_phi;
  if(!e.own)return false;
@@ -45,7 +72,7 @@ function isFree(e){
  return label.test(title)||/\b(?:vao cua|vao cong|tham du|ve vao cong) mien phi\b/.test(title)||lines.some(l=>label.test(l)||/^(?:(?:vao cua|vao cong|ve vao cong|tham du|tham gia|vao xem)\s+(?:tu do|mien phi|free)\b|free entry\b)/.test(l));
 }
 function isCentral(e){
- if(e.khu||!e.own)return e.khu==='trung-tam';
+ if(e.khu||(!e.own&&!e.synced))return e.khu==='trung-tam';
  const s=norm(e.dia_diem);
  if(/\b(?:quan|q)\.?\s*0?1\b/.test(s))return true;
  if(/\b(?:quan|q)\.?\s*\d+\b|\b(?:thu thiem|an khanh|vung tau|ha noi|da nang)\b/.test(s))return false;
@@ -54,7 +81,7 @@ function isCentral(e){
 function oneDay(e){
  if(!e.tu||e.den&&e.den!==e.tu)return false;
  // Some imported calendars store just a visit day for a longer festival.
- if(e.own&&e.mo_ta){
+ if((e.own||e.synced)&&e.mo_ta){
   const ranges=norm(e.mo_ta).matchAll(/\b(\d{1,2})(?:\/(\d{1,2})(?:\/(20\d{2}))?)?\s*[–—-]\s*(\d{1,2})\/(\d{1,2})\/(20\d{2})\b/g);
   for(const [,a,b,c,x,y,z] of ranges){
    const start=Date.UTC(+(c||z),+(b||y)-1,+a),end=Date.UTC(+z,+y-1,+x),day=Date.parse(e.tu);
@@ -97,7 +124,7 @@ function makeFacets(prefix,anchor,update){
 function filter(data,mode,term,saved){
  const key=norm(term),today=localDay();
  return data.filter(e=>e.trang_thai!=='huy'&&e.tu&&e.ten&&(!key||norm([e.ten,e.dia_diem,e.mo_ta,e.nghe_si?.join?.(' '),e.gio].join(' ')).includes(key))&&
- (mode==='all'||(mode==='today'&&e.tu<=today&&!ended(e))||(mode==='past'&&ended(e))||(mode==='pending'&&e.pending)||(mode==='private'&&e.own)||(mode==='mine'&&saved.includes(e.id))||(mode==='next'&&!ended(e))))
+ (mode==='all'||(mode==='today'&&e.tu<=today&&!ended(e))||(mode==='past'&&ended(e))||(mode==='pending'&&e.pending)||(mode==='official'&&e.synced)||(mode==='private'&&e.own)||(mode==='mine'&&saved.includes(e.id))||(mode==='next'&&!ended(e))))
  .sort((a,b)=>Number(ended(a))-Number(ended(b))||(ended(a)?-1:1)*a.tu.localeCompare(b.tu)||a.ten.localeCompare(b.ten,'vi'));
 }
 let onBatchLink;
@@ -149,9 +176,34 @@ $('login').onsubmit=async ev=>{
 };
 function init(content,key,r,prev,blocked,cur){
  const alive=()=>session===cur;
- let feed=[],limit=9,picked='',editing='',busy=false,fetchNo=0;
+ let official=[],feed=[],limit=9,picked='',editing='',busy=false,fetchNo=0;
  const notice=s=>{if(alive())$('notice').textContent=s};
- const all=()=>[...r.items,...feed];
+ const all=()=>[...official,...r.items,...feed];
+ const syncInfo=el('p','','hint');syncInfo.id='sync-info';syncInfo.setAttribute('role','status');
+ $('fresh').after(syncInfo);
+ $('scope').append(new Option('Lịch đồng bộ','official'));
+ async function syncCalendar(seq){
+  try{
+   const res=await fetch('./lich-meta.json',{cache:'no-store'});
+   if(!res.ok)throw Error();
+   const source=await openCalendar(key,await res.json());
+   if(!alive()||seq!==fetchNo)return;
+   if(!source){syncInfo.textContent='Lịch đồng bộ đang chờ lần cập nhật đầu tiên.';return}
+   const seen=new Map();
+   const rows=await Promise.all(source.suKien.map(async row=>{
+    const tag=JSON.stringify([row.ngay,row.tieuDeGoc]);
+    const num=seen.get(tag)||0;seen.set(tag,num+1);
+    const id=await crypto.subtle.digest('SHA-256',enc.encode(tag+'#'+num));
+    return sourceEvent(row,'official-'+to64(new Uint8Array(id)));
+   }));
+   if(!alive()||seq!==fetchNo)return;
+   official=rows;
+   syncInfo.textContent='Lịch đồng bộ · '+official.length+' mục · Nguồn cập nhật '+source.meta.updatedAt+'. Chọn “Lịch đồng bộ” để xem riêng toàn bộ nguồn.';
+   list();
+  }catch{
+   if(alive()&&seq===fetchNo)syncInfo.textContent='Chưa tải được lịch đồng bộ.'+(official.length?' Vẫn hiển thị bản trước.':'')+' Bấm Cập nhật để thử lại.';
+  }
+ }
  const isPinned=e=>r.pins.includes(e.id);
  const pages={calendar:'Sự kiện VIP',planner:'Kế hoạch',guide:'Sổ tay',ads:'Đo quảng cáo'};
  for(const [id,label] of Object.entries(pages))$('tabs').append(btn(label,()=>page(id)));
@@ -178,18 +230,18 @@ function init(content,key,r,prev,blocked,cur){
  const quick=makeFacets('quick',$('fresh'),()=>{limit=9;list()});
  function list(){
   const data=quick.apply(filter(all(),$('scope').value,$('filter').value,r.pins));
-  $('count').textContent=data.length?data.length+' sự kiện · '+data.filter(e=>e.own).length+' mục nhập tay':'Không có sự kiện phù hợp. Thử đổi bộ lọc hoặc dán sự kiện mới.';
+  $('count').textContent=data.length?data.length+' sự kiện · '+data.filter(e=>e.synced).length+' đồng bộ · '+data.filter(e=>e.own).length+' nhập tay':'Không có sự kiện phù hợp. Thử đổi bộ lọc hoặc dán sự kiện mới.';
   $('list').replaceChildren();
   for(const e of data.slice(0,limit)){
    const card=el('article','','paper event'),top=el('div','','badge'),body=el('details'),tools=el('div','','actions');
-   top.append(el('b',e.pending?'Cần kiểm tra':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy'),el('span',ended(e)?'Đã qua':e.tu<=localDay()?'Đang diễn ra':vn(e.tu)));
+   top.append(el('b',e.synced?(e.pending?'Đồng bộ · Cần kiểm tra':'Lịch đồng bộ'):e.pending?'Cần kiểm tra':e.meta?'Meta AI':e.own?'Nhập tay':'Mèo Siêu Quậy'),el('span',ended(e)?'Đã qua':e.tu<=localDay()?'Đang diễn ra':vn(e.tu)));
    card.append(top,el('h3',e.ten),el('p',[vn(e.tu)+(e.den&&e.den!==e.tu?' – '+vn(e.den):''),e.gio].filter(Boolean).join(' · '),'date'));
    if(e.dia_diem)card.append(el('p',e.dia_diem));
    const labels=facets.filter(([,,test])=>test(e)).map(([,name])=>name);
    if(labels.length)card.append(el('small',labels.join(' · '),'facet-tags'));
    if(!isFree(e)&&e.gia)card.append(el('small',e.gia));
    body.append(el('summary','Xem chi tiết'),el('p',e.mo_ta||'Chưa có mô tả.','notes'));
-   if(!e.own){
+   if(!e.own&&!e.synced){
     for(const [name,u] of e.nguon||[])if(/^https:\/\//i.test(u))body.append(ext(name+' ↗',u),' ');
     if(e.ban_do||e.dia_diem)body.append(ext('Bản đồ ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem)));
    }
@@ -206,7 +258,7 @@ function init(content,key,r,prev,blocked,cur){
   $('more').hidden=data.length<=limit;
  }
  async function load(){
-  const seq=++fetchNo;$('fresh').textContent='Đang lấy lịch từ Mèo Siêu Quậy…';
+  const seq=++fetchNo;syncCalendar(seq);$('fresh').textContent='Đang lấy lịch từ Mèo Siêu Quậy…';
   try{
    const resp=await fetch('/su-kien/su-kien.json',{cache:'no-cache'});if(!resp.ok)throw Error();
    const a=await resp.json();if(!alive()||seq!==fetchNo)return;
