@@ -12,17 +12,18 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=1">
+<link rel="stylesheet" href="./dem.css?v=2">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <script src="./lich.js?v=1" defer></script>
 <script src="./luan.js?v=1" defer></script>
 <script src="./mew.js?v=1" defer></script>
+<script src="./tuoi.js?v=1" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 </head>
 <body>
 <header id="top"><nav class="wrap flex">
 <a class="logo" href="./"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M29 4A19 19 0 1 0 40 26 16 16 0 0 1 29 4Z"/><path d="m31 10 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>Mew Huyền Học</a>
-<a class="menu" href="#lich">Lịch vạn niên</a><a class="menu" href="#xem">Luận giải</a>
+<a class="menu" href="#lich">Lịch vạn niên</a><a href="#nhanh">Xem tuổi</a><a class="menu" href="#xem">Luận giải</a>
 <a href="../mew-ai/">Mew AI</a><a href="../" aria-label="Trang chủ Mèo Siêu Quậy" title="Trang chủ" class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg></a>
 </nav></header>
 <main>
@@ -45,6 +46,30 @@
 <p class="legend">Theo quan niệm dân gian. Giờ Tý kéo dài từ 23h hôm trước đến 1h ngày đang xem.</p>
 </div>
 </div>
+</section>
+<section class="wrap reading" id="nhanh">
+<div class="over">✦ &nbsp; GIA ĐÌNH &amp; CUỘC SỐNG &nbsp; ✦</div>
+<h2>Xem nhanh theo chủ đề</h2>
+<div class="choices" role="group" aria-label="Chọn chủ đề xem tuổi">
+<button data-topic="0" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 4 8 0 12 7 16 0 26 4 21 12Z"/></svg>Tuổi vợ chồng</button>
+<button data-topic="1" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="12" cy="14" r="2.5"/><path d="M2 19v-4q0-5 5-5m10 0q5 0 5 5v4M7 22q0-5 5-5t5 5"/></svg>Bố mẹ và con</button>
+<button data-topic="2" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 3q5 5 0 5M8 12h.3m7.4 0h.3M9 16q3 2 6 0"/></svg>Năm sinh con</button>
+<button data-topic="3" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><path d="m9 4 3 3 3-3-3-2z"/></svg>Năm cưới hỏi</button>
+<button data-topic="4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Tuổi làm nhà</button>
+<button data-topic="5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h18v14H3zM8 7V3h8v4M3 12q9 5 18 0M12 13v4"/></svg>Tuổi hợp tác</button>
+</div>
+<div class="paper quickBox">
+<form id="families" autocomplete="off" novalidate>
+<h3 id="qTitle"></h3><p id="qHint" class="brief"></p>
+<div id="qInputs"></div>
+<button type="button" class="convert link" id="toggleCheck" aria-expanded="false">Sinh đầu năm? Kiểm tra năm âm lịch</button>
+<div id="convertYear" hidden><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="lookup"></label><p id="lookupResult" role="status"></p></div>
+<div class="row flex"><button class="primary" type="submit">Xem kết quả <span>→</span></button><button type="button" class="link" id="quickDemo">Thử năm mẫu</button><button type="button" id="quickClear">Xóa</button></div>
+<p id="qError" role="alert"></p></form>
+<div id="qOut" hidden tabindex="-1"></div>
+<p class="fine">Tra cứu theo quan niệm dân gian. Tuổi không quyết định hạnh phúc, khả năng của trẻ hay thành công trong hợp tác. Năm sinh chỉ được xử lý trên thiết bị này.</p>
+</div>
+<a class="jump" href="#xem">Xem ngày sinh, chỉ tay và khuôn mặt ↓</a>
 </section>
 <section class="wrap reading" id="xem">
 <div class="over">✦ &nbsp; MEW HUYỀN HỌC &nbsp; ✦</div>
@@ -93,7 +118,8 @@
 <p>Ngày hoàng đạo, hắc đạo dựa vào chi của ngày và tháng âm. Tháng nhuận dùng cùng quy tắc với tháng thường. Sáu giờ tốt và sáu giờ xấu dựa vào địa chi ngày. Từ 23h, ô giờ hiện tại dùng giờ Tý của ngày kế tiếp. Cách gọi giữa các ấn phẩm có thể khác nhau.</p>
 <p>Phần tử vi trình bày tuổi, nạp âm và biểu tượng giờ sinh ở mức khái quát. Số chủ đạo cộng các chữ số ngày, tháng, năm sinh dương lịch và rút gọn, giữ 11, 22, 33. Năm cá nhân cộng ngày, tháng sinh với năm dương lịch hiện tại rồi rút gọn còn một chữ số.</p>
 <p>Ảnh chỉ tay dùng ba điểm bạn đánh dấu hoặc dáng đường bạn chọn. Chân dung dùng màu tổng thể của bức ảnh và chủ đề bạn chọn. Lời luận do Mew biên soạn theo biểu tượng, không nhận dạng người hay đánh giá nhân phẩm.</p>
-<p class="sources"><a href="https://www.xemamlich.uhm.vn/calrules.html" target="_blank" rel="noopener noreferrer">Quy tắc âm lịch ↗</a> · <a href="https://hoanghamobile.com/tin-tuc/ngay-hoang-dao-la-gi-cach-xem-ngay-hoang-dao-ra-sao/" target="_blank" rel="noopener noreferrer">Bảng ngày giờ ↗</a> · <a href="https://locmenh.com/tra-cuu/hoa-giap" target="_blank" rel="noopener noreferrer">Bảng nạp âm ↗</a></p>
+<p>Xem nhanh dùng năm âm lịch, đối chiếu ngũ hợp thiên can, lục hợp, cùng nhóm tam hợp, lục xung và hành nạp âm. Tuổi mụ bằng năm xem trừ năm sinh âm lịch rồi cộng một. Theo cách tính ở đây, Kim Lâu ứng với tuổi mụ chia 9 dư 1, 3, 6, 8. Tam Tai dựa trên nhóm địa chi. Kết quả không dùng để quyết định kết hôn, sinh con hay đầu tư.</p>
+<p class="sources"><a href="https://icon40.net/ngu-hanh-12-con-giap/" target="_blank" rel="noopener noreferrer">Quan hệ địa chi ↗</a> · <a href="https://thienluan.vn/cuoi-hoi" target="_blank" rel="noopener noreferrer">Kim Lâu và Tam Tai ↗</a> · <a href="https://www.xemamlich.uhm.vn/calrules.html" target="_blank" rel="noopener noreferrer">Quy tắc âm lịch ↗</a> · <a href="https://hoanghamobile.com/tin-tuc/ngay-hoang-dao-la-gi-cach-xem-ngay-hoang-dao-ra-sao/" target="_blank" rel="noopener noreferrer">Bảng ngày giờ ↗</a> · <a href="https://locmenh.com/tra-cuu/hoa-giap" target="_blank" rel="noopener noreferrer">Bảng nạp âm ↗</a></p>
 </details>
 </section>
 </main>

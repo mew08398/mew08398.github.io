@@ -110,3 +110,45 @@ dialog::backdrop{background:#090c21bb;backdrop-filter:blur(4px)}body:has(dialog[
 @media(max-width:420px){.hourTop{display:block}.toggle{margin-top:9px}.toggle button{flex:1}.dateTools{gap:4px}.can{font-size:11.5px}.hours h2{font-size:20px}.logo svg{width:23px}.home{padding:6px}nav .logo{font-size:18px}.moon{top:20px}.keys{font-size:12px}}
 @media(max-width:360px){.wrap{width:94%}.dateTools{font-size:12px}#present{font-size:11px}.tabs button{font-size:12px}.dates span{font-size:11.5px}.row .primary{width:100%;justify-content:center}#grid{gap:2px}.paper{padding:16px}.reading h2{font-size:29px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#nhanh{padding-bottom:0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.choices button{display:flex;align-items:center;justify-content:flex-start;gap:14px;background:#fff;border:1px solid #dfd9e8;border-radius:15px;min-height:76px;padding:12px 18px;font-size:16px;font-weight:700;text-align:left}
+.choices svg{padding:9px;width:42px;height:42px;stroke:#584a95;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;background:#eee8fc;border-radius:13px}
+.choices button:nth-child(1) svg,.choices button:nth-child(4) svg{color:#9f415b;background:#ffe8e9;stroke:currentColor}
+.choices button:nth-child(2) svg,.choices button:nth-child(5) svg{background:#dff2e8;stroke:#2b705b}
+.choices button[aria-pressed=true]{background:#282442;color:#fff;border-color:#282442}
+.choices button[aria-pressed=true] svg{background:#ffffff16;stroke:var(--gold)}
+.choices button:hover{border-color:var(--purple)}.quickBox{padding:28px 30px}
+#families{scroll-margin:24px}
+#qInputs,.who,.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:20px}
+#qInputs small:not(:empty){display:block;margin-top:6px;font-size:13px;color:var(--purple);font-weight:400}
+.convert{margin:4px 0 10px;text-align:left}
+#convertYear{background:#f7f5fa;padding:14px;border-radius:12px;margin-bottom:18px}#lookup{max-width:235px}#lookupResult{margin-top:8px;font-size:14px}
+#quickClear{font-size:14px;padding:8px;color:var(--sub)}
+#qError:not(:empty){margin-top:14px;color:#ad402b}
+#qOut{border-top:1px solid var(--line);padding-top:24px;margin-top:24px;outline:none;scroll-margin-block:12px}
+#qOut h3{font-size:23px}
+.who>div{background:#f3eef9;padding:13px 16px;border-radius:14px;display:flex;flex-direction:column;font-size:14px}
+.who b{font:600 23px/1.45 var(--serif)}.who small{color:var(--sub)}
+.pairs article{box-shadow:none;border-radius:14px;padding:16px}.pairs article h3{font:700 16px/1.35 'Be Vietnam Pro',sans-serif!important;letter-spacing:0;color:#403679}
+.pairs p{font-size:14px;margin-top:8px}.suggest{font-size:15px;background:#fcf4e4;padding:15px;border-radius:12px;margin-block:14px}
+.jump,.compare button{color:var(--purple);font-weight:700;font-size:14px;display:inline-block;padding:14px 0}
+.compare{display:flex;gap:30px}.compare button{padding:8px 0}
+#xem{padding-top:38px}
+@media(max-width:760px){
+ .choices{grid-template-columns:repeat(2,1fr);gap:8px}
+ .choices button{padding:10px;gap:8px;font-size:14px;min-height:58px}
+ .choices svg{width:32px;height:32px;padding:6px;border-radius:10px}
+ .quickBox{padding:20px}.who,#qInputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .who>div:nth-child(3),#qInputs label:nth-child(3){grid-column:1/-1}
+ .who>div{padding:11px}.who b{font-size:20px}.who span{font-size:13px}
+ .pairs{grid-template-columns:1fr;gap:9px}
+ .quickBox .primary{padding:10px 16px}.quickBox .row{gap:5px 12px}.convert{font-size:13px}
+}
+@media(max-width:460px){
+ nav.flex{gap:9px;font-size:12px}nav .logo{font-size:17px;gap:4px}.logo svg{width:21px}.home svg{width:15px;height:15px}
+ .choices button{font-size:13px;gap:6px;padding:9px 7px;letter-spacing:-.02em}.choices svg{width:28px;height:28px;padding:5px}
+ #nhanh h2{font-size:29px}.quickBox{padding:17px}.quickBox .primary{width:100%;justify-content:center}
+ #qInputs small:not(:empty){font-size:12px}.quickBox .row{justify-content:space-between}
+}
+@media(max-width:365px){.choices button{flex-direction:column;text-align:center}.home{display:none}#nhanh h2{font-size:26px}}
