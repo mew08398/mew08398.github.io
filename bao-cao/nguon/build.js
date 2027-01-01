@@ -6,7 +6,7 @@ const the=(id,t)=>`<section class="the" style="padding-block:20px"><h2>${t}</h2>
 fs.writeFileSync('bao-cao/index.html',require('../../nguon/bao-ve.js').gan(`<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Báo cáo lượt xem - Mèo Siêu Quậy</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
-<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('bc.css')}"></head><body class="bc">
+<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('bc.css')}"><link rel="stylesheet" href="/${h('nguon/mew.css')}"><script src="/${h('nguon/mew.js')}" data-mw-lite defer></script></head><body class="bc">
 <div class="dau"><div class="in"><a class="ten" href="../"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a><a href="../">Về trang chính</a></div></div>
 <main class="in">
 <div class="cong" id="cong"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><h1>Báo cáo lượt xem</h1><p>Nhập mật khẩu để xem số liệu của trang du lịch, sự kiện và xu hướng.</p>
