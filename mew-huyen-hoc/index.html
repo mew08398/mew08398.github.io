@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e1026">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Mew Huyền Học · Lịch vạn niên, tử vi và thần số học</title>
 <meta name="description" content="Tra lịch âm dương Việt Nam, giờ hoàng đạo và hắc đạo. Khám phá Can Chi, nạp âm, thần số học và xem vui qua ảnh chỉ tay hay chân dung.">
 <link rel="canonical" href="https://mew08398.github.io/mew-huyen-hoc/">
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=5">
+<link rel="stylesheet" href="./dem.css?v=6">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <script src="./lich.js?v=1" defer></script>
 <script src="./le.js?v=4" defer></script>
@@ -28,7 +28,7 @@
 <header id="top"><nav class="wrap flex">
 <a class="logo" href="./"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M29 4A19 19 0 1 0 40 26 16 16 0 0 1 29 4Z"/><path d="m31 10 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>Mew Huyền Học</a>
 <a class="menu" href="#lich">Lịch vạn niên</a><a href="#phong-tuc" class="menu">Văn khấn</a><a href="#nhanh">Xem tuổi</a><a class="menu" href="#xem">Luận giải</a>
-<a href="../mew-ai/">Mew AI</a><a href="../" aria-label="Trang chủ Mèo Siêu Quậy" title="Trang chủ" class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg></a>
+<a href="../mew-ai/">Mew AI</a><a class="familyLink" href="/mew-gia-dinh/">Mew Gia Đình</a><a href="../" aria-label="Trang chủ Mèo Siêu Quậy" title="Trang chủ" class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg></a>
 </nav></header>
 <main>
 <noscript>Vui lòng bật JavaScript để xem lịch và luận giải.</noscript>
@@ -173,7 +173,9 @@
 </details>
 </section>
 </main>
-<footer class="wrap flex"><a href="../">← Mèo Siêu Quậy</a><a href="../mew-ai/">Học AI cùng Mèo ↗</a></footer>
+<iframe hidden title="Đếm lượt xem" src="/nguon/luot-xem.html#huyen-hoc" referrerpolicy="no-referrer"></iframe>
+<p class="wrap fine">Trang dùng Google Analytics và cookie để đếm lượt xem. Không gửi ngày sinh hoặc ảnh cho Analytics. <a href="https://policies.google.com/technologies/partner-sites?hl=vi">Tìm hiểu thêm ↗</a></p>
+<footer class="wrap flex"><a href="../"><img class="stampCat" src="/anh/meo-sieu-quay-nho.webp" width="32" height="31" alt=""> Mèo Siêu Quậy</a><a href="/mew-gia-dinh/">Mew Gia Đình</a><a href="../mew-ai/">Học AI cùng Mèo ↗</a></footer>
 <dialog aria-labelledby="monthTitle">
 <div class="bar flex"><h2 id="monthTitle">Chọn ngày</h2><button id="close" aria-label="Đóng lịch tháng">×</button></div>
 <div class="picker flex"><button aria-label="Tháng trước" id="prevM">‹</button><select aria-label="Tháng" id="month"></select><select aria-label="Năm" id="year"></select><button aria-label="Tháng sau" id="nextM">›</button></div>

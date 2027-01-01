@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mew Gia Đình · Hạnh phúc từ những điều nhỏ</title>
+<meta name="description" content="Cùng Mèo Siêu Quậy tập lắng nghe, đồng hành với con theo lứa tuổi, chọn bữa cơm Việt và vận động mỗi ngày. Có thử thách 7 ngày cho cả nhà.">
+<link rel="canonical" href="https://mew08398.github.io/mew-gia-dinh/">
+<meta property="og:title" content="Mew Gia Đình · Hạnh phúc từ những điều nhỏ">
+<meta property="og:image" content="https://mew08398.github.io/mew-gia-dinh/nha.webp">
+<link rel="icon" href="/anh/meo-sieu-quay-nho.webp">
+<link rel="stylesheet" href="./nha.css">
+<link rel="stylesheet" href="/mew-ai/cuon.css">
+<script src="./nha.js" defer></script>
+<script src="/mew-ai/cuon.js" defer></script>
+</head>
+<body id="dau">
+<a href="#noi-dung" class="skip">Đến nội dung</a>
+<header class="wrap">
+<a class="brand" href="/"><img src="/anh/meo-sieu-quay-nho.webp" width="48" height="47" alt=""><span>Mew Gia Đình<small>MÈO SIÊU QUẬY</small></span></a>
+<nav aria-label="Các chuyên trang"><a href="/">Trang chủ</a><a href="/mew-ai/">Mew AI</a><a href="/mew-huyen-hoc/">Mew Huyền Học</a></nav>
+<a class="primary top" href="#bay-ngay">7 ngày bên nhau <span>↓</span></a>
+</header>
+<main id="noi-dung">
+<div class="wrap hero">
+<div><div class="kicker"><i></i> SỔ TAY GIA ĐÌNH</div>
+<h1>Hạnh phúc từ<br><em>những điều nhỏ</em></h1>
+<p>Một câu hỏi đúng lúc, một bữa cơm cùng nấu, một vòng đi bộ sau giờ làm. Hôm nay nhà mình thử điều gì?</p>
+<a class="primary" href="#gan-nhau">Tìm cách trò chuyện <span>↓</span></a></div>
+<picture><source media="(max-width:660px)" srcset="nha-nho.webp"><img src="nha.webp" alt="Cả nhà cùng cuốn gỏi trong bếp, bên cạnh là chú mèo tò mò" width="1248" height="832" fetchpriority="high"></picture>
+</div>
+<nav class="wrap topics" aria-label="Bốn chủ đề gia đình">
+<a href="#gan-nhau"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 5 16C-3 6 10 0 16 10 22 0 35 6 27 16Z"/></svg><span>Vợ chồng<small>Hiểu nhau hơn</small></span></a>
+<a href="#cung-con"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="5"/><circle cx="23" cy="15" r="4"/><path d="M3 27a9 9 0 0 1 18 0m-2-4a6 6 0 0 1 10 4"/></svg><span>Nuôi dạy con<small>Theo lứa tuổi</small></span></a>
+<a href="#bua-com"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14h26q-1 12-13 12T3 14zm8 14h10M10 10q3-2 0-6m6 6q3-2 0-6m6 6q3-2 0-6"/></svg><span>Bữa cơm nhà<small>Thực đơn 7 ngày</small></span></a>
+<a href="#van-dong"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="19" cy="5" r="3"/><path d="m5 16 5-6 7 1 5 5 6-2m-11-3-4 9 7 3-1 6m-6-9-4 6H3"/></svg><span>Vận động<small>Cùng nhau tập</small></span></a>
+</nav>
+<noscript>Hãy bật JavaScript để chọn tình huống, thực đơn và bài tập.</noscript>
+<aside class="wrap talk"><span>Chuyện tối nay</span><p id="question" aria-live="polite">Lúc nào trong ngày hôm nay bạn cảm thấy được quan tâm nhất?</p><button id="shuffle">Đổi câu hỏi ↻</button></aside>
+<div class="wrap">
+<section id="gan-nhau">
+<div class="kicker">01 &nbsp; / &nbsp; VỢ CHỒNG</div><h2>Nói sao để cả hai cùng nghe?</h2>
+<p class="intro">Chọn chuyện đang làm mình bận lòng. Đọc thử câu mở đầu rồi đổi cách xưng hô cho tự nhiên.</p>
+<div class="choices" id="loveNav" role="group" aria-label="Chuyện vợ chồng"></div>
+<div class="paper" id="love" aria-live="polite"></div>
+<details><summary>Nếu mình cảm thấy không an toàn thì sao?</summary><p>Khi có đe dọa, bạo lực hoặc kiểm soát khiến bạn sợ hãi, hãy ưu tiên an toàn cho bạn và trẻ. Không cần đối chất. Tìm nơi an toàn nếu có thể, liên hệ người tin cậy hoặc dịch vụ hỗ trợ tại địa phương. Nếu đang gặp nguy hiểm, hãy gọi dịch vụ khẩn cấp tại nơi bạn ở.</p></details>
+</section>
+<section id="cung-con">
+<div class="kicker">02 &nbsp; / &nbsp; NUÔI DẠY CON</div><h2>Cùng con lớn lên</h2>
+<p class="intro">Chọn nhóm tuổi rồi chọn một tình huống. Lắng nghe điều con đang cần trước khi thống nhất giới hạn.</p>
+<div class="choices" id="ageNav" role="group" aria-label="Nhóm tuổi của con"></div>
+<div id="parent" class="paper"></div>
+<p class="note">Mỗi trẻ có nhịp phát triển riêng. Điều chỉnh lời nói theo khả năng hiểu của con. Tránh quát mắng, đánh hoặc làm con xấu hổ.</p>
+</section>
+<section id="bua-com">
+<div class="kicker">03 &nbsp; / &nbsp; ĂN UỐNG</div><h2>Tối nay nhà mình ăn gì?</h2>
+<p class="intro">Bảy bữa tối kiểu Việt cho cả nhà. Chọn ngày để xem món, thứ tự nấu và danh sách đi chợ.</p>
+<div id="dayNav" class="choices" role="group" aria-label="Thực đơn theo ngày"></div>
+<div class="paper" id="meal" aria-live="polite"></div>
+<details><summary>Ăn đa dạng và an toàn theo độ tuổi</summary>
+<p>Luân phiên cá, trứng, thịt và các loại đậu. Thêm rau vào bữa chính, ưu tiên trái cây nguyên miếng phù hợp với tuổi, ngũ cốc nguyên hạt và nước lọc. Nêm nhạt, hạn chế đồ uống nhiều đường.</p>
+<p>WHO gợi ý tổng rau và trái cây tối thiểu mỗi ngày khoảng 250 g ở trẻ 2–5 tuổi, 350 g ở trẻ 6–9 tuổi và 400 g từ 10 tuổi. Đây là tổng cả ngày, không phải lượng cần ăn trong một bữa.</p>
+<p>Rửa tay, dùng nước sạch, tách thực phẩm sống và chín, nấu chín kỹ và bảo quản đúng nhiệt độ. Với trẻ nhỏ, bỏ xương, chọn độ mềm và cắt nhỏ phù hợp, cho trẻ ngồi thẳng và luôn có người lớn quan sát khi ăn.</p>
+</details>
+<p class="note">Thực đơn gợi ý cho gia đình, không dành cho trẻ ăn dặm. Thay món nếu có dị ứng. Người cần chế độ ăn điều trị nên hỏi chuyên gia dinh dưỡng hoặc bác sĩ.</p>
+</section>
+<section id="van-dong">
+<div class="kicker">04 &nbsp; / &nbsp; VẬN ĐỘNG</div><h2>Nhà mình cùng tập</h2>
+<p class="intro">Chọn nhóm tuổi để xem mục tiêu chung và một buổi tập mẫu. Có thể chia nhỏ thời gian trong ngày.</p>
+<div id="moveNav" class="choices" role="group" aria-label="Nhóm tuổi tập luyện"></div>
+<div class="paper" id="move" aria-live="polite"></div>
+<p class="note">Bắt đầu nhẹ và tăng dần theo khả năng. Chọn mặt sàn an toàn, giám sát trẻ khi chơi. Dừng nếu thấy đau hoặc chóng mặt. Người đang điều trị hay hạn chế vận động nên hỏi bác sĩ về bài tập phù hợp.</p>
+</section>
+</div>
+<section id="bay-ngay"><div class="wrap week">
+<div><div class="kicker">THỬ THÁCH GIA ĐÌNH</div><h2>7 ngày bên nhau</h2>
+<p>Mỗi ngày chọn một việc vừa sức. Cả nhà có thể làm theo thứ tự mình thích.</p>
+<div class="meter"><progress id="progress" value="0" max="7" aria-label="Tiến độ thử thách"></progress><strong id="count" role="status"></strong></div>
+<p class="footnote" id="saveInfo">Dấu tích chỉ lưu trên trình duyệt này.</p><button id="restart">Đặt lại thử thách</button>
+</div><div id="tasks"></div></div></section>
+<section class="wrap references">
+<h2>Nguồn tham khảo</h2>
+<p>Phần kiến thức dựa trên tài liệu dưới đây. Mew biên soạn các câu thoại, thực đơn và buổi tập mẫu để gia đình dễ thực hành.</p>
+<div class="refs">
+<a href="https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/">NHS · Giữ gìn các mối quan hệ ↗</a>
+<a href="https://www.unicef.org/parenting/child-care/how-discipline-your-child-smart-and-healthy-way">UNICEF · Kỷ luật tích cực ↗</a>
+<a href="https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen">UNICEF · Trò chuyện với con tuổi teen ↗</a>
+<a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO · Dinh dưỡng lành mạnh ↗</a>
+<a href="https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food">WHO · An toàn thực phẩm ↗</a>
+<a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html">CDC · Phòng hóc nghẹn ở trẻ ↗</a>
+<a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity">WHO · Vận động theo nhóm tuổi ↗</a>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="/">← Mèo Siêu Quậy</a> · <a href="/mew-ai/">Mew AI</a> · <a href="/mew-huyen-hoc/">Mew Huyền Học</a>
+<p>Miễn phí, không cần đăng nhập. Trang dùng Google Analytics và cookie để đếm lượt xem. Không gửi lựa chọn tình huống hoặc dấu tích cá nhân. <a href="https://policies.google.com/technologies/partner-sites?hl=vi">Tìm hiểu thêm</a></p></footer>
+<iframe title="Đếm lượt xem" src="/nguon/luot-xem.html#gia-dinh" referrerpolicy="no-referrer" hidden></iframe>
+</body></html>

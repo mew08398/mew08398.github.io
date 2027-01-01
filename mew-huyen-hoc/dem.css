@@ -254,3 +254,9 @@ dialog::backdrop{background:#090c21bb;backdrop-filter:blur(4px)}body:has(dialog[
  .finder .row{gap:12px;font-size:14px}.finder .primary{padding-inline:13px}
  .finderIntro{font-size:14px}.findGrid label{font-size:13px}
 }
+.stampCat{vertical-align:middle}
+nav .familyLink{border-radius:28px;padding:8px 13px;background:#d9f2e6;color:#224e47;font-weight:700}
+nav a.familyLink:hover{color:#125c54;background:white}
+footer.flex{flex-wrap:wrap}
+@media(min-width:1001px) and (max-width:1170px){nav.flex{gap:13px;font-size:13px}}
+@media(max-width:600px){header nav.flex{height:auto;min-height:70px;flex-wrap:wrap;justify-content:center;padding:12px 0;gap:6px 17px}nav.flex .logo{width:100%;justify-content:center;font-size:21px}nav .familyLink{padding:6px 10px}nav.flex .home{display:inline-flex}}
