@@ -12,7 +12,7 @@
 <meta property="og:title" content="Mew Huyền Học · Lịch vạn niên và ngày sinh">
 <meta property="og:image" content="https://mew08398.github.io/mew-huyen-hoc/trang.webp">
 <link rel="icon" href="../mew-ai/assets/mew.webp">
-<link rel="stylesheet" href="./dem.css?v=029a4ee9">
+<link rel="stylesheet" href="./dem.css?v=064d9c32">
 <link rel="stylesheet" href="../mew-ai/cuon.css">
 <link rel="stylesheet" href="./ban.css?v=e1e8748a">
 <script src="./lich.js?v=1" defer></script>
@@ -22,7 +22,7 @@
 <script src="./ban.js?v=2f1afcdf" defer></script>
 <script src="./luan.js?v=f763fe25" defer></script>
 
-<script src="./mew.js?v=83f9dfb2" defer></script>
+<script src="./mew.js?v=27df8967" defer></script>
 <script src="./tuoi.js?v=87b276cd" defer></script>
 <script src="../mew-ai/cuon.js" defer></script>
 <link rel="stylesheet" href="/nguon/mew.css?v=1b9db3b1"><script src="/nguon/mew.js?v=444887af" defer></script>
@@ -65,10 +65,11 @@
 </div>
 <p id="ageError" role="status"></p>
 <details id="ageSettings">
- <summary>Nhập đầy đủ ngày và giờ sinh</summary>
+ <summary>Ngày, giờ sinh và giới tính</summary>
  <div class="ageFields">
   <label>Ngày sinh dương lịch<input type="date" min="1900-01-01" id="ageDate" autocomplete="off"></label>
   <label>Giờ sinh tại Việt Nam<input type="time" step="60" id="ageTime" autocomplete="off"></label>
+  <label>Giới tính để an hạn<select id="ageSex" autocomplete="off"><option value="">Chưa chọn</option><option value="m" selected>Nam</option><option value="f">Nữ</option></select></label>
  </div>
  <p id="ageDateInfo" role="status"></p>
  <div class="ageActions"><button type="button" class="secondary" id="resetAge">Dùng mẫu</button>
@@ -96,7 +97,7 @@
 </div>
 <div id="goi-y-ngay" role="region" aria-labelledby="dailyHeading">
  <div class="dayHeader">
-  <h3 id="dailyHeading">Gợi ý hành động mỗi ngày</h3>
+  <h3 id="dailyHeading">Tử vi mỗi ngày</h3>
   <button type="button" id="dayNow">Hôm nay</button>
  </div>
  <div class="dayPicker">
@@ -106,10 +107,21 @@
  </div>
  <p id="dayLabel" role="status"></p>
  <p id="dayBasis"></p>
+ <div class="dayReading">
+  <h4 id="dayTitle"></h4>
+  <p id="dayInterpret"></p>
+  <p><b>Tăng cát</b> <span id="dayBoost"></span></p>
+  <p><b>Hóa giải</b> <span id="dayEase"></span></p>
+  <p id="dayPathHint" hidden>Để xem cung lưu nhật, hãy chọn đủ ngày, giờ sinh và giới tính.</p>
+  <details><summary>Vì sao Mew gợi ý như vậy?</summary>
+   <p id="dayPath"></p><p id="dayRules"></p>
+  </details>
+ </div>
  <div id="dayActions"></div>
+ <p class="dayNote">Xem vui theo quan niệm dân gian. Hãy dựa vào thực tế khi quyết định về sức khỏe và tiền bạc.</p>
  <div class="dayFoot">
   <span id="dayProgress" role="status"></span>
-  <button type="button" class="link" id="dayProfile">Đổi ngày, giờ sinh ↑</button>
+  <button type="button" class="link" id="dayProfile">Đổi thông tin sinh ↑</button>
  </div>
 </div>
 <div class="yearPanel">
@@ -122,7 +134,9 @@
  <summary>Cách tính tuổi, điểm và gợi ý theo ngày</summary>
  <p>Tuổi mụ bằng năm âm lịch đang xem trừ năm sinh âm lịch, cộng 1. Chọn “Từ 0 tuổi” để đếm số năm âm lịch đã qua kể từ năm sinh. Cả hai cách đều tăng một tuổi vào Tết Nguyên đán. Tên năm, nạp âm và tháng nhuận dựa trên lịch âm Việt Nam theo UTC+7. Lịch tương lai chỉ là ước tính.</p>
  <p>Mew tạo bốn đường điểm minh họa theo chu kỳ, mỗi đường có nhịp riêng. Năm sinh xác định điểm bắt đầu, tuổi xác định vị trí trên từng đường. Các điểm này không phải phép tính Tử Vi hay dự báo tuổi thọ.</p>
- <p>Mỗi ngày, Mew luân phiên chọn một việc cho mỗi chủ đề dựa trên ngày xem, ngày sinh và khung giờ sinh theo 12 địa chi. Nếu chỉ nhập năm, gợi ý sẽ dùng năm sinh. Các việc đã đánh dấu chỉ được giữ trong lần mở trang này.</p>
+ <p><b>Tử vi ngày.</b> Mew đối chiếu Can Chi của ngày xem với năm sinh âm lịch. Khi có đủ ngày, giờ sinh và giới tính, Mew lấy tiểu hạn trên lá số, đếm ngược đến tháng sinh rồi đếm thuận từ giờ Tý đến giờ sinh để tìm tháng Giêng. Từ đó đếm thuận tới tháng xem, lấy mùng một tại cung ấy rồi tiến mỗi ngày một cung. Đây là cách A trong <a href="https://xemtuong.net/tuvidauso/index.php?id=4" target="_blank" rel="noopener noreferrer">phần lưu nguyệt hạn ↗</a>.</p>
+ <p>Tháng sinh nhuận giữ số tháng như trên lá số. Với <a href="https://phongthuythanhhoa.vn/vi/cach-tinh-han-nam-han-thang-han-ngay-han-gio/" target="_blank" rel="noopener noreferrer">tháng nhuận đang xem ↗</a>, ngày 1–15 đếm tiếp tháng thường, từ ngày 16 khởi lại tại cung tháng kế. Mew đọc chính tinh tại cung lưu nhật, nếu trống thì tham khảo cung đối diện. Khi có hai chính tinh, Mew dùng sao đầu để gợi điểm mạnh và sao sau để nhắc cách ứng xử.</p>
+ <p><b>Cách chọn việc.</b> Mew quy các cung về bốn chủ đề để gợi ý việc làm. Cung trùng hoặc cùng tam hợp với cung lưu nhật gợi việc phát huy, cung đối diện nhắc kiểm tra lại. Các trường hợp khác xét <a href="https://lichchuan.com/kien-thuc/tam-hop-luc-hop-luc-xung/" target="_blank" rel="noopener noreferrer">địa chi ↗</a> rồi thiên can của ngày và tuổi. Nếu cả hai bình hòa, Mew tham khảo ngày hoàng đạo hoặc hắc đạo. Cách chọn việc do Mew biên soạn. Với người lớn, việc trọng tâm bám theo chính tinh của cung lưu nhật. Với trẻ nhỏ, lời nhắc dành cho người chăm sóc. Hóa giải ở đây là điều chỉnh hành động để giảm rủi ro. Các ô đã đánh dấu chỉ giữ trong lần mở trang này.</p>
  <p>Lời luận gợi mở từ biểu tượng nạp âm của năm. Các lời nhắc do Mew biên soạn, luân phiên theo tuổi và con giáp của năm xem. Với trẻ nhỏ, gợi ý dành cho gia đình. Ngày sinh chỉ xử lý trên thiết bị.</p>
 </details>
 </section>

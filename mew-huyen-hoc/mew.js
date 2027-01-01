@@ -183,15 +183,15 @@ function showBirth(viewYear){
  result(Mew.birth(s,$('bornAt').value,now().iso));
  BanSo.mount($('out'),s,$('bornAt').value,$('tvSex').value,viewYear);
 }
-function openBirth(iso,time,year,sample){
+function openBirth(iso,time,year,sex){
  choose('birth');
  const [y,m,d]=iso.split('-');
  $('dd').value=d;$('mm').value=m;$('yyyy').value=y;
  $('bornAt').value=hourIndexAt(time);
- $('tvSex').value=sample?'m':'';
+ $('tvSex').value=sex;
  showBirth(year);
 }
-$('example').onclick=()=>openBirth(sampleBirth.date,sampleBirth.time,undefined,true);
+$('example').onclick=()=>openBirth(sampleBirth.date,sampleBirth.time,undefined,'m');
 $('snap').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();
 $('clearImg').onclick=resetPhoto;
 function palette(){
@@ -295,70 +295,101 @@ const monthlyNotes=[
   'Luân phiên trò chuyện, đọc sách hoặc hát cho bé nghe.'
  ]
 ];
-// Các nhóm theo thứ tự cột. Độ dài khác nhau để thay đổi cách kết hợp mỗi ngày.
+// Mỗi chủ đề có hai nhóm việc riêng, lần lượt là phát huy và hóa giải.
 const dayIdeas=[
  [
-  'Chọn một khoảng nghỉ hôm nay để ra ngoài đi dạo theo nhịp bạn thấy thoải mái.',
-  'Đặt điện thoại xuống trong bữa ăn tiếp theo và để ý hương vị từng món.',
-  'Khi xong việc đang làm, rời màn hình vài phút và nhìn ra xa.',
-  'Ghi lại lúc bạn thấy tỉnh táo nhất hôm nay để dành khung giờ đó cho việc cần tập trung.',
-  'Dành mười phút cuối ngày cho một việc thư giãn mà bạn thích.',
-  'Chọn một bài nhạc yêu thích và vận động nhẹ theo khả năng của bạn.',
-  'Để sẵn một cốc nước trên bàn trước khi bắt đầu công việc.',
-  'Hẹn một người bạn cùng đi dạo hoặc trò chuyện ngoài trời.',
-  'Chọn giờ kết thúc công việc tối nay và đặt một lời nhắc trên điện thoại.',
-  'Dọn bớt đồ trên bàn để có chỗ ngồi và thay đổi tư thế thoải mái.',
-  'Dành một khoảng trống giữa hai cuộc hẹn để nghỉ và không phải vội vàng.',
-  'Nghĩ sẵn một bữa ăn bạn thích và chuẩn bị nguyên liệu cho ngày mai.',
-  'Tắt thông báo của một ứng dụng hay làm gián đoạn giờ nghỉ.'
- ],[
-  'Mở lịch sử giao dịch và ghi lại ba khoản chi gần nhất.',
-  'Kiểm tra ngày gia hạn của một ứng dụng trả phí bạn ít sử dụng.',
-  'Ghi tổng giá, gồm cả phí giao hàng, của một món đang định mua.',
-  'Chọn một hóa đơn sắp đến hạn và đặt lời nhắc trước ngày thanh toán.',
-  'Xem lại một khoản chi định kỳ và ghi điều bạn nhận được từ khoản đó.',
-  'Kiểm tra một hóa đơn mua sắm gần đây xem số lượng và giá có đúng không.',
-  'Viết ra một mục tiêu tiết kiệm nhỏ và số tiền còn thiếu.',
-  'So sánh hai phương án di chuyển cho chuyến đi tới, tính cả thời gian và chi phí.',
-  'Chọn một món trong giỏ hàng và tự hỏi bạn sẽ dùng nó vào lúc nào.',
-  'Ghi chi phí ăn uống hôm nay để cuối tuần đối chiếu với dự tính ban đầu.',
-  'Lưu lại ảnh hóa đơn và thời hạn bảo hành của một món đồ mới mua.',
-  'Tìm một khoản phát sinh gần đây và thêm nó vào bảng chi tiêu tháng.',
-  'Trước cuộc hẹn sắp tới, dự tính khoản chi mà bạn thấy thoải mái.',
-  'Xem lại lần mua gần nhất khiến bạn hài lòng và ghi lý do món đó đáng tiền.'
- ],[
-  'Nhắn cho người bạn quý một lời cảm ơn về việc cụ thể họ từng làm.',
-  'Hỏi thăm một người lâu rồi bạn chưa gặp bằng một kỷ niệm cả hai cùng nhớ.',
-  'Mời người bạn muốn gặp đi cà phê, gợi ý một khung giờ và để họ chọn.',
-  'Khi ai đó kể chuyện khó, hỏi xem họ muốn được lắng nghe hay cùng tìm giải pháp.',
-  'Gửi một lời khen chân thành về nỗ lực mà bạn nhận thấy ở người khác.',
-  'Nhớ lại một sở thích của người bạn quý và hỏi gần đây họ còn theo đuổi không.',
-  'Nói rõ một điều bạn mong đợi trong lần gặp tới bằng một câu ngắn.',
-  'Nếu có hiểu lầm, hỏi lại điều người kia muốn nói trước khi phản hồi.',
-  'Chia sẻ một bức ảnh hoặc câu chuyện vui khiến bạn nhớ đến ai đó.',
-  'Trong cuộc trò chuyện tiếp theo, để người kia kể hết rồi mới chia sẻ chuyện của mình.',
-  'Hỏi một người bạn đang bận xem có việc nhỏ nào bạn có thể giúp.',
-  'Dành một lúc viết ra điều khiến bạn thấy được tôn trọng trong một mối quan hệ.',
-  'Gửi một lời chúc cho người đang chuẩn bị làm việc quan trọng.',
-  'Nếu cần từ chối một lời mời, trả lời sớm và nói rõ khi nào bạn có thể gặp.',
-  'Chọn một cuộc hẹn đã hứa và chủ động xác nhận lại với người kia.'
- ],[
-  'Hỏi một người thân hôm nay có việc gì khiến họ vui nhất.',
-  'Chủ động nhận một việc nhà thường do người khác làm.',
-  'Gửi một tấm ảnh cũ vào nhóm gia đình và hỏi mọi người còn nhớ dịp đó không.',
-  'Hẹn một cuộc gọi ngắn với người thân đang ở xa.',
-  'Cùng cả nhà thống nhất một món cho bữa ăn kế tiếp.',
-  'Hỏi người lớn trong nhà về một kỷ niệm thời thơ ấu của họ.',
-  'Chọn một góc sinh hoạt chung và dành ít phút sắp xếp lại.',
-  'Rà lịch tuần tới với người thân để tránh trùng giờ đón đưa hoặc thăm hỏi.',
-  'Nhắn cảm ơn người vẫn âm thầm lo một việc thường ngày trong nhà.',
-  'Dành ít phút trò chuyện với người thân và để điện thoại sang một bên.',
-  'Hỏi cả nhà xem ai cần được san sẻ việc gì vào cuối tuần.',
-  'Lưu lại một công thức món ăn hoặc một câu chuyện riêng của gia đình.',
-  'Chọn một dịp sắp tới của gia đình và đặt lời nhắc để chuẩn bị từ sớm.',
-  'Cùng người thân chọn một hoạt động có thể làm tại nhà tối nay.',
-  'Kiểm tra một vật dụng chung xem có cần sửa hoặc thay mới không.',
-  'Kể cho gia đình nghe một chuyện thú vị bạn vừa học được.'
+  [
+   "Chọn một khoảng nghỉ hôm nay để ra ngoài đi dạo theo nhịp bạn thấy thoải mái.",
+   "Đặt điện thoại xuống trong bữa ăn tiếp theo và để ý hương vị từng món.",
+   "Ghi lại lúc bạn thấy tỉnh táo nhất hôm nay để dành khung giờ đó cho việc cần tập trung.",
+   "Dành mười phút cuối ngày cho một việc thư giãn mà bạn thích.",
+   "Chọn một bài nhạc yêu thích và vận động nhẹ theo khả năng của bạn.",
+   "Hẹn một người bạn cùng đi dạo hoặc trò chuyện ngoài trời.",
+   "Nghĩ sẵn một bữa ăn bạn thích và chuẩn bị nguyên liệu cho ngày mai."
+  ],
+  [
+   "Khi xong việc đang làm, rời màn hình vài phút và nhìn ra xa.",
+   "Để sẵn một cốc nước trên bàn trước khi bắt đầu công việc.",
+   "Chọn giờ kết thúc công việc tối nay và đặt một lời nhắc trên điện thoại.",
+   "Dọn bớt đồ trên bàn để có chỗ ngồi và thay đổi tư thế thoải mái.",
+   "Dành một khoảng trống giữa hai cuộc hẹn để nghỉ và không phải vội vàng.",
+   "Tắt thông báo của một ứng dụng hay làm gián đoạn giờ nghỉ.",
+   "Nếu lịch hôm nay đã kín, chọn một việc có thể lùi để giữ được giờ nghỉ."
+  ]
+ ],
+ [
+  [
+   "Mở lịch sử giao dịch và ghi lại ba khoản chi gần nhất.",
+   "Xem lại một khoản chi định kỳ và ghi điều bạn nhận được từ khoản đó.",
+   "Viết ra một mục tiêu tiết kiệm nhỏ và số tiền còn thiếu.",
+   "So sánh hai phương án di chuyển cho chuyến đi tới, tính cả thời gian và chi phí.",
+   "Ghi chi phí ăn uống hôm nay để cuối tuần đối chiếu với dự tính ban đầu.",
+   "Tìm một khoản phát sinh gần đây và thêm nó vào bảng chi tiêu tháng.",
+   "Trước cuộc hẹn sắp tới, dự tính khoản chi mà bạn thấy thoải mái.",
+   "Xem lại lần mua gần nhất khiến bạn hài lòng và ghi lý do món đó đáng tiền."
+  ],
+  [
+   "Kiểm tra ngày gia hạn của một ứng dụng trả phí bạn ít sử dụng.",
+   "Ghi tổng giá, gồm cả phí giao hàng, của một món đang định mua.",
+   "Chọn một hóa đơn sắp đến hạn và đặt lời nhắc trước ngày thanh toán.",
+   "Kiểm tra một hóa đơn mua sắm gần đây xem số lượng và giá có đúng không.",
+   "Chọn một món trong giỏ hàng và tự hỏi bạn sẽ dùng nó vào lúc nào.",
+   "Lưu lại ảnh hóa đơn và thời hạn bảo hành của một món đồ mới mua.",
+   "Nếu nhận đề nghị chuyển tiền gấp, gọi lại qua số quen để xác nhận người nhờ.",
+   "Rà lại giỏ hàng và bỏ những món thêm vào chỉ để đủ điều kiện giảm giá."
+  ]
+ ],
+ [
+  [
+   "Nhắn cho người bạn quý một lời cảm ơn về việc cụ thể họ từng làm.",
+   "Hỏi thăm một người lâu rồi bạn chưa gặp bằng một kỷ niệm cả hai cùng nhớ.",
+   "Mời người bạn muốn gặp đi cà phê, gợi ý một khung giờ và để họ chọn.",
+   "Gửi một lời khen chân thành về nỗ lực mà bạn nhận thấy ở người khác.",
+   "Nhớ lại một sở thích của người bạn quý và hỏi gần đây họ còn theo đuổi không.",
+   "Nói rõ một điều bạn mong đợi trong lần gặp tới bằng một câu ngắn.",
+   "Chia sẻ một bức ảnh hoặc câu chuyện vui khiến bạn nhớ đến ai đó.",
+   "Hỏi một người bạn đang bận xem có việc nhỏ nào bạn có thể giúp.",
+   "Gửi một lời chúc cho người đang chuẩn bị làm việc quan trọng."
+  ],
+  [
+   "Khi ai đó kể chuyện khó, hỏi xem họ muốn được lắng nghe hay cùng tìm giải pháp.",
+   "Nếu có hiểu lầm, hỏi lại điều người kia muốn nói trước khi phản hồi.",
+   "Trong cuộc trò chuyện tiếp theo, để người kia kể hết rồi mới chia sẻ chuyện của mình.",
+   "Dành một lúc viết ra điều khiến bạn thấy được tôn trọng trong một mối quan hệ.",
+   "Nếu cần từ chối một lời mời, trả lời sớm và nói rõ khi nào bạn có thể gặp.",
+   "Chọn một cuộc hẹn đã hứa và chủ động xác nhận lại với người kia.",
+   "Nếu đang giận, viết nháp tin nhắn rồi đọc lại khi bình tĩnh.",
+   "Khi chờ hồi âm, cho người kia thời gian trả lời trước khi nhắn thêm.",
+   "Thay một lời trách bằng câu nói rõ mình cần gì và hỏi người kia có thể giúp không."
+  ]
+ ],
+ [
+  [
+   "Hỏi một người thân hôm nay có việc gì khiến họ vui nhất.",
+   "Chủ động nhận một việc nhà thường do người khác làm.",
+   "Gửi một tấm ảnh cũ vào nhóm gia đình và hỏi mọi người còn nhớ dịp đó không.",
+   "Hẹn một cuộc gọi ngắn với người thân đang ở xa.",
+   "Cùng cả nhà thống nhất một món cho bữa ăn kế tiếp.",
+   "Hỏi người lớn trong nhà về một kỷ niệm thời thơ ấu của họ.",
+   "Nhắn cảm ơn người vẫn âm thầm lo một việc thường ngày trong nhà.",
+   "Lưu lại một công thức món ăn hoặc một câu chuyện riêng của gia đình.",
+   "Cùng người thân chọn một hoạt động có thể làm tại nhà tối nay.",
+   "Kể cho gia đình nghe một chuyện thú vị bạn vừa học được.",
+   "Rủ cả nhà dành một buổi tối cho hoạt động mà người ít được chọn nhất yêu thích."
+  ],
+  [
+   "Chọn một góc sinh hoạt chung và dành ít phút sắp xếp lại.",
+   "Rà lịch tuần tới với người thân để tránh trùng giờ đón đưa hoặc thăm hỏi.",
+   "Dành ít phút trò chuyện với người thân và để điện thoại sang một bên.",
+   "Hỏi cả nhà xem ai cần được san sẻ việc gì vào cuối tuần.",
+   "Chọn một dịp sắp tới của gia đình và đặt lời nhắc để chuẩn bị từ sớm.",
+   "Kiểm tra một vật dụng chung xem có cần sửa hoặc thay mới không.",
+   "Khi hai người cùng bận, thống nhất việc nào cần làm ngay và việc nào để sau.",
+   "Trước khi hứa thay người thân, hỏi xem họ có muốn nhận lời không.",
+   "Nếu có việc chưa ai nhận, ghi rõ ai làm và lúc nào cả nhà cùng xem lại.",
+   "Nếu lời góp ý khiến người nhà chạnh lòng, hỏi xem họ đã nghe câu đó thế nào.",
+   "Nhắn lại giờ và địa điểm gặp mặt trong nhóm nhà để tránh người đến sớm, người đến muộn."
+  ]
  ]
 ];
 const dayIcons=[
@@ -367,21 +398,153 @@ const dayIcons=[
  'M12 21 4 13C-2 7 6 0 12 7 18 0 26 7 20 13Z',
  'M3 10 12 3l9 7v11h-6v-7H9v7H3Z'
 ];
-function ideasForDay(iso,birth,year,hour){
- const days=s=>Date.parse(s+'T00:00:00Z')/86400000;
- const age=get(iso).year-year;
- const birthDay=birth?days(birth):days(year+'-01-01');
- const slot=hour===''?12:+hour;
- const day=days(iso);
- return dayIdeas.map((bank,i)=>{
-  const num=day+birthDay*[1,3,7,5][i]+slot*[2,3,4,5][i];
-  const pick=n=>((num%n)+n)%n;
+// Cùng quy ước can và chi với phần so tuổi. Chỉ coi là cùng nhóm tam hợp khi có hai chi.
+function compareDay(name,dayName){
+ const [a,x]=name.split(' '),[b,y]=dayName.split(' ');
+ const left=chi.indexOf(x),right=chi.indexOf(y),gap=Math.abs(left-right),sum=(left+right)%12;
+ const type=gap===0?0:sum===1?1:gap%4===0?2:gap===6?3:sum===7?4:5;
+ const branches=['trùng chi với','lục hợp với','cùng nhóm tam hợp với','lục xung với','lục hại với','bình hòa với'];
+ const stems='Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý'.split(' ');
+ const elements=['Mộc','Hỏa','Thổ','Kim','Thủy'];
+ const p=stems.indexOf(a),q=stems.indexOf(b),pair=Math.abs(p-q)===5;
+ const r=Dao.relation(elements[Math.floor(p/2)],elements[Math.floor(q/2)]);
+ const can=pair?'Hai can '+a+' và '+b+' thuộc cặp ngũ hợp':p===q?'Hai bên cùng can '+a:'Xét hai can '+a+' và '+b+', '+r.text;
+ return {text:'Ngày '+y+' '+branches[type]+' tuổi '+x+'. '+can+'.',
+  branch:[0,1,1,-1,-1,0][type],stem:pair?1:[0,1,-1,-1,1][r.d]};
+}
+const wrapChi=i=>(i%12+12)%12;
+// Lưu nguyệt cách A. Tiểu hạn lấy trực tiếp từ cùng lá số dùng ở bảng 12 cung.
+function transit(chart,l,iso){
+ const jan=chart.small-(chart.l.month-1)+chart.h;
+ let month=jan+l.month-1,step=l.day-1;
+ if(l.leap){
+  if(l.day<16)step+=get(move(iso,-l.day)).day;
+  else{month++;step=l.day-16}
+ }
+ const cell=chart.cells[wrapChi(month+step)];
+ const opposite=chart.cells[wrapChi(cell.k+6)];
+ const stars=cell.main.length?cell.main:opposite.main;
+ return {cell,stars,borrow:!cell.main.length,month:wrapChi(month),opposite};
+}
+// Hai lời gợi ý đi cùng biểu tượng chính tinh trong TuVi.stars, theo thứ tự của lá số.
+const starPractice=[
+ ['Đứng ra chốt một việc đang chờ người điều phối.','Tránh ôm hết việc. Giao một phần rõ ràng và hẹn lúc cùng xem lại.'],
+ ['Chuẩn bị hai cách xử lý cho việc còn vướng.','Nếu cứ đổi ý, chốt hai tiêu chí rồi chọn một bước có thể thử ngay.'],
+ ['Nói rõ điều bạn muốn cùng mọi người hoàn thành.','Trước khi nhận giúp ai, dành riêng một khoảng nghỉ cho mình.'],
+ ['Đặt một mốc cụ thể để biết hôm nay đã tiến được bao xa.','Khi xem kết quả, nhớ ghi nhận cả công sức của người cùng làm.'],
+ ['Mở đầu chuyện khó bằng một điều bạn thật lòng trân trọng.','Để tránh ấm ức, nói nhẹ nhàng một điều bạn muốn thay đổi.'],
+ ['Nói rõ giới hạn của mình trước khi nhận lời.','Nếu đôi bên quá cứng nhắc, giữ mục tiêu chung và thử đổi cách làm.'],
+ ['Kiểm lại thứ mình đã có trước khi tìm thêm nguồn lực.','Khi thói quen cũ gây bất tiện, thử một thay đổi nhỏ trong hôm nay.'],
+ ['Để ý người đang cần được hỏi thăm và dành thời gian lắng nghe.','Khi thấy mình đang đoán ý, hỏi một câu nhẹ nhàng để kiểm chứng.'],
+ ['Kết nối hai người có chung sở thích nếu cả hai cùng muốn.','Hoàn tất một việc còn dang dở trước khi nhận lời hẹn mới.'],
+ ['Dùng một câu hỏi để làm rõ điều cả hai còn hiểu khác nhau.','Khi sắp tranh hơn thua, nhắc lại điều đã đồng ý rồi mới nói điều còn vướng.'],
+ ['Chia phần việc theo khả năng và thời gian của từng người.','Nếu bị kẹt ở giữa, mời hai bên trao đổi trực tiếp thay vì nhắn hộ.'],
+ ['Chia sẻ một kinh nghiệm có thể giúp người khác đỡ mất công.','Trước khi góp ý, hỏi người kia muốn nghe giải pháp hay chỉ cần được lắng nghe.'],
+ ['Quyết dứt khoát một việc nhỏ đã có đủ thông tin.','Nếu bị giục, kiểm tra điều khó sửa nhất trước khi trả lời.'],
+ ['Thử bỏ một bước thừa trong công việc hằng ngày.','Để tránh xáo trộn, giữ phần đang chạy tốt và chỉ thử đổi một việc.']
+];
+// Việc trọng tâm áp dụng trực tiếp cách ứng xử của sao. Mỗi cặp gồm phát huy và hóa giải.
+const practiceByTopic=[
+ [ // Thu xếp
+  ['Chọn một quãng nghỉ trong lịch hôm nay và dành riêng cho việc đi dạo.','Nhìn lịch tối nay và dời một việc phụ nếu nó lấn vào giờ nghỉ.'],
+  ['Chia khoản chi cho một dự định sắp tới thành phần cần có và phần tùy chọn.','Trước khi chốt đơn, cộng cả phí phát sinh và so lại với mức đã định.'],
+  ['Gợi ý hai giờ gặp cụ thể, để người ấy chọn lúc thoải mái nhất.','Nếu cả hai đều bận, cùng chốt một lần gọi ngắn thay vì cố xếp một buổi dài.'],
+  ['Rủ cả nhà chia việc cho bữa cơm tới, để mỗi người tự chọn một phần.','Ghi lại ai đã nhận việc gì và hỏi xem có ai đang phải gánh hai phần.']
+ ],[ // Thử cách mới
+  ['Thử một cách nghỉ mới trong ít phút, rồi xem cách nào khiến bạn dễ chịu hơn.','Nếu lịch tập mới quá dày, giữ một hoạt động nhẹ quen thuộc và bớt phần chưa cần.'],
+  ['So hai cách thực hiện một dự định và ghi rõ mỗi cách tốn bao nhiêu.','Với món đồ lạ đang muốn mua, thử mượn hoặc dùng thử trước khi quyết định.'],
+  ['Rủ người ấy thử một hoạt động mới và hỏi họ thích điều gì ở ý tưởng đó.','Nếu đã đổi kế hoạch vài lần, hỏi người ấy muốn giữ phần nào của cuộc hẹn ban đầu.'],
+  ['Thử đổi một việc nhà với người thân để hiểu phần việc của nhau.','Trước khi đổi nếp sinh hoạt chung, thống nhất thử trong một buổi rồi cùng góp ý.']
+ ],[ // Diễn đạt và lắng nghe
+  ['Nói với người cùng làm lúc bạn muốn nghỉ để cả hai chủ động sắp xếp.','Nếu có người nhờ đúng lúc nghỉ, nói rõ khi nào bạn có thể quay lại giúp.'],
+  ['Hỏi rõ giá đã gồm những gì trước khi so sánh hai lựa chọn.','Với khoản chi chung, nhắc lại bằng tin nhắn tổng tiền và phần mỗi người đã đồng ý.'],
+  ['Thử hỏi “Điều gì trong chuyện này quan trọng nhất với cậu?” rồi để người ấy kể hết.','Nếu tin nhắn dễ gây hiểu lầm, hỏi “Ý cậu là… đúng không?” trước khi đáp lại.'],
+  ['Hỏi cả nhà “Có việc gì mình cùng làm thì sẽ nhẹ hơn không?” và nhận một phần.','Khi khác ý, nhắc lại một điểm cả nhà đã thống nhất rồi mới bàn phần còn vướng.']
+ ],[ // Quan tâm
+  ['Rủ một người bạn cùng đi bộ một đoạn vừa sức và trò chuyện.','Sau khi lo việc cho người khác, dành một khoảng yên tĩnh cho mình.'],
+  ['Chọn một khoản nhỏ từng giúp cuộc sống dễ chịu hơn và ghi lý do đáng giữ.','Trước khi mua quà, hỏi người nhận đang cần gì để tránh mua theo suy đoán.'],
+  ['Nhắc lại một chi tiết nhỏ người ấy từng kể và hỏi thăm chuyện đó bây giờ.','Trước khi khuyên, hỏi “Cậu muốn mình góp ý hay chỉ ngồi nghe thôi?”'],
+  ['Hỏi một người thân hôm nay họ muốn được đỡ đần việc gì.','Đừng tự đoán người nhà cần gì. Hỏi họ có muốn bạn giúp trước khi làm thay.']
+ ],[ // Giới hạn
+  ['Chọn giờ kết thúc công việc và báo trước để bảo vệ khoảng nghỉ tối nay.','Khi lịch đã kín, từ chối một việc phụ thay vì cắt ngắn giờ nghỉ.'],
+  ['Đặt mức chi thoải mái cho cuộc hẹn tới rồi chọn hoạt động vừa mức đó.','Nếu bị giục mua vì sắp hết ưu đãi, lưu lại thông tin và kiểm tra kỹ điều kiện.'],
+  ['Nói rõ điều bạn thấy thoải mái trong buổi hẹn và mời người kia chia sẻ mong muốn.','Nếu chưa muốn nhận lời, nói “Cho mình nghĩ thêm một chút nhé” thay vì hứa vội.'],
+  ['Chủ động nhận phần việc vừa sức và nói rõ bạn có thể làm đến đâu.','Khi được nhờ quyết định hộ, hỏi lại người liên quan trước khi nhận lời.']
+ ]
+];
+const starStyle=[0,1,2,0,3,4,0,3,1,2,0,3,4,1];
+function readDay(iso,birth,base,hour,sex){
+ const l=get(iso),born=birth?get(birth):null,year=born||lunar(base,7,1);
+ const age=l.year-base,profile=compareDay(year.yearName,l.dayName);
+ const chart=born&&hour!==''?BanSo.build(born,+hour,sex,l.year):null;
+ const at=chart&&chart.small!==null?transit(chart,l,iso):null;
+ const positive=profile.branch>0||profile.stem>0,care=profile.branch<0||profile.stem<0;
+ const tone=positive&&care?'Có thuận, có điều cần giữ':care?'Chậm một nhịp':positive?'Chủ động kết nối':'Giữ nhịp ổn định';
+ const result={title:'Tuổi '+year.yearName+' · '+tone,detail:profile.text,
+  plus:positive?'Rủ một người cùng làm việc mà hai bên đã sẵn lòng.':'Hoàn thành một việc nhỏ đã có đủ điều kiện.',
+  guard:care?'Nếu có ý kiến trái chiều, hỏi lại điều chưa rõ trước khi hứa.':'Chừa một khoảng trống trong lịch để xử lý việc phát sinh.'};
+ let focus=-1;
+ if(at){
+  const {cell,stars,borrow,month,opposite}=at;
+  const names=stars.map(s=>s.name).join(' và ');
+  result.path='Tiểu hạn tại '+chi[chart.small]+' → lưu nguyệt tại '+chi[month]+' → lưu nhật tại '+cell.branch+'.';
+  result.detail+=' Lưu nhật vào cung '+cell.title+(borrow?', mượn '+names+' ở cung '+opposite.title+' đối diện.':', có '+names+'.');
+  const themes=['Sức khỏe','Tài chính','Tình cảm','Gia đình'];
+  if(stars.length){
+   result.plus=starPractice[stars[0].id][0];
+   result.guard=starPractice[stars.at(-1).id][1];
+  }
+  // Mew quy 12 cung về bốn chủ đề sinh hoạt. Đây là quy ước biên tập.
+  focus=[0,3,3,3,1,2,2,0,1,3,2,3][cell.idx];
+  result.path+=' Mew chọn '+themes[focus].toLowerCase()+' làm trọng tâm từ cung '+cell.title+'.';
+ }else{
+  result.path='Đang luận Can Chi theo tuổi. Chọn đủ ngày, giờ sinh và Nam hoặc Nữ để xem cung lưu nhật.';
+  if(born){
+   const other=compareDay(born.dayName,l.dayName);
+   result.detail+=' So với ngày sinh '+born.dayName+', '+other.text.replace('Ngày ','ngày ').replace(' tuổi ',' chi ');
+   if(other.branch<0)result.guard='Khi lịch thay đổi, xác nhận lại với người liên quan trước khi đi.';
+   if(other.branch>0)result.plus='Nhờ một người bạn tin cậy góp thêm một góc nhìn.';
+  }
+ }
+ if(age<18){
+  [result.plus,result.guard]=age<6?
+   ['Cùng bé chơi một trò quen thuộc và để bé chọn lúc nghỉ.','Khi bé không còn hào hứng, chuyển sang một hoạt động yên tĩnh.']:
+   ['Kể với người thân một điều bạn đã cố gắng hôm nay.','Khi gặp chuyện khó xử, nhờ một người lớn đáng tin cùng tìm cách.'];
+ }
+ const baseMode=profile.branch||profile.stem||(l.good?1:-1);
+ const epoch=s=>Date.parse(s+'T00:00:00Z')/86400000;
+ const day=epoch(iso),birthDay=birth?epoch(birth):base,h=hour===''?12:+hour;
+ const sources=[7,8,10,2];
+ result.actions=dayIdeas.map((bank,i)=>{
+  const target=chart?wrapChi(chart.menh+sources[i]):null;
+  const gap=at?wrapChi(at.cell.k-target):null;
+  const linked=gap===0||gap===4||gap===8;
+  const review=gap===6;
+  // Chọn hướng hành động, không tính điểm may rủi.
+  const protect=review||(!linked&&baseMode<0);
+  const heading=protect?'Hóa giải':'Tăng cát';
+  const reason=review?'cung đối diện':linked?(gap?'cùng nhóm tam hợp':'trùng cung lưu nhật'):
+   profile.branch?'theo chi ngày và tuổi':profile.stem?'theo can ngày và tuổi':l.good?'ngày hoàng đạo':'ngày hắc đạo';
+  const basis=at?chart.cells[target].title+' tại '+chi[target]+' · '+reason:reason;
+  // Chỉ luân phiên giữa các việc cùng chủ đề và cùng hướng hành động.
+  const seq=day+birthDay*(i*2+1)+h*(i+1)+(sex==='f'?1:0);
+  const pick=n=>((seq%n)+n)%n;
+  let text;
   if(age<18){
    const notes=monthlyNotes[age<6?2:1];
-   return notes[i+4*pick(3)];
+   const mode=(age<6?[[1,0],[1,0],[0,2],[2,0]]:[[1,2],[2,1],[1,0],[2,1]])[i];
+   text=notes[i+4*mode[+protect]];
+  }else{
+   const choices=bank[+protect];
+   text=choices[pick(choices.length)];
+   if(i===focus&&at.stars.length){
+    const star=protect?at.stars.at(-1):at.stars[0];
+    text=practiceByTopic[starStyle[star.id]][i][+protect];
+   }
   }
-  return bank[pick(bank.length)];
+  return {heading,basis,text,priority:i===focus};
  });
+ return result;
 }
 function renderYear(y,a,best,groups){
  const months=monthsOf(y),l=months[0],band=a<6?2:a<18?1:0;
@@ -437,11 +600,11 @@ function setupAge(){
   setYear(y);draw();
  }
  // Người xem có thể chuyển ngày qua Tết. Biểu đồ luôn đi cùng năm âm lịch.
- const picker=$('actionDate'),tasks=$('dayActions'),done=new Map();
+ const sex=$('ageSex'),picker=$('actionDate'),tasks=$('dayActions'),done=new Map();
  let actionDay='',dayKey='',lastToday=now().iso;
  tasks.innerHTML=groups.map(([name],i)=>
   '<label><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+dayIcons[i]+'"/></svg>'+name+'</b>'+
-  '<input type="checkbox" autocomplete="off" id="dayCheck'+i+'"><span id="dayText'+i+'"></span></label>').join('');
+  '<input type="checkbox" autocomplete="off" id="dayCheck'+i+'"><small id="dayMode'+i+'"></small><span id="dayText'+i+'"></span></label>').join('');
  const marks=groups.map((_,i)=>$('dayCheck'+i));
  const refreshProgress=()=>{
   const count=marks.filter(box=>box.checked).length;
@@ -473,13 +636,23 @@ function setupAge(){
   const dayName=actionDay===isoNow?'Hôm nay':weekdays[dateOf(actionDay).getUTCDay()];
   $('dayLabel').textContent=dayName+' · '+short(actionDay)+' · '+l.dayName+' · '+pad(l.day)+'/'+pad(l.month)+(l.leap?' nhuận':'')+' âm lịch';
   const profile=birth?short(birth)+(hour===''?' · Chưa chọn giờ sinh':' · '+time.value+' (giờ '+chi[+hour]+')'):'Năm sinh âm lịch '+base+' · Chưa có ngày, giờ sinh';
-  $('dayBasis').textContent=(example?'Mẫu · ':'')+profile+(y-base<6?' · Dành cho người chăm sóc':'');
-  dayKey=[base,birth,hour,actionDay].join('/');
+  $('dayBasis').textContent=(example?'Mẫu · ':'')+profile+(birth&&sex.value?(sex.value==='m'?' · Nam':' · Nữ'):'')+(y-base<6?' · Dành cho người chăm sóc':'');
+  const sexKey=birth&&hour!==''?sex.value:'';
+  dayKey=[base,birth,hour,sexKey,actionDay].join('/');
   const state=done.get(dayKey)||[];
-  const ideas=ideasForDay(actionDay,birth,base,hour);
+  const reading=readDay(actionDay,birth,base,hour,sexKey);
+  $('dayTitle').textContent=reading.title;
+  $('dayInterpret').textContent=reading.detail;
+  $('dayBoost').textContent=reading.plus;
+  $('dayEase').textContent=reading.guard;
+  $('dayPath').textContent=reading.path;
+  $('dayRules').textContent=sexKey?reading.actions.map((a,i)=>groups[i][0]+' · '+a.basis+'.').join(' '):'Bốn gợi ý dựa trên '+reading.actions[0].basis+'.';
+  $('dayPathHint').hidden=!!sexKey;
   marks.forEach((box,i)=>{
    box.checked=!!state[i];
-   $('dayText'+i).textContent=ideas[i];
+   const a=reading.actions[i];
+   $('dayMode'+i).textContent=a.heading+(a.priority?' · Trọng tâm hôm nay':'');
+   $('dayText'+i).textContent=a.text;
   });
   refreshProgress();
  }
@@ -563,7 +736,7 @@ function setupAge(){
  }
  function reset(){
   actionDay='';done.clear();
-  example=true;born.value=sampleBirth.date;time.value=sampleBirth.time;
+  example=true;sex.value='m';born.value=sampleBirth.date;time.value=sampleBirth.time;
   setBase(get(born.value).year);units(1);updateBirth();
  }
  minus.onclick=()=>{age.stepDown();draw()};
@@ -577,10 +750,10 @@ function setupAge(){
   if(/^\d{4}$/.test(year.value)&&+year.value>=1899&&+year.value<=current)setBase(+year.value);
   draw();
  };
- born.onchange=time.onchange=()=>{example=false;updateBirth()};
+ sex.onchange=born.onchange=time.onchange=()=>{example=false;updateBirth()};
  chart.onclick=()=>{
   updateBirth();
-  if(!chart.disabled)openBirth(born.value,time.value,target(),example);
+  if(!chart.disabled)openBirth(born.value,time.value,target(),sex.value);
  };
  $('resetAge').onclick=reset;
  addEventListener('pagehide',reset);
