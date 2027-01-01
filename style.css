@@ -293,9 +293,9 @@ ul.toi:not(.xa) li{grid-template-columns:minmax(0,1fr) auto;gap:0 14px}ul.toi:no
 .src.src a{display:inline}.src.src .gm{display:inline-flex}
 /* Hàng thẻ vuốt ngang trên điện thoại (trang Xu hướng, Sự kiện): đủ nội dung mà không kéo dài trang */
 @media(max-width:640px){
-:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa){position:relative;display:flex;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:4px var(--g) 8px}
-:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)::-webkit-scrollbar{display:none}
-:is(.trend,.fan,.bc,.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)>*{flex:0 0 min(84%,320px);min-width:0;scroll-snap-align:start}:is(.sk-ds.sk-ds,.dd-bang,.gon-ds)>*{flex-basis:min(74%,280px)}
+:is(.trend,.fan,.bc:not(body),.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa){position:relative;display:flex;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:4px var(--g) 8px}
+:is(.trend,.fan,.bc:not(body),.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)::-webkit-scrollbar{display:none}
+:is(.trend,.fan,.bc:not(body),.mon,.sk-ds.sk-ds,.nen,.dd-bang,.to-luoi,.gon-ds,#hn-xa)>*{flex:0 0 min(84%,320px);min-width:0;scroll-snap-align:start}:is(.sk-ds.sk-ds,.dd-bang,.gon-ds)>*{flex-basis:min(74%,280px)}
 .to-luoi[data-n="1"]>*{flex-basis:100%}.to-luoi .to .hinh.hinh{width:auto;height:190px;border-radius:0;display:block}
 .xh .dau{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:min(42%,170px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.dau::-webkit-scrollbar{display:none}
 .dau-dt{gap:8px}.dau-dt .ten{font-size:19px;gap:8px}.dau-dt a.nn.nn:not(.ten){padding-inline:12px}

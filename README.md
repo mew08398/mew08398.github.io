@@ -308,6 +308,28 @@ Chủ trang yêu cầu (31/12/2026): dẫn từ trang du lịch về TikTok, Thr
 
 Chân trang do `nguon/khung.js` vẽ: tên, kênh mạng xã hội, bốn cột link, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn). Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở trang công khai. Dưới tiêu đề mỗi mục chỉ viết một câu ngắn khi người xem thật sự cần. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
 
+## Bảo vệ trang (`bao-ve.js`, `nguon/bao-ve.js`, `BAN-QUYEN.md`)
+
+Chủ trang yêu cầu (1/1/2027): người khác khó chép trang, web khó bị tấn công. GitHub Pages không cho đặt tiêu đề phản hồi, nên mọi thứ nằm trong chính trang.
+
+**Mỗi trang công khai có bốn phần:**
+
+- **Quy tắc an toàn** (`Content-Security-Policy`, ngay sau `<meta charset>`): trình duyệt chỉ chạy mã của chính trang và Google Analytics, chỉ gửi dữ liệu tới các địa chỉ trong `NGOAI`. Mã viết thẳng trong trang chỉ chạy khi đúng dấu vân tay `sha256`, tính lúc dựng. Ba trang mew-gia-dinh, mew-huyen-hoc, mew-ky-nang có quy tắc riêng chặt hơn, giữ nguyên. Trang báo cáo chỉ được gọi Apps Script
+- **Chống nhúng** (`/bao-ve.js`, đứng ngay sau quy tắc an toàn, không `defer`): web khác đặt trang vào khung thì chỉ hiện link về trang thật. Khung của chính mình (`nguon/luot-xem.html`) không bị ảnh hưởng. Bản chép nguyên trang ở tên miền khác có thêm một dòng chỉ về bản gốc; bản dịch, bản lưu trữ và máy thử thì không
+- **Dòng bản quyền** ở chân trang, chữ chung ở `cau` trong `nguon/bao-ve.js`. Không ghi tên thật hay email. Không nhận ảnh, phông chữ, dữ liệu của người khác
+- **Nguồn gốc**: `canonical` và dữ liệu cấu trúc trỏ về mew08398.github.io
+
+**Việc phải làm khi sửa:**
+
+- Trang dựng bằng `build.js`: không phải làm gì, `ngon-ngu/dich.js` và `nguon/loi-404.js` tự gắn. Không sửa tay HTML đã dựng, vì sai dấu vân tay thì mã không chạy
+- Trang viết tay (`mew-...`, hoặc trang mới không qua `build.js`): thêm dòng `© 2026–2027 Mèo Siêu Quậy` vào chân trang và `canonical`, rồi chạy `node nguon/bao-ve.js`. Lệnh này tự gắn phần còn lại và báo lỗi trang nào còn thiếu. Chạy lại mỗi khi sửa mã viết thẳng trong các trang đó
+- Gọi thêm dịch vụ ngoài (dữ liệu, ảnh, bản đồ nhúng): thêm đúng địa chỉ đó vào `NGOAI`, không thì trình duyệt chặn. Link để khách bấm sang trang khác thì không cần
+- Không dùng `onclick="..."` hay `href="javascript:..."`, dùng `addEventListener`. Chữ từ ô nhập, địa chỉ trang, `localStorage` hay tệp JSON thì đưa vào bằng `textContent`, không bằng `innerHTML`
+- Chuyển sang tên miền riêng: thêm tên miền vào đầu `NHA` trong `bao-ve.js` và sửa `U` trong `nguon/bao-ve.js`, không thì trang thật bị coi là bản chép
+- Trước khi đăng: `node nguon/bao-ve.js` phải báo OK (`su-kien/nguon/kiem-tra.js` cũng kiểm tra phần này). Sau khi đăng: mở trang với `?soi=1`, đầu trang liệt kê thứ bị chặn và nơi trang gọi ra ngoài
+
+**Không chặn được:** người ta vẫn xem và chép tay được nội dung, vì mở trang là máy họ đã tải về. Không khóa chuột phải hay bôi chữ, vì chỉ làm phiền khách thật. Ai chép rồi xóa `bao-ve.js` thì dòng chỉ về bản gốc mất theo. Khung tắt hẳn JavaScript vẫn hiện được nội dung, nhưng không bấm được gì cần mã.
+
 ## Trang báo cáo (`bao-cao/`)
 
 Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.

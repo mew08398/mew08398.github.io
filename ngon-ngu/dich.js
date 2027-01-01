@@ -102,10 +102,12 @@ const gan=(html,duong,ma)=>{
  // Trên điện thoại thanh chính nằm dưới đáy, nên đầu trang có thêm một thanh mỏng: tên trang và nút đổi ngôn ngữ
  let c=b.replace(/(<a class="skip"[^>]*>[^<]*<\/a>)/,(_,x)=>x+`<div class="dau-dt" role="navigation" aria-label="Mèo Siêu Quậy"><a class="ten" href="${ma==='en'?'/en/':'/'}"><img src="/anh/meo-sieu-quay-nho.webp?v=${h('anh/meo-sieu-quay-nho.webp')}" width="160" height="157" alt=""><span>Mèo Siêu Quậy</span></a>${di}</div>`);if(c===b)throw Error('dich: '+duong+' thiếu link .skip');
  return chan(c,ma)};
+// Quy tắc an toàn, chống nhúng: gắn sau cùng vì cần dấu vân tay của mã trong trang (README, phần Bảo vệ trang)
+const baoVe=require('../nguon/bao-ve.js').gan;
 const ghi=(tep,html)=>{
  const duong='/'+tep.replace(/index\.html$/,''),g=viet(doc(html));
  if(g!==html)throw Error('dich: đọc '+tep+' không khớp, xem lại HTML');
- fs.writeFileSync(tep,gan(html.replace(/<!--en[\s\S]*?en-->/g,'').replace(/<!--\/?vi-->/g,''),duong,'vi'));
+ fs.writeFileSync(tep,baoVe(gan(html.replace(/<!--en[\s\S]*?en-->/g,'').replace(/<!--\/?vi-->/g,''),duong,'vi')));
  if(!EN[duong]||!SAN())return;
  const r=dichTrang(html,duong),ra=EN[duong].slice(1)+'index.html';
  fs.mkdirSync(path.dirname(ra),{recursive:true});
@@ -115,7 +117,7 @@ const ghi=(tep,html)=>{
  {const sm=fs.readFileSync('sitemap.xml','utf8'),tim=u=>new RegExp('<url><loc>'+(U+u).replace(/[.]/g,'\\.')+'</loc>(.*?)</url>\\n?'),goc=tim(duong).exec(sm);
   if(goc){const dong=`<url><loc>${U+EN[duong]}</loc>${goc[1]}</url>\n`,co=tim(EN[duong]);fs.writeFileSync('sitemap.xml',co.test(sm)?sm.replace(co,dong):sm.replace('</urlset>',dong+'</urlset>'))}}
  if(!fs.existsSync('hoi-meo/tra-loi-en.js'))x=x.replace(/<link[^>]*hoi-meo\/hoi\.css[^>]*>|<script[^>]*hoi-meo\/hoi\.js[^>]*><\/script>/g,'');
- fs.writeFileSync(ra,x);
+ fs.writeFileSync(ra,baoVe(x));
  if(r.thieu.length)console.warn(`\nCẢNH BÁO: ${ra} đang ẩn ${r.thieu.length} chỗ chưa có tiếng Anh. Thêm vào ngon-ngu/en-trang.js (chữ của trang) hoặc trường en của mục đó:\n`+r.thieu.map(t=>'  - '+t).join('\n'));
 };
 module.exports={ghi,tuDien,EN,U,DAU,doc,viet};

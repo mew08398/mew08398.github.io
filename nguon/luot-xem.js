@@ -8,6 +8,8 @@
  ]).get(location.hash);
  if(!page||window.top===window||navigator.webdriver||!window.khoiTaoMewGA)return;
  try{
+  // Web khác nhúng trang đếm này thì không đếm (đọc địa chỉ của họ sẽ báo lỗi và dừng ở đây)
+  if(window.parent.location.origin!==location.origin)return;
   if(localStorage.getItem('khong-dem'))return;
   const [path,title]=page;
   window.khoiTaoMewGA((id,options)=>{

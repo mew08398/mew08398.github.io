@@ -17,5 +17,5 @@ const COT=[
 ['Đang diễn ra',[['su-kien/','','Sự kiện'],['su-kien/','hang-nam','Lễ hội cả năm'],['xu-huong/','','Xu hướng'],['bi-quyet/','','Bí quyết xây kênh']]],
 ['Của bạn',[['ho-chieu/','','Hộ chiếu Sài Gòn'],['mew-ai/','','Học AI cùng Mèo'],['bao-cao/','','Báo cáo lượt xem']]]];
 const chan=(trang,{ghi='',anh='',rieng}={})=>`<footer><div class="in"><div class="ch-tren"><div class="ch-ten"><img src="${trang?'../':''}${LOGO}?v=${h(LOGO)}" width="160" height="157" alt="" loading="lazy"><h2>Mèo Siêu Quậy</h2><p>Chỗ chơi, quán ăn, sự kiện và cách đi lại cho khách ở trung tâm Sài Gòn.</p>${require('./kenh.js').chan}</div>${COT.map(([ten,ds])=>`<div class="ch-cot"><h3>${ten}</h3><ul>${ds.map(([t,p,a])=>`<li><a href="${di(trang,t,p)}">${a}</a></li>`).join('')}</ul></div>`).join('')}</div>
-<div class="ch-duoi">${ghi}${anh?`<details class="anh-cr"><summary>Nguồn ảnh</summary>${anh}</details>`:''}${rieng||require('./do-luong.js').ghiChu}</div></div></footer>`;
+<div class="ch-duoi">${ghi}${anh?`<details class="anh-cr"><summary>Nguồn ảnh</summary>${anh}</details>`:''}${rieng||require('./do-luong.js').ghiChu}${require('./bao-ve.js').cau}</div></div></footer>`;
 module.exports={thanh,mucLuc,nguon,chan,LOGO};
