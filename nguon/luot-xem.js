@@ -13,6 +13,12 @@
     const fixed={page_title:title,page_location:location.origin+'/'+path+'/',page_referrer:'',content_group:path};
     gtag('config',id,{...options,...fixed,send_page_view:false});
     gtag('event','page_view',{...fixed,send_to:id});
+    const allowed=new Set(['save','copy','share-device','facebook','zalo-web',...(path==='mew-gia-dinh'?
+      ['finance-nghe','finance-thu','finance-chi','finance-tietkiem','finance-dautu']:['customs','calendar-tool','calendar-month'])]);
+    window.addEventListener?.('message',e=>{
+      if(e.origin!==location.origin||e.source!==window.parent||!allowed.has(e.data?.mew))return;
+      gtag('event','select_content',{...fixed,send_to:id,content_type:'mew',content_id:e.data.mew});
+    });
   });
  }catch{}
 })();

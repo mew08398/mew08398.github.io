@@ -46,7 +46,7 @@
     '<details><summary>Gặp khó khi thao tác?</summary><p>'+a.tip+'</p></details>'+
     '<details><summary>Thẻ ghi nhớ · '+a.quiz[0]+'</summary><p>'+a.quiz[1]+'</p></details>'+
     '<div class="sources">Hướng dẫn gốc · '+a.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join(' · ')+'</div>'+
-    '<div class="actions"><button id="done" class="dark"></button><button class="how" '+(next?'data-open="'+(i+1)+'"':'data-exit')+'>'+(next?'Bài '+number(i+1)+' →':'Về danh sách')+'</button></div>';
+    '<div class="actions"><button class="how" id="shareLesson">Chia sẻ</button><button id="done" class="dark"></button><button class="how" '+(next?'data-open="'+(i+1)+'"':'data-exit')+'>'+(next?'Bài '+number(i+1)+' →':'Về danh sách')+'</button></div>';
    updateDone();
    if(!dialog.open)dialog.showModal();
    dialog.scrollTop=0;$('#close').focus({preventScroll:true});
@@ -86,6 +86,7 @@
      target.querySelector('input').focus({preventScroll:true});
    }
    if(b.id==='copy')copySample();
+   if(b.id==='shareLesson')window.MewTools?.share('/mew-ai/oppo-find-x9/#bai/'+items[index].id);
    if(b.id==='done'){
      const p=progress[index];p.done=!p.done;
      if(p.done){p.ticks.fill(true);body.querySelectorAll('[data-tick]').forEach(el=>el.checked=true)}
@@ -105,6 +106,13 @@
    const r=dialog.getBoundingClientRect();
    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
  });
+ const route=()=>{
+   const n=items.findIndex(a=>location.hash==='#bai/'+a.id);
+   if(n>=0)openLesson(n);
+ };
+ dialog.addEventListener('close',()=>{if(location.hash.startsWith('#bai/'))history.replaceState(null,'',location.pathname+location.search)});
+ addEventListener('hashchange',route);
+ route();
  $('.how').addEventListener('click',()=>$('#setup').open=true);
  draw();
 })();

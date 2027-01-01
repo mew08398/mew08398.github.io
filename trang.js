@@ -23,11 +23,11 @@ const mo=a=>{
   const khu=$('.khu',a).cloneNode(true),more=$('.more',a).cloneNode(true);
   const b=document.createElement('button');b.type='button';b.className='nut sang';b.textContent=T('Chia sẻ nơi này');
   b.addEventListener('click',()=>gui(b,trang+'#'+a.id,h.textContent+' | '+goc));
-  $('.go',more).append(b);
+  if(window.MewTools)window.MewTools.place(more,a.id);else $('.go',more).append(b);
   const sao=$('.anh .sao',a);if(sao)khu.append(' ',sao.cloneNode(true)); // trang bản cũ để nhãn sao trên ảnh
   ruot.replaceChildren(img,khu,h,more);
   document.title=h.textContent+' | '+goc;
-  if(!hop.open)hop.showModal();
+  window.MewTools?.sync();if(!hop.open)hop.showModal();
   hop.scrollTop=0;
 };
 const xet=()=>{

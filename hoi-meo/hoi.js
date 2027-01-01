@@ -14,7 +14,7 @@ const dau=el('div','hm-dau'),dt=el('div');dt.append(el('b','',T('Hỏi Mèo Siê
 const tat=nut('hm-tat',T('Đóng khung chat'),'M6 6l12 12M18 6L6 18');dau.append(logo(),dt);if(document.querySelector('#menu')){const b=el('button','mn-mo mn-nho','Menu');b.type='button';dau.append(b)}dau.append(tat);
 const ds=el('div','hm-ds');ds.setAttribute('role','log');ds.setAttribute('aria-live','polite');ds.tabIndex=0;
 const goi=el('div','hm-goi');
-const f=el('form','hm-go'),o=el('input');o.type='text';o.maxLength=300;o.placeholder=T('Hỏi về địa điểm, sự kiện...');o.setAttribute('aria-label',T('Câu hỏi của bạn'));o.autocomplete='off';o.enterKeyHint='send';
+const f=el('form','hm-go'),o=el('input');o.type='text';o.maxLength=300;o.placeholder=EN?T('Hỏi về địa điểm, sự kiện...'):'Hỏi về Sài Gòn, AI, gia đình, lịch âm…';o.setAttribute('aria-label',T('Câu hỏi của bạn'));o.autocomplete='off';o.enterKeyHint='send';
 const gui=nut('hm-gui',T('Gửi câu hỏi'),'M5 12h14M13 6l6 6-6 6');gui.type='submit';f.append(o,gui);
 hop.append(dau,ds,goi,f);document.body.append(mo,hop);
 // Chỗ đặt nút, để không bao giờ che chữ hay link: điện thoại nằm ở thanh tên trang, máy hẹp nằm trên thanh chính, máy rộng nằm ở lề trống bên phải.
@@ -68,7 +68,7 @@ const hoi=async cau=>{
   cau=cau.trim();if(!cau||ban)return;ban=true;
   const minh=noi('minh',cau);goi.replaceChildren();cuon(minh);
   try{
-    const r=(await tai()).hoi(cau),t=noi('meo',r.chu);
+    const r=(!EN&&window.MewTools?.answer(cau))||(await tai()).hoi(cau),t=noi('meo',r.chu);
     r.the.forEach(x=>t.append(veThe(x)));
     if(r.them)t.append(link(r.them[0],r.them[1],'hm-them'));
     veGoi(r.goi);
@@ -85,7 +85,7 @@ const co=()=>{if(hop.hidden||!vv)return;const phim=innerHeight-vv.height-vv.offs
 if(vv){vv.addEventListener('resize',co);vv.addEventListener('scroll',co)}
 const moRa=()=>{
   hop.hidden=false;mo.hidden=!mo.classList.contains('trong');mo.setAttribute('aria-expanded','true');co();tai().catch(()=>{});
-  if(!ds.children.length){noi('meo',T('Meo! Mình là robot Mèo Siêu Quậy. Bạn muốn đi đâu, xem gì ở Sài Gòn? Gõ không dấu mình cũng hiểu.'));veGoi(EN?EN.goi:['Hôm nay có gì vui?','Cuối tuần đi đâu với bé?','Chỗ chơi miễn phí','Lịch trình một ngày'])}
+  if(!ds.children.length){noi('meo',EN?T('Meo! Mình là robot Mèo Siêu Quậy. Bạn muốn đi đâu, xem gì ở Sài Gòn? Gõ không dấu mình cũng hiểu.'):'Bạn muốn đi đâu ở Sài Gòn, học AI, xem lịch âm hay tính chi tiêu? Gõ không dấu cũng được.');veGoi(EN?EN.goi:['Hôm nay có gì vui?','Cuối tuần đi đâu với bé?','Chỗ chơi miễn phí','Lịch âm hôm nay','Học Excel','Chi tiêu gia đình'])}
   (chamTay?tat:o).focus({preventScroll:true});
 };
 const dong=(tra=true)=>{hop.hidden=true;mo.hidden=false;mo.setAttribute('aria-expanded','false');if(tra)mo.focus({preventScroll:true})};

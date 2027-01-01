@@ -1,0 +1,323 @@
+'use strict';
+// Mục lục công khai. Không lưu câu hỏi, biểu mẫu, tham số URL hoặc kết quả do khách tạo.
+(()=>{
+const vi=[
+ ['/','Khám phá Sài Gòn','du lịch tham quan địa điểm Sài Gòn'],
+ ['/su-kien/','Sự kiện & lễ hội','hôm nay có gì vui cuối tuần lịch sự kiện âm nhạc'],
+ ['/di-lai/','Đi lại','đường đi sân bay xe buýt sông xe đạp metro'],
+ ['/cam-nang/','Cẩm nang du lịch','mẹo an toàn cần gấp cấp cứu số điện thoại'],
+ ['/ho-chieu/','Hộ chiếu Sài Gòn','huy chương đóng dấu check in'],
+ ['/xu-huong/','Xu hướng','tin mới phim nhạc giải trí chủ đề hot'],
+ ['/bi-quyet/','Bí quyết xây kênh','tiktok facebook threads youtube instagram'],
+ ['/mew-ai/','Mew AI','học AI trí tuệ nhân tạo'],
+ ['/mew-ai/oppo-find-x9/','AI trên OPPO Find X9','điện thoại find x9 coloros snap key mind space'],
+ ['/mew-gia-dinh/','Mew Gia Đình','hạnh phúc gia đình tổ ấm'],
+ ['/mew-huyen-hoc/','Mew Huyền Học','tâm linh phong thủy'],
+ ['/#luc-nay','Giờ này đi đâu?','gần đây đang mở cửa'],
+ ['/#loc-tre','Đi chơi cùng trẻ nhỏ','đi đâu với bé đi chơi gia đình'],
+ ['/#loc-mien-phi','Điểm đến miễn phí','không tốn tiền'],
+ ['/#an-uong','Ăn gì ở trung tâm?','quán ăn uống ẩm thực'],
+ ['/#buoi-toi','Sài Gòn buổi tối','đi chơi đêm'],
+ ['/#tuyen','Đi bộ theo giờ','tuyến đi bộ một giờ nửa ngày'],
+ ['/#lich-trinh','Lịch trình gợi ý','lịch trình du lịch'],
+ ['/su-kien/#hang-nam','Lễ hội hằng năm','ngày lễ tết hội chùa'],
+ ['/di-lai/#metro','Metro số 1','tàu điện giá vé'],
+ ['/di-lai/#san-bay','Từ sân bay vào thành phố','tân sơn nhất xe bus'],
+ ['/cam-nang/#khan-cap','Số cần lưu ngay','khẩn cấp'],
+ ['/xu-huong/#phim','Phim chiếu rạp','xem phim'],
+ ['/xu-huong/#chu-de','Chủ đề đang được chú ý','xu hướng mới trend'],
+ ['/bi-quyet/#mot-tuan','Lịch đăng bài một tuần','làm nội dung mạng xã hội'],
+ ['/mew-ai/#hoc-nhanh','Học nhanh với AI','sơ đồ tư duy thẻ ghi nhớ'],
+ ['/mew-ai/#ung-dung','Thực hành AI','văn phòng kinh doanh bài học'],
+ ['/mew-ai/#kiem-tien','Kiếm tiền với AI','dịch vụ báo giá tính giá'],
+ ['/mew-ai/#kho-prompt','Kho prompt','câu lệnh AI mẫu'],
+ ['/mew-gia-dinh/#gan-nhau','Trò chuyện cùng nhau','vợ chồng cãi nhau giao tiếp hôn nhân'],
+ ['/mew-gia-dinh/#cung-con','Nuôi dạy con','dạy trẻ con tuổi dậy thì bố mẹ'],
+ ['/mew-gia-dinh/#bua-com','Bữa cơm nhà','bé không chịu ăn thực đơn gia đình dinh dưỡng ăn uống'],
+ ['/mew-gia-dinh/#van-dong','Cả nhà cùng tập','vận động thể dục sức khỏe'],
+ ['/mew-gia-dinh/#tai-chinh','Tài chính & hướng nghiệp','xu hướng nghề nghiệp việc làm kiếm thêm ngoài giờ thu nhập'],
+ ['/mew-gia-dinh/#thu','So hai việc kiếm thêm','thu nhập giờ công sau chi phí'],
+ ['/mew-gia-dinh/#chi','Lập ngân sách gia đình','chi tiêu tiền bạc chi phí sinh hoạt'],
+ ['/mew-gia-dinh/#tietkiem','Mục tiêu tiết kiệm','tiết kiệm tiền quỹ dự phòng'],
+ ['/mew-gia-dinh/#dautu','Mô phỏng đầu tư','lãi kép rủi ro lợi nhuận'],
+ ['/mew-gia-dinh/#bay-ngay','7 ngày bên nhau','thử thách gia đình'],
+ ['/mew-huyen-hoc/#lich','Lịch âm & giờ tốt','hôm nay lịch vạn niên xem ngày âm dương hoàng đạo'],
+ ['/mew-huyen-hoc/#phong-tuc','Phong tục & văn khấn','ngày rằm mùng một tảo mộ tết nguyên đán cúng ông táo giao thừa'],
+ ['/mew-huyen-hoc/#nhanh','Xem tuổi gia đình','tuổi vợ chồng hợp tuổi sinh con'],
+ ['/mew-huyen-hoc/#goi-y','Tìm tuổi & chọn năm','xây nhà cưới hỏi sinh con'],
+ ['/mew-huyen-hoc/#xem','Khám phá bản thân','tử vi lá số chỉ tay khuôn mặt thần số học ngày sinh']
+];
+const en=[
+ ['/en/','Explore Saigon','sightseeing places'],
+ ['/en/events/','Events & festivals','today weekend calendar'],
+ ['/en/getting-around/','Getting around','transport metro bus airport'],
+ ['/en/guide/','Visitor guide','safety tips money scams'],
+ ['/en/passport/','Saigon Passport','stamps medals'],
+ ['/en/#luc-nay','Open now','nearby'],['/en/#an-uong','Where to eat','food restaurants'],
+ ['/en/#loc-tre','Family outings','kids children'],['/en/#loc-mien-phi','Free sights','budget'],
+ ['/en/#tuyen','Walking routes','walks'],['/en/#lich-trinh','Itineraries','day trips'],
+ ['/en/guide/#khan-cap','Emergency numbers','help'],['/en/getting-around/#san-bay','Airport transfers','airport taxi'],
+ ['/en/events/#hang-nam','Annual festivals','holidays']
+];
+const lessons=[["gemini-live","So sánh vé máy bay ngay trên điện thoại với Gemini Live"],["doc-bieu-do","Đọc biểu đồ cùng Claude và phát hiện số liệu dễ gây nhầm"],["thu-nghiem-ai","Đưa AI vào nhóm làm việc có tiết kiệm thời gian thật không?"],["tro-ly-ai","AI Agent có thể làm gì thay bạn?"],["copilot-excel","Phân tích bảng doanh thu với Copilot trong Excel"],["flow-video","Làm video nhiều cảnh từ một ý tưởng với Google Flow"],["anh-san-pham","Đổi nền ảnh sản phẩm với Nano Banana 3 mà vẫn giữ đúng mẫu"],["notebooklm","Ôn tập với Gemini Notebook và kiểm tra từng đáp án theo nguồn"],["thuong-hieu","Dùng Gemini trong Chrome để soát bài theo giọng thương hiệu"],["bien-ban","Từ ghi chú họp đến bảng phân công"],["bao-cao","Đối chiếu doanh thu hai ngày trong Excel"],["lich-trinh","Lên lịch đi bộ hai giờ ở Sài Gòn"],["tin-nhan","Trả lời khách hỏi giá mà chưa đủ thông tin"],["video-ngan","Viết kịch bản video 30 giây cho quán nhỏ"],["on-thi","Biến một trang tài liệu thành bài tự kiểm tra"],["thu","Soạn email nhắc tiến độ lịch sự"],["poster","Làm bản mô tả thiết kế poster bằng AI"],["phan-hoi","Tìm vấn đề lặp lại trong phản hồi khách hàng"],["goi-noi-dung","Viết bài cho cửa hàng địa phương"],["goi-bao-cao","Thiết kế mẫu báo cáo Excel"],["goi-video","Dựng video ngắn từ tư liệu có sẵn"],["x9-snap","Lưu lịch hẹn chỉ với một lần nhấn"],["x9-gemini","Hỏi Gemini về lịch vừa lưu"],["x9-voice","Nhớ chỗ đỗ xe bằng giọng nói"],["x9-recorder","Rút hai đầu việc từ cuộc họp"],["x9-table","Biến ghi chú thành bảng công việc"],["x9-map","Vẽ sơ đồ chuyến đi từ ghi chú"],["x9-live","Nhờ Gemini góp ý góc chụp"],["x9-erase","Xóa vật thừa khỏi ảnh cà phê"],["x9-glow","Cân sáng chân dung ngược sáng"]];
+const sights=[["dinh-doc-lap", "Dinh Độc Lập", "Independence Palace (Dinh Độc Lập)"], ["chung-tich", "Bảo tàng Chứng tích Chiến tranh", "War Remnants Museum"], ["duc-ba", "Nhà thờ Đức Bà", "Notre-Dame Cathedral"], ["buu-dien", "Bưu điện Trung tâm", "Central Post Office"], ["ben-thanh", "Chợ Bến Thành", "Bến Thành Market"], ["nha-hat", "Nhà hát Thành phố và phố Nguyễn Huệ", "Opera House and Nguyễn Huệ Street"], ["my-thuat", "Bảo tàng Mỹ thuật", "Fine Arts Museum"], ["thao-cam-vien", "Thảo Cầm Viên và Bảo tàng Lịch sử", "Saigon Zoo and Museum of History"], ["ngoc-hoang", "Chùa Ngọc Hoàng", "Jade Emperor Pagoda (Chùa Ngọc Hoàng)"], ["tan-dinh", "Nhà thờ Tân Định", "Tân Định Church, the pink church"], ["bach-dang", "Bến Bạch Đằng và buýt sông", "Bạch Đằng Wharf and the water bus"], ["landmark-81", "Landmark 81", "Landmark 81"], ["thien-hau", "Chùa Bà Thiên Hậu", "Bà Thiên Hậu Pagoda"], ["binh-tay", "Chợ Bình Tây", "Bình Tây Market"], ["cu-chi", "Địa đạo Củ Chi", "Củ Chi Tunnels"], ["can-gio", "Rừng ngập mặn Cần Giờ", "Cần Giờ mangrove forest"], ["thu-dau-mot", "Chùa Bà Thiên Hậu Thủ Dầu Một", "Bà Thiên Hậu Pagoda, Thủ Dầu Một"], ["vung-tau", "Vũng Tàu", "Vũng Tàu beach town"], ["con-dao", "Côn Đảo", "Côn Đảo islands"]];
+const ai=lessons.map(([id,title])=>[(id.startsWith('x9-')?vi[8]:vi[7])[0]+'#bai/'+id,title,id.startsWith('x9-')?'OPPO Find X9':'AI']);
+sights.forEach(([id,title,name])=>{vi.push(['/#'+id,title,'Sài Gòn']);en.push(['/en/#'+id,name,'Saigon'])});
+const lookup=new Map([...vi,...en,...ai].map(row=>[row[0],row]));
+const norm=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+const tips=[
+ ['oppo|find x ?9|snap key|mind space|coloros','/mew-ai/oppo-find-x9/','Thử lưu lịch hẹn, ghi chú và chỉnh ảnh trong 9 bài trên điện thoại.'],
+ ['lich am|am lich|van nien|gio tot|hoang dao|ngay tot','/mew-huyen-hoc/#lich','Tra ngày âm và khung giờ theo quan niệm dân gian, giờ Việt Nam.'],
+ ['van khan|ngay ram|mung mot|tao mo|cung|phong tuc','/mew-huyen-hoc/#phong-tuc','Chọn dịp để xem cách chuẩn bị, thứ tự thực hiện và lời khấn tham khảo.'],
+ ['xay nha|chon nam|tim tuoi|nam cuoi','/mew-huyen-hoc/#goi-y','Chọn chủ đề và khoảng năm để tra theo phong tục.'],
+ ['xem tuoi|hop tuoi|tuoi vo chong','/mew-huyen-hoc/#nhanh','Tra tuổi theo quan niệm dân gian để tham khảo.'],
+ ['tu vi|la so|than so hoc|chi tay|xem tuong|phong thuy','/mew-huyen-hoc/#xem','Các nội dung luận giải chỉ mang tính tham khảo và giải trí.'],
+ ['tiet kiem (tien|hang thang)|quy du phong|muc tieu tiet kiem|^tiet kiem$','/mew-gia-dinh/#tietkiem','Nhập số tiền muốn dành, khoản đã có và thời hạn để tính mức góp mỗi tháng.'],
+ ['ngan sach gia dinh|chi tieu|quan ly tien|lap ngan sach|tien bac','/mew-gia-dinh/#chi','Nhập thu nhập, các khoản chi và trả nợ. Bấm Thử số mẫu để tính số dư.'],
+ ['dau tu|lai kep','/mew-gia-dinh/#dautu','So hai kịch bản góp tiền, kể cả khi lợi suất âm.'],
+ ['kiem tien (voi |bang )?ai|bao gia','/mew-ai/#kiem-tien','Thử tính giá một dịch vụ từ số giờ, đơn giá và chi phí.'],
+ ['kiem tien|kiem them|huong nghiep|cong viec|viec lam|tai chinh|xu huong nghe','/mew-gia-dinh/#tai-chinh','Chọn kỹ năng, thời gian và ngân sách để thử một hướng nghề trong 30 ngày.'],
+ ['excel|bao cao doanh thu|doi soat','/mew-ai/#bai/bao-cao','Thử đối chiếu doanh thu hai ngày và tìm chênh lệch trên dữ liệu mẫu.'],
+ ['prompt|cau lenh','/mew-ai/#kho-prompt','Chọn một công việc để lấy câu lệnh mẫu rồi tự chỉnh.'],
+ ['hoc ai|mew ai|tri tue nhan tao|ung dung ai','/mew-ai/#ung-dung','Chọn lĩnh vực và thời gian rảnh để bắt đầu bài thực hành.'],
+ ['xay kenh|lam kenh|dang bai','/bi-quyet/','So sánh các nền tảng rồi thử lịch đăng trong một tuần.'],
+ ['bieng an|khong chiu an|thuc don|nau gi|bua com|dinh duong','/mew-gia-dinh/#bua-com','Xem thực đơn gợi ý và danh sách đi chợ. Đây là gợi ý bữa cơm chung cho gia đình.'],
+ ['day con|nuoi con|day tre|day thi','/mew-gia-dinh/#cung-con','Chọn nhóm tuổi để xem tình huống và lời gợi ý.'],
+ ['vo chong|hon nhan|hanh phuc gia dinh|cai nhau','/mew-gia-dinh/#gan-nhau','Chọn chuyện đang bận lòng để thử một câu mở đầu.'],
+ ['the duc|tap luyen|van dong','/mew-gia-dinh/#van-dong','Chọn nhóm tuổi để xem buổi tập gợi ý.']
+].map(([s,u,h])=>[new RegExp('(?:^| )('+s+')(?: |$)'),u,h]);
+function suggest(q){
+ const key=norm(q),hit=tips.find(([test])=>test.test(key));
+ if(!hit)return null;
+ const [,url,hint]=hit;
+ return {url,title:lookup.get(url)[1],hint};
+}
+function answer(q){
+ const r=suggest(q);
+ return r?{y:'chuyen-trang',chu:r.hint,the:[],them:[r.title+' →',r.url.slice(1)],goi:['Lịch âm hôm nay','Học Excel','Chi tiêu gia đình','Đi chơi với bé']}:null;
+}
+const lang=document.documentElement.lang==='en',t=(a,b)=>lang?b:a;
+const path=location.pathname.replace(/index\.html$/,'');
+const current=lookup.get(path);
+if(!current||document.getElementById('mw-sheet'))return;
+const home=path==='/',catalog=lang?en:[...vi,...ai];
+function results(q){
+ const key=norm(q),words=[...new Set(key.split(' ').filter(w=>w.length>1))],pick=!lang&&suggest(q);
+ if(!key)return [];
+ return catalog.map(([u,label,desc])=>{
+   const title=' '+norm(label)+' ',tags=' '+norm(desc)+' ';
+   const points=words.reduce((a,w)=>a+(title.includes(' '+w+' ')?5:tags.includes(' '+w+' ')?2:0),0);
+   return [u,label,(pick&&pick.url===u?200:0)+(title.includes(key)?45:tags.includes(key)?24:0)+points];
+ }).filter(r=>r[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,9);
+}
+const key='mew:star:v1';
+const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+function list(){
+ let data=read(key,[]);
+ return Array.isArray(data)?[...new Set(data.filter(u=>lookup.has(u)))]:[];
+}
+function allSaved(){
+ const rows=list(),a=read('mew-ai:saved',[]),x=read('mew-ai:find-x9:v1',{});
+ return [...new Set([...rows,...ai.filter(([url])=>{
+   const id=url.split('#bai/')[1];
+   return id.startsWith('x9-')?x[id]?.saved===true:Array.isArray(a)&&a.includes(id);
+ }).map(r=>r[0]).reverse()])];
+}
+const $=s=>document.querySelector(s);
+const el=(tag,cl='',txt='')=>{const a=document.createElement(tag);if(cl)a.className=cl;if(txt)a.textContent=txt;return a};
+const urlOf=u=>new URL(lookup.has(u)?u:path,location.origin).href;
+const icon=name=>{
+ const d={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
+ return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+};
+function button(label,fn,ico,cls=''){
+ const b=el('button',cls);b.type='button';if(ico)b.innerHTML=icon(ico);b.append(label);b.addEventListener('click',fn);return b;
+}
+const sheet=el('dialog','mw');sheet.id='mw-sheet';sheet.setAttribute('aria-labelledby','mw-title');
+const bar=el('div','mw-head'),heading=el('h2');heading.id='mw-title';
+const content=el('div','mw-content'),status=el('p','mw-status');status.setAttribute('role','status');
+const close=button('',()=>sheet.close(),'close');close.setAttribute('aria-label',t('Đóng','Close'));bar.append(heading,close);
+sheet.append(bar,content,status);document.body.append(sheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientX!==0){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}});
+function open(title,...nodes){
+ heading.textContent=title;content.replaceChildren(...nodes);status.textContent='';
+ if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
+}
+function link(u,label,cls='mw-row'){
+ const a=el('a',cls);a.href=u;a.append(el('span','',label));a.insertAdjacentHTML('beforeend',icon('arrow'));
+ a.onclick=()=>{
+  if(!u.startsWith('/en/')&&!u.startsWith('/mew-'))try{sessionStorage.setItem('xem-vi','1')}catch{}
+  if(sheet.open)sheet.close();if($('#menu')?.open)$('#menu').close();
+  if(location.pathname===a.pathname&&location.hash===a.hash&&a.hash)document.getElementById(a.hash.slice(1))?.scrollIntoView();
+ };return a;
+}
+const notify=(type)=>{
+ const frame=$('iframe[src*="luot-xem.html"]');
+ if(frame)frame.contentWindow?.postMessage({mew:type},location.origin);
+ else if(typeof window.gtag==='function')window.gtag('event','select_content',{content_type:'mew',content_id:type});
+};
+const pill=el('span','mw-count');
+function sync(){
+ const saved=list(),count=allSaved().length;pill.hidden=!count;pill.textContent=count;
+ document.querySelectorAll('.mw button[data-star]').forEach(b=>{
+   const on=saved.includes(b.dataset.star);
+   b.setAttribute('aria-pressed',on);b.lastChild.nodeValue=on?t('Đã lưu','Saved'):t('Lưu','Save');
+   b.setAttribute('aria-label',(on?t('Bỏ lưu ','Unsave '):t('Lưu ','Save '))+lookup.get(b.dataset.star)[1]);
+ });
+}
+function star(u){
+ const b=button(t('Lưu','Save'),()=>{
+  const values=list(),remove=values.includes(u);
+  try{localStorage.setItem(key,JSON.stringify(remove?values.filter(x=>x!==u):[u,...values]))}
+  catch{open(t('Không lưu được','Unable to save'),t('Trình duyệt đang chặn lưu trữ. Bạn có thể sao chép liên kết.','Storage is unavailable. Copy the link instead.'),button(t('Chia sẻ','Share'),()=>share(u),'share'));return}
+  sync();if(!remove)notify('save');if(sheet.open&&content.querySelector('.mw-saved'))savedView();
+ },'save');b.dataset.star=u;return b;
+}
+function savedView(){
+ const group=el('div','mw-saved'),rows=allSaved();
+ for(const u of rows){
+   const row=el('div','mw-line'),a=link(u,lookup.get(u)[1]);row.append(a);
+   if(u.includes('#bai/'))a.firstChild.append(el('small','',u.includes('oppo-')?'OPPO Find X9':'Mew AI'));
+   else row.append(star(u));group.append(row);
+ }
+ if(!rows.length)group.append(el('p','mw-empty',t('Chưa có mục nào. Bấm Lưu ở trang, địa điểm hoặc chủ đề yêu thích.','Use Save on a page, place or topic you like.')));
+ open(t('Đã lưu trên máy này','Saved on this device'),group,el('p','mw-tip',t('Chỉ lưu trong trình duyệt này. Xóa dữ liệu trang sẽ mất danh sách. Bài AI và OPPO có thể bỏ lưu khi mở bài.','Stored only in this browser. Clearing site data removes this list. Manage AI and OPPO lessons on their pages.')));
+ sync();
+}
+function share(u=path){
+ if(!lookup.has(u))u=path;
+ const title=lookup.get(u)[1],url=urlOf(u),buttons=el('div','mw-options');
+ const addr=el('input');addr.type='text';addr.readOnly=true;addr.value=url;addr.setAttribute('aria-label',t('Liên kết công khai','Public link'));addr.onclick=()=>addr.select();
+ async function copy(){
+  try{await navigator.clipboard.writeText(url)}
+  catch{
+    addr.focus();addr.select();
+    try{if(!document.execCommand('copy'))throw Error()}catch{status.textContent=t('Nhấn giữ liên kết để sao chép.','Select the link to copy it.');return false}
+  }
+  notify('copy');status.textContent=t('Đã chép liên kết.','Link copied.');return true;
+ }
+ const external=(name,href,action)=>{
+   const a=el('a','',name+' ↗');a.href=href;a.rel='noopener noreferrer';a.target='_blank';a.onclick=()=>notify(action);return a;
+ };
+ const zalo=button('Zalo',async()=>{
+  if(navigator.share){
+   try{await navigator.share({url,title});notify('share-device');return}catch(err){if(err.name==='AbortError')return}
+  }
+  const ok=await copy();if(!sheet.open||!addr.isConnected)return;
+  status.textContent=ok?t('Đã chép. Mở Zalo rồi dán vào cuộc trò chuyện.','Copied. Paste the link into a Zalo chat.'):t('Chép đường dẫn ở trên rồi dán vào Zalo.','Copy the link above and paste into Zalo.');
+  status.append(external(t('Mở Zalo Web','Open Zalo Web'),'https://chat.zalo.me/','zalo-web'));
+ });
+ buttons.append(zalo,external('Facebook','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'facebook'),button(t('Chép liên kết','Copy link'),copy));
+ open(t('Chia sẻ','Share'),el('strong','',title),addr,buttons,el('p','mw-tip',t('Chỉ chia sẻ đường dẫn công khai. Trên điện thoại, chọn Zalo hoặc ứng dụng khác trong bảng chia sẻ của máy.','Only the public URL is shared. Choose Zalo or another app in the share sheet on your phone.')));
+}
+function browse(search=false){
+ const field=el('input');field.type='search';field.autocomplete='off';field.maxLength=120;field.placeholder=t('Thử “lịch âm”, “Excel”, “chi tiêu”…','Try “metro”, “food”, “kids”…');field.setAttribute('aria-label',t('Tìm nội dung','Search the guide'));
+ const group=el('div','mw-list');group.setAttribute('aria-live','polite');
+ const show=()=>{
+  group.replaceChildren();
+  const q=field.value.trim(),pick=!lang&&suggest(q);
+  if(q){
+   if(pick)group.append(el('p','mw-answer',pick.hint));
+   const r=results(q);if(!r.length)group.append(el('p','mw-tip',t('Chưa thấy chủ đề phù hợp. Thử từ khóa ngắn hơn hoặc chọn một trang bên dưới.','No results. Try a shorter phrase or choose a page below.')));
+   else {for(const [u,label] of r)group.append(link(u,label));return}
+  }
+  const groups=lang?[['Saigon guide',[0,1,2,3,4]],['Plan your day',[5,6,7,8,9,10,11,12,13]]]:
+   [['Khám phá Sài Gòn',[0,1,2,3,4]],['Học & làm việc',[7,8,5,6]],['Chuyện nhà mình',[9,10]]];
+  for(const [title,ids] of groups){
+    group.append(el('strong','mw-tag',title));
+    for(const i of ids)group.append(link(catalog[i][0],catalog[i][1]));
+  }
+  if(!lang)group.append(link('/mew-gia-dinh/#tai-chinh','Tài chính & hướng nghiệp'),link('/mew-huyen-hoc/#lich','Lịch âm hôm nay'));
+  else group.append(el('strong','mw-tag','In Vietnamese'),...[7,9,10].map(i=>link(vi[i][0],vi[i][1])));
+ };
+ field.oninput=show;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();group.querySelector('a')?.click()}};
+ show();open(t('Khám phá cùng Mèo','Explore with Mèo'),field,group);if(search)field.focus();
+}
+function actions(u){
+ const box=el('div','mw mw-actions');box.append(star(u),button(t('Chia sẻ','Share'),()=>share(u),'share'));return box;
+}
+function mount(){
+ if(path==='/mew-huyen-hoc/'){
+   const cal=$('#lich .calendar');
+   if(cal)cal.append(actions(path+'#lich'));
+ }
+ const host=el('div','mw mw-bar'+(home?' mw-home':'')+(path===vi[10][0]?' mw-dark':''));
+ const line=el('div','mw-line'),left=button(t('Chuyên trang','Explore'),()=>browse(),'grid','mw-menu');
+ const saved=button(t('Thư viện','Library'),savedView,'save');saved.append(pill);
+ const search=button(home?'Bạn muốn tìm gì?':t('Tìm','Search'),()=>browse(true),'search','mw-search');
+ line.append(left,search,saved,star(path),button(t('Chia sẻ','Share'),()=>share(),'share'));
+ host.append(line);
+ if(home){
+  const cards=el('div','mw-cards');
+  for(const [id,ico,subtitle] of [[7,'spark','Học & ứng dụng'],[9,'heart','Chăm sóc tổ ấm'],[10,'moon','Lịch âm & phong tục'],[33,'wallet','Nghề & tiền bạc']]){
+    const u=vi[id][0],a=link(u,id===33?'Tài chính':vi[id][1],'mw-card');a.lastChild.remove();a.insertAdjacentHTML('afterbegin',icon(ico));a.lastChild.append(el('small','',subtitle));cards.append(a);
+  }
+  host.append(cards);
+ }
+ const nav=$('nav.tc')||$('header');
+ if(nav)nav.after(host);else document.body.prepend(host);
+ if($('#xem[open] .ruot .more')&&lookup.has(path+location.hash)){
+  const more=$('#xem .ruot .more');more.querySelector('.go button.nut.sang')?.remove();place(more,location.hash.slice(1));
+ }
+ if(home){$('.mew-center')?.remove();document.querySelectorAll('header .ai-tren,header .sao-tren').forEach(node=>node.remove())}
+ const menu=$('#menu .mn-ruot');
+ if(menu){
+  const extras=el('div','mw mw-extra');
+  const entries=lang?[[en[0][0],'Explore Saigon'],[en[4][0],'Passport']]:[[vi[9][0],'Mew Gia Đình'],[vi[10][0],'Mew Huyền Học'],[vi[33][0],'Tài chính']];
+  for(const [u,label] of entries)extras.append(link(u,label,'mw-short'));
+  extras.append(button(t('Đã lưu','Saved'),()=>{$('#menu').close();savedView()},'save'));menu.prepend(extras);
+ }
+ for(const [u] of catalog){
+  if(!u.startsWith(path+'#')||u.includes('#bai/'))continue;
+  const section=document.getElementById(u.split('#')[1]);
+  if(section?.matches('section')&&!section.hidden){
+    const h=section.querySelector('h2');
+    if(h?.parentElement.matches('.sectionHead'))h.parentElement.after(actions(u));
+    else if(h&&!h.closest('button,a,summary')&&!section.matches('#lich.sky')&&!h.parentElement.matches('.line,.title,.head,.headRow,.heading,.sectionHead'))h.after(actions(u));
+  }
+ }
+ if(path===vi[10][0]){
+  document.querySelectorAll('#riteTabs,#families,#findModes').forEach(g=>g.addEventListener('click',e=>{if(e.target.closest('button'))notify(g.id==='riteTabs'?'customs':'calendar-tool')}));
+  $('#browse')?.addEventListener('click',()=>notify('calendar-month'));
+  $('#goi-y')?.append(linkGroup([['/mew-gia-dinh/#gan-nhau','Chuyện vợ chồng'],['/mew-gia-dinh/#chi','Ngân sách gia đình']]));
+ }
+ function linkGroup(entries){const g=el('div','mw mw-links');for(const [u,l] of entries)g.append(link(u,l,'mw-short'));return g}
+ if(path===vi[6][0])$('#mot-tuan')?.querySelector('.in')?.append(linkGroup([['/mew-ai/#bai/video-ngan','Viết kịch bản bằng AI'],['/mew-ai/#bai/goi-noi-dung','Làm nội dung cho cửa hàng']]));
+ const mo=$('#moneyNav');
+ if(mo){
+   const shortcuts=el('div','mw mw-links');
+   for(const [u,l] of [['/mew-ai/#bai/bao-cao','Thử đối soát Excel'],['/mew-ai/#bai/goi-bao-cao','Làm báo cáo cho cửa hàng'],['/mew-ai/#kiem-tien','Tính giá dịch vụ'],['/bi-quyet/#mot-tuan','Lập lịch đăng bài']])shortcuts.append(link(u,l,'mw-short'));
+   $('#nghe .primary').before(shortcuts);
+   document.addEventListener('click',e=>{
+    const b=e.target.closest('#moneyNav button,#moneyBox button[data-go]');
+    if(!b||!e.isTrusted)return;
+    const id=b.dataset.panel||b.dataset.go;
+    notify('finance-'+id);
+    history.replaceState(history.state,'','#'+(id==='nghe'?'tai-chinh':id));
+   });
+   const route=()=>{
+     const id=location.hash.slice(1);
+     const match=[...mo.querySelectorAll('button')].find(b=>b.dataset.panel===id);
+     if(match){match.click();requestAnimationFrame(()=>mo.scrollIntoView({block:'start'}))}
+     else if(id==='tai-chinh'&&$('#nghe').hidden)mo.querySelector('button').click();
+   };
+   addEventListener('hashchange',route);route();
+   for(const pane of document.querySelectorAll('#moneyBox .pane:not(#nghe)'))pane.querySelector('h3').after(actions(path+'#'+pane.id));
+ }
+ if(path==='/xu-huong/'){
+  for(const id of ['nguoi','show']){
+   const sec=document.getElementById(id),p=sec?.querySelector('.lead'),month=p?.textContent.match(/(\d{1,2})\/(20\d\d)/);
+   if(month&&Date.now()>Date.UTC(+month[2],+month[1]+1,1))p.before(el('span','mw-archive','Tư liệu tháng '+month[0]));
+  }
+ }
+ addEventListener('storage',sync);addEventListener('pageshow',sync);
+ document.addEventListener('click',e=>{if(e.target.closest('[data-save]'))setTimeout(sync,0)});
+ sync();
+}
+function place(box,id){
+   const u=path+'#'+id;if(!lookup.has(u))return;
+   box.append(actions(u));sync();
+ }
+ window.MewTools={suggest,answer,share,actions,sync,place};
+mount();
+})();

@@ -120,6 +120,10 @@ const row=a=>'<button class="row" data-open="'+a.id+'">'+img(a)+'<span><b>'+a.ti
 const tripLink=d=>'<a class="row" href="'+site+d[1]+'">'+icon('map')+'<span><b>'+d[0]+'</b><small>Du lịch cùng Mèo</small></span></a>';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 function search(q,ask){
+ const tip=window.MewTools?.suggest(q);
+ if(tip&&!tip.url.startsWith('/mew-ai/#')){
+   return '<a class="row" href="'+tip.url+'">'+icon('map')+'<span><b>'+tip.title+'</b><small>'+tip.hint+'</small></span></a>';
+ }
  const key=norm(q), terms=key.split(' ').filter(t=>t.length>=2&&!['minh','toi','muon','cach','lam','cho','voi','gi','nao','nha','the','giup','meo','cua','co','theo','can','dung','trong','va','mot','hay','ai'].includes(t));
  if(!key||!terms.length)return (ask?lessons.slice(0,3):trends.slice(0,3)).map(row).join('');
  const match=(s,t)=>(' '+norm(s)+' ').includes(' '+t+' ');
@@ -169,7 +173,8 @@ function article(a){
  (a.source?'<a class="ref" href="'+a.source[1]+'" target="_blank" rel="noopener">Đọc nguồn từ '+a.source[0]+'</a>':'')+
  (a.source2?'<a class="ref" href="'+a.source2[1]+'" target="_blank" rel="noopener">Chi tiết về '+a.source2[0]+'</a>':'')+
  (a.id==='lich-trinh'||a.id==='gemini-live'?'<a class="ref" href="'+site+'#tuyen">Xem tuyến đi bộ trên trang du lịch</a>':'')+
- '<div class="inline"><button class="btn outline" data-save="'+a.id+'"></button>'+(isLesson(a)?'<button class="btn outline" data-done="'+a.id+'" aria-pressed="'+done.has(a.id)+'">'+icon('check')+(done.has(a.id)?'Đã học xong':'Đánh dấu đã học')+'</button>':'')+'<button class="textBtn" data-action="share">Chép liên kết</button></div>'+(more?'<h3>Thử làm tiếp</h3>'+row(more):'')+'</article>';
+ (['goi-bao-cao','goi-video','goi-noi-dung','bao-cao'].includes(a.id)?'<a class="ref" href="/mew-gia-dinh/#thu">So thu nhập sau chi phí mỗi giờ →</a>':'')+
+ '<div class="inline"><button class="btn outline" data-save="'+a.id+'"></button>'+(isLesson(a)?'<button class="btn outline" data-done="'+a.id+'" aria-pressed="'+done.has(a.id)+'">'+icon('check')+(done.has(a.id)?'Đã học xong':'Đánh dấu đã học')+'</button>':'')+'<button class="textBtn" data-action="share">Chép liên kết</button><button class="textBtn" data-action="social">Chia sẻ</button></div>'+(more?'<h3>Thử làm tiếp</h3>'+row(more):'')+'</article>';
 }
 function openPanel(type,value='',push=true){
  if(push){
@@ -187,7 +192,7 @@ function openPanel(type,value='',push=true){
  }else if(type==='search'||type==='ask'){
  const ask=type==='ask';label=ask?'Hỏi Mèo':'Tra cứu';
  html=(ask?'<img class="guide" width="68" height="68" src="./assets/mew.webp?v=2" alt="Mew AI">':'')+heading(ask?'Bạn đang muốn làm gì?':'Tìm kiếm trên Mew AI')+
- (ask?'<p class="copyIntro">Mew AI tìm bài học và địa điểm theo từ khóa. Bạn có thể gõ tiếng Việt không dấu.</p>':'')+
+ (ask?'<p class="copyIntro">Tìm bài học, địa điểm, tài chính, gia đình và lịch âm theo từ khóa. Bạn có thể gõ tiếng Việt không dấu.</p>':'')+
  '<input class="searchInput" type="search" aria-label="Từ khóa" placeholder="Thử tìm Excel, video, đi Sài Gòn…" maxlength="160"><div class="chips">'+['Báo cáo Excel','Kiếm tiền','Video','Du lịch'].map(s=>'<button class="chip" data-query="'+s+'">'+s+'</button>').join('')+'</div><div id="matches" aria-live="polite"></div>';
  }else if(type==='progress'||type==='saved'){
  const learn=type==='progress',items=learn?lessons.filter(a=>done.has(a.id)):[...saved].reverse().map(find);
@@ -258,7 +263,8 @@ document.addEventListener('click',e=>{
  case 'expand':expanded=!expanded;drawTrends();break;
  case 'reset':currentField='Tất cả';$('#minutes').value='999';limit=6;drawLessons();break;
  case 'more':limit=limit===6?lessons.length:6;drawLessons();if(limit===6)$('#ung-dung').scrollIntoView();break;
- case 'share':copy(location.href.split('#')[0]+'#bai/'+viewer.at(-1).value);break;
+ case 'social':window.MewTools?.share('/mew-ai/#bai/'+viewer.at(-1).value);break;
+ case 'share':copy(location.origin+location.pathname+'#bai/'+viewer.at(-1).value);break;
  case 'back':{viewer.pop();const v=viewer.at(-1);if(v)openPanel(v.type,v.value,false);break}
  case 'close':panel.close();break;
  case 'search':case 'about':case 'saved':case 'ask':case 'progress':case 'travel':openPanel(d.action);break;
@@ -266,7 +272,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!panel.open)menu(false);
- if(e.key==='/'&&!panel.open&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openPanel('search')}
+ if(e.key==='/'&&!document.querySelector('#mw-sheet[open]')&&!panel.open&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openPanel('search')}
 });
 function activeLink(){
  let id='trang-chu';for(const sec of $$('main>section'))if(sec.getBoundingClientRect().top<=115)id=sec.id;

@@ -61,6 +61,23 @@ const muc=(e,kieu)=>{
   if(e.mo_ta)n.append(el('p','mt',e.mo_ta));
   const go=el('p','lk');
   if(!e.chua_ro_noi)go.append(duong(e));if(gan(e)&&!e.le&&!e.chua_ro_noi)go.append(ganDo(e));
+  if(!e.chua_ro_den){
+    const day=Math.max(e.a,nay),fmt=d=>new Date(d*86400000).toISOString().slice(0,10).replaceAll('-','');
+    const add=el('button','gan-do',EN?'Save date · '+dm(day):'Lưu lịch '+dm(day));add.type='button';
+    add.title=EN?'Download all-day reminder':'Tải nhắc lịch cả ngày, xem giờ trong mô tả';
+    add.onclick=()=>{
+      const escape=s=>String(s).replaceAll('\\','\\\\').replace(/\r?\n|\r/g,'\\n').replace(/[,;]/g,'\\$&');
+      const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mew//Saigon//VI','BEGIN:VEVENT',
+        'UID:'+encodeURIComponent(e.id||e.ten)+'-'+fmt(day)+'@mew08398.github.io',
+        'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+        'DTSTART;VALUE=DATE:'+fmt(day),'DTEND;VALUE=DATE:'+fmt(day+1),
+        'SUMMARY:'+escape(e.ten),'LOCATION:'+escape(e.dia_diem||''),
+        'DESCRIPTION:'+escape([g.textContent,e.nguon?.[0]?.[1]].filter(Boolean).join(' · ')),
+        'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+      const a=el('a'),url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));
+      a.href=url;a.download='Mew-'+fmt(day)+'.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    };go.append(add);
+  }
   n.append(go,dongNguon(e.nguon));li.append(o,n);return li;
 };
 const veSapToi=()=>{
