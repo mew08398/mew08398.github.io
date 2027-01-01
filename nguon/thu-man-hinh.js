@@ -22,7 +22,7 @@ const do1=(w,d,goc=d.body)=>{const ra=new Set(),R=d.documentElement.clientWidth;
     if(!cuon&&(r.right>R+1.5||r.left<-1.5&&r.left>-900)&&!/vh|sr-only|visually|boqua/.test(e.className))ra.add('lệch ra ngoài '+Math.round(r.left)+'→'+Math.round(r.right)+' '+ten(e));
     const chu=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
     if(chu&&/hidden|clip/.test(c.overflowX+c.overflowY)&&c.webkitLineClamp==='none'&&(e.scrollWidth>e.clientWidth+1&&c.display!=='inline'||e.scrollHeight>e.clientHeight+3)&&e.clientWidth>2)ra.add('chữ bị cắt '+e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight+' '+ten(e));
-    if(chu&&!/hidden|clip|auto|scroll/.test(c.overflowX)&&c.display!=='inline'&&e.clientWidth&&e.scrollWidth>e.clientWidth+2&&/BUTTON|^A$|TD|TH|SPAN|DT|DD|H\d|^P$|LABEL|DIV/.test(e.tagName))ra.add('chữ tràn khung '+e.scrollWidth+'/'+e.clientWidth+' '+ten(e));
+    if(chu&&!/hidden|clip|auto|scroll/.test(c.overflowX)&&c.display!=='inline'&&e.clientWidth&&e.scrollWidth>e.clientWidth+2)ra.add('chữ tràn khung '+e.scrollWidth+'/'+e.clientWidth+' '+ten(e));
     if(chu&&parseFloat(c.fontSize)<10.4)ra.add('chữ nhỏ '+c.fontSize+' '+ten(e));
     if(e.tagName==='IMG'&&e.complete&&!e.naturalWidth&&e.getAttribute('src'))ra.add('ảnh hỏng '+e.src)}
   return ra};

@@ -45,7 +45,7 @@
 .tau .ga-nghi small{display:block;color:#0b6043;font-size:14px;font-weight:700}
 .tau .ga-ten{font-weight:700;line-height:1.4}
 .tau .ga-nghi p{font-size:15px;margin:5px 0;color:#354741;line-height:1.5}
-.tau .ga-nghi div{display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:13px}
-.tau .ga-nghi div a{padding:10px 2px}.tau .ga-nghi div a:first-child{background:#0b5945;color:white}
+.tau .ga-nghi div{margin-top:10px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:13px}
+.tau .ga-nghi div a{padding:10px 2px;margin:0}.tau .ga-nghi div a:first-child{background:#0b5945;color:white}
 .ga-tat a:focus-visible,.ga-nghi a:focus-visible{outline:3px solid #c8201a}
 @media(max-width:640px){.ga-tat strong{width:100%}.tau .ga-nghi div a:first-child{font-size:13px}.tau .ga-nghi div{gap:6px}}

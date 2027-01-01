@@ -26,5 +26,5 @@
 .nhay{gap:2px;padding-bottom:20px}.nhay a{padding:8px 1px;font-size:13.5px}.nhay i{width:54px;height:54px}
 .cn-dau{gap:14px}.cn-dau i{width:48px;height:48px;border-radius:15px}.cn-dau svg{width:28px;height:28px}.cn-dau h2{font-size:28px}
 .cn-the,.cn-the.bon,.cn-cau,.troi{grid-template-columns:1fr;gap:10px}.cn-the li{padding:15px 16px}.cn-the{margin-top:20px}.troi>div{padding:18px 18px 6px}
-.so{grid-template-columns:1fr 1fr;gap:10px}.so a{padding:12px 14px}.so b{font-size:28px}.so li:last-child b{font-size:20px;line-height:32px}
+.so{grid-template-columns:1fr 1fr;gap:10px}.so a{padding:12px 14px}.so b{font-size:28px}.so li:last-child b{font-size:clamp(14px,4.6vw,20px);line-height:32px}
 .gio-dep li{grid-template-columns:108px 1fr;gap:14px}.gio-dep img{width:108px;height:92px}#to-chu{padding:20px 18px 26px}}
