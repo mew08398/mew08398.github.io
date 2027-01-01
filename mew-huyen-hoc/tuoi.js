@@ -17,6 +17,88 @@
    return {label,y,can:(y-4)%10,chi:l.animal,element,name:l.yearName,nap:l.nap};
  }
  const {lead,lines,fix,relation}=Dao;
+ // Quan hệ địa chi, Tý = 0. Dùng chung cho điểm theo năm, chi ngày Bát tự, sinh con và hợp tác.
+ // Thứ tự xét: lục hợp kèm hình hoặc phá, rồi hợp, rồi xung hại hình, rồi phá hoặc tự hình, còn lại bình hòa.
+ const pairKey=(x,y)=>Math.min(x,y)+'-'+Math.max(x,y);
+ const HINH=['0-3','2-5','5-8','2-8','1-10','7-10','1-7'],TU_HINH=[4,6,9,11],PHA=['0-9','3-6','5-8','2-11','1-4','7-10'];
+ function chiRel(x,y){
+   const gap=Math.abs(x-y),sum=(x+y)%12,k=pairKey(x,y);
+   const base=gap===0?0:sum===1?1:gap%4===0?2:gap===6?3:sum===7?4:5;
+   const hinh=HINH.includes(k),tu=gap===0&&TU_HINH.includes(x),pha=PHA.includes(k),extra=hinh||tu||pha;
+   const names=[];
+   if(base!==5||!extra)names.push(['Cùng con giáp','Lục hợp','Cùng nhóm tam hợp','Lục xung','Lục hại','Bình hòa theo nhóm đang xét'][base]);
+   if(hinh)names.push('tương hình');if(tu)names.push('tự hình');if(pha)names.push('lục phá');
+   const z=names.join(', ').replace(/^./,c=>c.toUpperCase());
+   const level=base===1&&(hinh||pha)?1:base===1||base===2?2:base===3||base===4||hinh?3:pha||tu?4:5;
+   return {base,hinh,tu,pha,extra,z,level,score:[0,1.5,3,0,1,1.5][level]};
+ }
+ function chiNotes(cr,a,b){
+   const out=[];
+   if(cr.hinh)out.push('Hai chi thuộc một cặp tương hình. Chữ hình gợi sự cọ xát, dễ khiến hai người góp ý nhau quá thẳng hoặc giữ ý quá lâu. Đây là lời nhắc về cách nói, không phải điềm xấu.');
+   if(cr.tu)out.push('Cùng chi '+Lich.chi[a]+' thuộc nhóm tự hình. Hai người dễ giống nhau ở cả điểm mạnh lẫn điểm khó buông, nên đôi khi cùng giữ ý mà không ai nói ra.');
+   if(cr.pha)out.push('Hai chi thuộc một cặp lục phá. Chữ phá gợi những dự định dễ bị xáo trộn giữa chừng khi hai người chưa thống nhất thứ tự ưu tiên.');
+   if(cr.level===1)out.push('Vì vừa hợp vừa có '+(cr.hinh&&cr.pha?'hình và phá':cr.hinh?'hình':'phá')+', Mew chỉ tính địa chi ở mức trung bình.');
+   return out.join(' ');
+ }
+ function chiFix(cr){
+   const out=[];
+   if(cr.base===3)out.push('Thống nhất lúc nào cần quyết nhanh và lúc nào cần chờ. Nếu đang nóng, hẹn một giờ cụ thể để bàn lại và giữ đúng hẹn.');
+   if(cr.base===4)out.push('Nói thẳng điều mình mong đợi bằng một câu ngắn. Nhờ người kia nói lại bằng lời của họ trước khi cùng quyết.');
+   if(cr.hinh)out.push('Góp ý theo cách một lời ghi nhận đi kèm một đề nghị cụ thể. Tránh nhắc chuyện cũ khi đang bàn việc mới.');
+   if(cr.tu)out.push('Mỗi tuần, mỗi người nói ra một điều mình đang ngại nhắc. Người kia chỉ nghe hết rồi mới đáp.');
+   if(cr.pha)out.push('Cùng ghi vài việc lớn trong năm và thứ tự làm. Khi cần đổi kế hoạch, báo nhau trước rồi mới điều chỉnh.');
+   return out.join(' ');
+ }
+ // Bát tự theo giờ Việt Nam UTC+7, ngày đổi lúc 0 giờ. Trụ năm đổi tại Lập xuân, trụ tháng đổi tại 12 tiết.
+ // Kinh độ Mặt Trời tính xấp xỉ theo Meeus, sai lệch thường dưới vài phút. Chỉ tính trên máy, không lưu, không gửi đi.
+ const CAN=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'],HANH=['Mộc','Hỏa','Thổ','Kim','Thủy'];
+ const canHanh=c=>HANH[Math.floor(c/2)],chiHanh=z=>['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy'][z];
+ const rad=x=>x*Math.PI/180;
+ function sunLon(ms){
+   const t=(ms/86400000+2440587.5-2451545+69/86400)/36525;
+   const l=280.46646+t*(36000.76983+.0003032*t),g=357.52911+t*(35999.05029-.0001537*t);
+   const c=(1.914602-t*(.004817+.000014*t))*Math.sin(rad(g))+(.019993-.000101*t)*Math.sin(rad(2*g))+.000289*Math.sin(rad(3*g));
+   return ((l+c-.00569-.00478*Math.sin(rad(125.04-1934.136*t)))%360+360)%360;
+ }
+ const solarMonth=ms=>Math.floor(((sunLon(ms)-315)%360+360)%360/30); // 0 là tháng Dần, từ Lập xuân
+ const pillar=(c,z)=>({c,z,name:CAN[c]+' '+Lich.chi[z]});
+ function bazi(iso,time){
+   const [y,m,d]=iso.split('-').map(Number),day0=Date.UTC(y,m-1,d)-7*3600000;
+   const l=Lich.lunar(y,m,d),[dc,dz]=l.dayName.split(' ');
+   const day=pillar(CAN.indexOf(dc),Lich.chi.indexOf(dz));
+   const build=mo=>{const Y=y-(m<=2&&mo>=10?1:0),yc=((Y-4)%10+10)%10,yz=((Y-4)%12+12)%12;
+     return {year:pillar(yc,yz),month:pillar(((yc%5)*2+2+mo)%10,(mo+2)%12)}};
+   const p={day,lunarYear:l.year,known:!!time,alt:null,near:false,late:false};
+   if(time){
+     const [h,mi]=time.split(':').map(Number),at=day0+(h*60+mi)*60000,hz=Math.floor((h*60+mi+60)/120)%12;
+     Object.assign(p,build(solarMonth(at)));
+     p.near=solarMonth(at-3600000)!==solarMonth(at+3600000);
+     p.late=h>=23;
+     p.hour=pillar(((day.c%5)*2+hz)%10,hz);
+   }else{
+     const s=solarMonth(day0),e=solarMonth(day0+86399000);
+     Object.assign(p,build(s));
+     if(s!==e)p.alt=build(e);
+   }
+   return p;
+ }
+ function baziElements(p){
+   const list=[p.day];
+   if(p.hour)list.push(p.hour);
+   if(!p.alt||p.alt.year.name===p.year.name)list.push(p.year);
+   if(!p.alt||p.alt.month.name===p.month.name)list.push(p.month);
+   const have=new Set(list.flatMap(x=>[canHanh(x.c),chiHanh(x.z)]));
+   return {have,miss:HANH.filter(e=>!have.has(e)),full:!!p.hour&&!p.alt};
+ }
+ function baziScore(A,B){
+   const delta=Math.abs(A.day.c-B.day.c),r=relation(canHanh(A.day.c),canHanh(B.day.c));
+   const can=delta===5?4:[1,4].includes(r.d)?3:r.d===0?2:0;
+   const cr=chiRel(A.day.z,B.day.z),chi=cr.score===3?4:cr.score===1.5?2:cr.score;
+   const ea=baziElements(A),eb=baziElements(B);
+   const fill=(x,y)=>x.miss.every(e=>y.have.has(e))?1:0;
+   const el=fill(ea,eb)+fill(eb,ea);
+   return {delta,r,can,cr,chi,ea,eb,el,total:can+chi+el,canText:delta===5?'Ngũ hợp':r.text};
+ }
  const roles=['tình cảm và cách giữ nếp nhà','cách đồng hành cùng con','kế hoạch đón con','lịch cưới và hai bên gia đình','nếp sinh hoạt trong nhà','phân quyền và trách nhiệm'];
  const exercises=[
  ['Khi hai người cùng muốn quyết','Một người chọn phương án, người còn lại nêu điều kiện để thấy yên tâm. Đổi vai ở lần kế tiếp. Với khoản chi chung, thống nhất trước mức nào cần cả hai cùng đồng ý.'],
@@ -27,24 +109,22 @@
  ['Khi khác cách điều hành','Chia rõ ai đề xuất, ai duyệt và ai kiểm tra. Làm thử một đầu việc có thời hạn, ghi trước điều kiện dừng và cùng xem lại sau khi hoàn thành.']
  ];
  function read(a,b){
-   const gap=Math.abs(a.chi-b.chi),sum=(a.chi+b.chi)%12,delta=Math.abs(a.can-b.can);
-   const branch=gap===0?0:sum===1?1:gap%4===0?2:gap===6?3:sum===7?4:5;
-   const z=['Cùng con giáp','Lục hợp','Cùng nhóm tam hợp','Lục xung','Lục hại','Bình hòa theo nhóm đang xét'][branch];
+   const delta=Math.abs(a.can-b.can),cr=chiRel(a.chi,b.chi),branch=cr.base,z=cr.z;
    const r=relation(a.element,b.element),hard=r.d===2||r.d===3;
    const stem=['Mộc','Hỏa','Thổ','Kim','Thủy'];
    const can=i=>i.name.split(' ')[0]+' ('+(i.can%2?'âm ':'dương ')+stem[Math.floor(i.can/2)]+')';
    const sr=relation(stem[Math.floor(a.can/2)],stem[Math.floor(b.can/2)]);
    const canText=delta===5?'Ngũ hợp':delta===0?'Cùng thiên can':sr.text;
-   const risk=branch===3||branch===4;
+   const risk=cr.level===3,minor=cr.level===1||cr.level===4;
    const conflict=delta!==5&&[2,3].includes(sr.d);
-   return {a,b,r,hard,sr,conflict,branch,z,canText,canPair:can(a)+' và '+can(b),risk,tense:hard||risk||conflict};
+   return {a,b,r,hard,sr,conflict,branch,cr,z,canText,canPair:can(a)+' và '+can(b),risk,minor,tense:hard||risk||conflict||minor};
  }
  // Quy ước so sánh của Mew. Luôn truyền chồng trước, vợ sau.
  function coupleScore(q){
    const phi=Dao.match(q.a.y,q.b.y);
    const parts=[
     ['Thiên can',q.canText,q.conflict?0:q.canText==='Ngũ hợp'||[1,4].includes(q.sr.d)?2:1,2],
-    ['Địa chi',q.z,q.risk?0:[1,2].includes(q.branch)?3:1.5,3],
+    ['Địa chi',q.z,q.cr.score,3],
     ['Nạp âm',q.r.text,q.hard?0:q.r.d===0?1.5:3,3],
     ['Cung phi',phi.name,phi.good?2:0,2]
    ];
@@ -54,14 +134,73 @@
  const scoreRule='<details class="scoreRule"><summary>Cách tính điểm trên thang 10</summary>'+
    '<p>Đây là quy ước riêng của Mew để so sánh năm sinh theo quan niệm dân gian. Điểm số không dự báo hạnh phúc hôn nhân.</p>'+
    '<p><b>Thiên can · 2 điểm</b> cho ngũ hợp hoặc tương sinh, 1 điểm khi cùng hành, 0 khi tương khắc. Ưu tiên ngũ hợp.</p>'+
-   '<p><b>Địa chi · 3 điểm</b> cho lục hợp hoặc cùng nhóm tam hợp, 0 khi lục xung hoặc lục hại. Các trường hợp khác được 1,5 điểm.</p>'+
+   '<p><b>Địa chi · 3 điểm</b>, xét theo thứ tự. Lục hợp nhưng kèm hình hoặc phá (Tỵ – Thân, Dần – Hợi) được 1,5. Lục hợp hoặc cùng nhóm tam hợp được 3. Lục xung, lục hại hoặc tương hình được 0. Chỉ lục phá hoặc tự hình được 1. Các trường hợp khác được 1,5. Cặp phạm nhiều mục thì ghi đủ tên và chỉ tính điểm một lần.</p>'+
+   '<p>Tương hình gồm Tý – Mão, từng cặp trong Dần – Tỵ – Thân và trong Sửu – Tuất – Mùi. Tự hình là Thìn, Ngọ, Dậu, Hợi gặp chính nó. Lục phá gồm Tý – Dậu, Ngọ – Mão, Thân – Tỵ, Dần – Hợi, Thìn – Sửu, Tuất – Mùi.</p>'+
    '<p><b>Nạp âm · 3 điểm</b> khi tương sinh, 1,5 khi cùng hành và 0 khi tương khắc.</p>'+
    '<p><b>Cung phi · 2 điểm</b> cho Sinh Khí, Thiên Y, Diên Niên hoặc Phục Vị. Bốn quẻ còn lại được 0 điểm.</p></details>';
  function scorePanel(q){
    const {parts,total}=coupleScore(q);
-   return '<div class="scorePanel"><div><b>Điểm tham khảo</b><strong>'+fmt(total)+'/10</strong></div>'+
+   return '<div class="scorePanel"><div><b>Điểm theo năm</b><strong>'+fmt(total)+'/10</strong></div>'+
     parts.map(([label,why,value,max])=>'<div><span><b>'+label+'</b> · '+why+'</span><b>'+fmt(value)+'/'+max+'</b></div>').join('')+
     scoreRule+'</div>';
+ }
+ const dmy=iso=>iso.split('-').reverse().join('/');
+ const baziRule='<details class="scoreRule"><summary>Cách tính điểm Bát tự</summary>'+
+   '<p>Đây là quy ước riêng của Mew, tính tách với điểm theo năm và không cộng chung. Điểm số không dự báo hôn nhân tốt hay xấu.</p>'+
+   '<p><b>Can ngày · 4 điểm</b>: ngũ hợp 4, tương sinh 3, cùng hành 2, tương khắc 0. Xét ngũ hợp trước.</p>'+
+   '<p><b>Chi ngày (cung phu thê) · 4 điểm</b>: lục hợp hoặc tam hợp 4, lục hợp kèm hình hoặc phá 2, xung, hại hoặc tương hình 0, chỉ lục phá hoặc tự hình 1, còn lại 2. Dùng chung cách xét địa chi với điểm theo năm.</p>'+
+   '<p><b>Bổ sung ngũ hành · 2 điểm</b>: đếm hành của can và chi trong các trụ đã lập. Mỗi người được 1 điểm nếu không thiếu hành nào, hoặc người kia có đủ các hành mình thiếu.</p>'+
+   '<p><b>Cách lập trụ</b>: giờ Việt Nam (UTC+7), ngày đổi lúc 0 giờ. Trụ năm đổi tại Lập xuân, không theo Tết. Trụ tháng đổi tại 12 tiết, tính xấp xỉ theo kinh độ Mặt Trời. Can giờ tính theo can ngày. Không điều chỉnh theo giờ Mặt Trời thật của nơi sinh.</p></details>';
+ function baziPanel(A,B){
+   const s=baziScore(A,B),P=[A,B];
+   const alt=(p,k)=>p.alt&&p.alt[k].name!==p[k].name?p[k].name+' hoặc '+p.alt[k].name:p[k].name;
+   const cells=p=>[['Năm',alt(p,'year')],['Tháng',alt(p,'month')],['Ngày',p.day.name],['Giờ',p.hour?p.hour.name:'Chưa có giờ']]
+     .map(([k,v])=>'<span><small>'+k+'</small><b>'+v+'</b></span>').join('');
+   const table='<div class="pillars">'+P.map(p=>'<div><b>'+p.label+' · '+dmy(p.iso)+(p.hour?' · '+p.time:'')+'</b><div>'+cells(p)+'</div></div>').join('')+'</div>';
+   const parts=[['Can ngày',s.canText,s.can,4],['Chi ngày',s.cr.z,s.chi,4],['Bổ sung ngũ hành',s.el===2?'Hai người đủ hoặc bù được cho nhau':s.el===1?'Một người còn thiếu hành':'Cả hai còn thiếu hành',s.el,2]];
+   const panel='<div class="scorePanel"><div><b>Điểm Bát tự</b><strong>'+fmt(s.total)+'/10</strong></div>'+
+     parts.map(([label,why,value,max])=>'<div><span><b>'+label+'</b> · '+why+'</span><b>'+fmt(value)+'/'+max+'</b></div>').join('')+baziRule+'</div>';
+   const giver=s.r.d===1?A:B,taker=giver===A?B:A;
+   const canBody=A.day.name+' và '+B.day.name+'. Can ngày được xem là phần “tôi” của mỗi người. '+
+     (s.delta===5?'Hai can ngày thuộc một cặp ngũ hợp, gợi sự dễ hiểu ý nhau trong việc thường ngày.':
+      [1,4].includes(s.r.d)?'Can ngày của '+giver.label.toLowerCase()+' ('+canHanh(giver.day.c)+') sinh cho can ngày của '+taker.label.toLowerCase()+' ('+canHanh(taker.day.c)+'). Hình ảnh này gợi sự nâng đỡ, miễn là cả hai cùng ghi nhận công sức của nhau.':
+      s.r.d===0?'Hai can ngày cùng hành '+canHanh(A.day.c)+'. Hai người dễ có chung nhịp, nhưng cũng dễ cùng cứng ở một điểm.':
+      'Hai can ngày ở thế '+s.r.text.toLowerCase()+'. Ngũ hành gọi đây là sự tiết chế: một bên hay đặt giới hạn cho bên kia.');
+   const chiBody=Lich.chi[A.day.z]+' và '+Lich.chi[B.day.z]+'. Chi ngày được gọi là cung phu thê, gợi nếp sống chung hằng ngày. '+
+     (s.cr.level===2?'Hai chi ngày ở thế hợp, gợi sự gắn bó trong sinh hoạt thường ngày.':s.cr.level===5?'Hai chi ngày ở mức bình hòa. Sự gắn bó sẽ đến từ thói quen chung mà hai người cùng chọn.':chiNotes(s.cr,A.day.z,B.day.z)||'Cặp này gợi hai nhịp phản ứng khác nhau, là lời nhắc để hiểu nhau hơn, không nói trước chuyện hợp tan.');
+   const miss=(p,e,o)=>e.miss.length?p.label+' thiếu hành '+e.miss.join(', ')+(e.miss.every(x=>o.have.has(x))?', '+(p===A?B:A).label.toLowerCase()+' có đủ các hành này':', chưa được bù đủ')+'.':p.label+' có đủ năm hành.';
+   const full=s.ea.full&&s.eb.full;
+   const elBody=miss(A,s.ea,s.eb)+' '+miss(B,s.eb,s.ea)+' Thiếu một hành chỉ là cách đếm trong lá số, không phải điểm yếu của ai.'+(full?'':' Vì chưa đủ giờ sinh hoặc có trụ chưa chắc, kết quả này chưa đầy đủ.');
+   const notes=[];
+   for(const p of P){
+     if(p.late)notes.push(p.label+' sinh từ 23 giờ. Có phái tính giờ Tý muộn sang ngày hôm sau, khi đó trụ ngày và trụ giờ sẽ khác.');
+     if(p.alt)notes.push(p.label+' sinh đúng ngày chuyển tiết mà chưa có giờ sinh, nên '+(p.alt.year.name!==p.year.name?'trụ năm và trụ tháng':'trụ tháng')+' có thể khác. Mew ghi cả hai khả năng và chưa đưa trụ này vào phần ngũ hành.');
+     if(p.near)notes.push(p.label+' sinh sát giờ chuyển tiết. Thời điểm tiết ở đây tính xấp xỉ, nên trụ tháng có thể lệch.');
+   }
+   return '<div class="baziBox"><h3>Xem kỹ hơn theo ngày sinh</h3>'+table+panel+
+     lines('Can ngày · '+s.canText,canBody)+(s.can===0?fix('Điều hòa can ngày',Dao.bridge(s.r)):'')+
+     lines('Chi ngày · '+s.cr.z,chiBody)+([0,1].includes(s.chi)?fix(s.cr.z,chiFix(s.cr)):'')+
+     lines('Bổ sung ngũ hành',elBody)+
+     (notes.length?'<ul class="baziNotes">'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':'')+'</div>';
+ }
+ function birthBox(on){
+   let box=$('qBirth');
+   if(!box){box=document.createElement('div');box.id='qBirth';$('qInputs').after(box)}
+   box.hidden=!on;
+   box.innerHTML=on?'<details class="birthMore"><summary>Nhập ngày sinh để xem kỹ hơn</summary>'+
+    '<p class="brief">Không bắt buộc. Khi có ngày sinh dương lịch của cả hai người, Mew tự đổi ra năm âm lịch và tính thêm điểm Bát tự. Ngày giờ sinh chỉ được tính trên máy này, không gửi đi và không lưu lại.</p>'+
+    guides[0][1].map(who=>'<fieldset data-who><legend>'+who+'</legend><label>Ngày sinh dương lịch<input type="date" min="1900-01-01" max="'+Lich.now().iso+'"></label>'+
+     '<label>Giờ sinh, nếu nhớ<input type="time"></label><label class="noTime"><input type="checkbox">Không nhớ giờ</label></fieldset>').join('')+'</details>':'';
+   box.oninput=e=>{
+     const f=e.target.closest('fieldset');
+     if(f&&e.target.type==='checkbox'){const t=f.querySelector('input[type=time]');t.disabled=e.target.checked;if(e.target.checked)t.value=''}
+     openedFromList=false;hide();
+   };
+ }
+ function birthRows(){
+   const box=$('qBirth');
+   if(!box||box.hidden)return [];
+   return [...box.querySelectorAll('fieldset')].map(f=>({iso:f.querySelector('input[type=date]').value,time:f.querySelector('input[type=checkbox]').checked?'':f.querySelector('input[type=time]').value}));
  }
  function discuss(q,t){
    const {a,b,r,hard,sr,conflict,branch,z,canText,canPair,risk,tense}=q;
@@ -73,8 +212,10 @@
     'Cả hai cùng thuộc bộ '+group+'. Hai chi mới là một phần của bộ ba. Điểm đáng chú ý là khả năng cùng hướng đến một mục tiêu dù cách làm khác nhau.',
     'Hai chi nằm đối diện, cách nhau sáu vị trí. Trong chuyện '+roles[t]+', hãy nhìn xem có lúc nào một bên muốn tiến nhanh trong khi bên kia cần thêm thời gian.',
     'Theo lối ghép chi, một chi xung với chi lục hợp của bên kia. Có thể hiểu như lời nhắc về kỳ vọng chưa nói ra, tuyệt đối không gán ý xấu cho ai.',
-    'Cặp này nằm ngoài các nhóm hợp, xung, hại đang xét. Đừng cố suy diễn sự xa cách chỉ vì không thấy chữ “hợp”.'
+    'Cặp này nằm ngoài các nhóm hợp, xung, hại, hình, phá đang xét. Đừng cố suy diễn sự xa cách chỉ vì không thấy chữ “hợp”.'
    ][branch];
+   const chiText=(branch===5&&q.cr.extra?'':chiMeaning+' ')+chiNotes(q.cr,a.chi,b.chi);
+   const chiHelp=chiFix(q.cr);
    const same=a.nap===b.nap;
    const source=r.d===1?a:b,other=source===a?b:a;
    const flow=r.d===0?(same?'Cùng nạp âm gợi một nền chung. Hãy thử nhìn xem hai người có cùng coi trọng một thói quen nhưng lại diễn đạt khác nhau không.':'Cùng hành nhưng khác hình tượng. Có thể giữ chung mục tiêu trong khi cho mỗi người một cách thực hiện riêng.'):hard?'Chữ “khắc” trong ngũ hành nói đến sự tiết chế. Có thể hình dung một bên tạo lực đẩy, bên kia đặt giới hạn để tránh đi quá xa.':source.label+' mang hành '+source.element+', ở chiều sinh cho hành '+other.element+' của '+other.label.toLowerCase()+'. Đây là chiều của vòng ngũ hành, không đặt nghĩa vụ hy sinh lên bất kỳ ai.';
@@ -84,8 +225,8 @@
     (risk?'Địa chi gặp '+z.toLowerCase()+', còn nạp âm cho thấy '+r.text.replace(/^Cùng/,'cùng')+'.':'Thiên can xét theo '+canText.replace(/^Cùng/,'cùng')+', địa chi xét theo cặp '+cn+'.')+'</p>'+
     lines('Thiên can · '+canText,canPair+'. '+(canText==='Ngũ hợp'?'Hai can cách nhau năm bậc, thuộc một trong năm cặp tương hợp. Không mặc định hai can đã hóa thành hành mới.':conflict?'Ở lớp thiên can có sự tiết chế giữa hai hành. Đây là một phép xét riêng, có thể cho kết quả khác lớp nạp âm.':canText==='Cùng thiên can'?'Hai năm cùng can nên có chung tính âm dương và hành của can.':'Hai can không thuộc ngũ hợp. Ở đây chỉ so hành của từng can.'))+
     (conflict?fix('Điều hòa thiên can',Dao.bridge(sr)):'')+
-    lines('Địa chi · '+cn+' · '+z,chiMeaning)+
-    (risk?fix(z,branch===3?'Thống nhất lúc nào cần quyết nhanh và lúc nào cần chờ. Nếu đang nóng, hẹn một giờ cụ thể để bàn lại và giữ đúng hẹn.':'Nói thẳng điều mình mong đợi bằng một câu ngắn. Nhờ người kia nói lại bằng lời của họ trước khi cùng quyết.'): '')+
+    lines('Địa chi · '+cn+' · '+z,chiText.trim())+
+    (chiHelp?fix(z,chiHelp):'')+
     lines('Nạp âm · '+r.text,a.nap+' ('+Dao.image(a.y)[0].toLowerCase()+') và '+b.nap+' ('+Dao.image(b.y)[0].toLowerCase()+'). '+flow)+
     (hard?fix('Dùng hành trung gian',Dao.bridge(r)):'')+
     (t===0?Dao.couple(a.y,b.y):'')+'</article>';
@@ -155,6 +296,7 @@
   const future=i>=2&&i<=4;
   $('qHint').textContent='Nhập năm sinh âm lịch'+(future?' và năm muốn xem theo âm lịch':'')+'. '+(i===1||i===2?'Có thể chỉ nhập bố hoặc mẹ.':i===3?'Kim Lâu tính theo tuổi cô dâu.':'');
   $('qInputs').innerHTML=fields.map((label,j)=>'<label>'+label+'<input type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="'+sample[j]+'" aria-label="'+label+'"><small></small></label>').join('');
+  birthBox(i===0);
   $('lookup').value='';$('lookupResult').textContent='';$('convertYear').hidden=true;$('toggleCheck').setAttribute('aria-expanded','false');
   if(i===0&&prefill){inputs().forEach((f,j)=>f.value=sample[j]);refresh()}
  }
@@ -172,6 +314,19 @@
    const [,fields,,hint]=guides[topic],arr=inputs().map(f=>f.value.trim());
    const family=topic===1||topic===2,plan=topic>=2&&topic<=4;
    const error=s=>{$('qError').textContent=s};
+   const births=topic===0?birthRows():[],birthNotes=[];
+   for(let j=0;j<births.length;j++){
+     const {iso}=births[j];
+     if(!iso)continue;
+     if(iso<'1900-01-01'||iso>Lich.now().iso)return error(fields[j]+' · Chọn ngày sinh từ 01/01/1900 đến hôm nay.');
+     const l=Lich.lunar(...iso.split('-').map(Number));
+     births[j].year=l.year;
+     if(arr[j]!==String(l.year)){
+       birthNotes.push(fields[j]+' sinh ngày '+dmy(iso)+', thuộc năm âm lịch '+l.year+' ('+l.yearName+')'+(arr[j]?'. Điểm theo năm dùng năm '+l.year+' thay cho năm '+arr[j]+' đã nhập.':'.'));
+       arr[j]=String(l.year);inputs()[j].value=arr[j];
+     }
+   }
+   if(birthNotes.length)refresh();
    const people=[];
    for(let j=0;j<arr.length;j++){
      if(family&&j<2&&!arr[j])continue;
@@ -205,7 +360,12 @@
      const triple=family&&people.length===3&&new Set(people.map(p=>p.chi)).size===3&&people.every(p=>p.chi%4===target.chi%4);
      const brief=pairs.map(q=>q.a.label+' và '+q.b.label.toLowerCase()+' · '+q.z.toLowerCase()+' về địa chi, '+q.r.text.replace(/^Cùng/,'cùng')+' về nạp âm.').join(' ');
      summary=lead(triple?'Đủ bộ tam hợp '+people.map(p=>Lich.chi[p.chi]).join(' – '):['Duyên đôi lứa','Nếp nhà và cách gần con','Đón con năm '+target.name,'','','Cách phối hợp'][topic],brief+' '+(family?'Mỗi quan hệ có nét riêng. Khi hai phía khác nhau, người lớn nên tự thống nhất cách ứng xử, đừng đặt con vào vai hòa giải.':'Nên đọc từng lớp riêng vì can, chi và nạp âm có thể cho những góc nhìn khác nhau.'));
-     if(topic===0)summary=scorePanel(pairs[0])+summary;
+     if(topic===0){
+       const ok=births.filter(b=>b.iso);
+       const more=ok.length===2?baziPanel(...births.map((b,j)=>({...bazi(b.iso,b.time),iso:b.iso,time:b.time,label:fields[j]}))):
+         ok.length===1?'<p class="birthNote">Nhập ngày sinh của cả hai người để xem thêm điểm Bát tự.</p>':'';
+       summary=birthNotes.map(n=>'<p class="birthNote">'+n+'</p>').join('')+scorePanel(pairs[0])+more+summary;
+     }
      text=pairs.map(q=>discuss(q,topic===1&&q.b.label==='Mẹ'?0:topic)).join('');
      after=topic===0?marriage(...people):tension?fix(...exercises[topic]):lines('Việc có thể thử · '+exercises[topic][0],exercises[topic][1]);
    }
@@ -219,7 +379,7 @@
  $('qOut').onclick=e=>{const b=e.target.closest('button[data-step]');if(!b)return;const f=inputs().at(-1);f.value=+f.value+Number(b.dataset.step);refresh();show()};
  $('families').onsubmit=e=>{e.preventDefault();show()};
  $('qInputs').oninput=()=>{openedFromList=false;refresh()};
- $('quickDemo').onclick=()=>{openedFromList=false;inputs().forEach((f,i)=>f.value=guides[topic][2][i]);refresh();show()};
+ $('quickDemo').onclick=()=>{openedFromList=false;birthBox(topic===0);inputs().forEach((f,i)=>f.value=guides[topic][2][i]);refresh();show()};
  $('quickClear').onclick=()=>{setup(topic,false);inputs()[0].focus()};
  $('toggleCheck').onclick=()=>{const v=$('convertYear');v.hidden=!v.hidden;$('toggleCheck').setAttribute('aria-expanded',!v.hidden)};
  $('lookup').max=Lich.now().iso;
@@ -328,7 +488,7 @@
    const dest=members.at(-1);
    for(const person of members.slice(0,-1)){
     const q=read(person,dest);
-    concerns+=Number(q.conflict)+Number(q.risk)+Number(q.hard);
+    concerns+=Number(q.conflict)+Number(q.risk||q.cr.hinh)+Number(q.hard);
     support+=Number(q.canText==='Ngũ hợp'||(!q.conflict&&[1,4].includes(q.sr.d)))+Number([1,2].includes(q.branch))+Number([1,4].includes(q.r.d));
     notes.push((i===2?person.label+' và con · ':'')+'Thiên can · '+q.canText+'. Địa chi · '+q.z+'. Nạp âm · '+q.r.text+'.');
    }
@@ -353,7 +513,7 @@
      notes.map(n=>'<span>'+n+'</span>').join('')+'<em>Xem luận giải'+(concerns?' &amp; hóa giải':'')+' →</em></button>';
    const first=rows.slice(0,3),extra=rows.slice(3);
    const rule=i===3?'Tính riêng Tam Tai của từng người và Kim Lâu của cô dâu.':i===4?'Đối chiếu Kim Lâu, Tam Tai và ba cung Hoang Ốc thường kiêng khi làm nhà.':
-    'Mỗi quan hệ khắc của thiên can hoặc nạp âm, lục xung hay lục hại của địa chi được tính một điểm cần lưu ý. '+(i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp.';
+    'Mỗi quan hệ khắc của thiên can hoặc nạp âm được tính một điểm cần lưu ý. Địa chi gặp lục xung, lục hại hay tương hình cũng tính một điểm, cặp phạm nhiều mục vẫn chỉ tính một lần. '+(i===2?'Đối chiếu riêng với từng phụ huynh rồi cộng số mục. ':'')+'Khi bằng nhau, ưu tiên nhiều mục tương sinh, ngũ hợp, lục hợp, cùng nhóm tam hợp.';
    const names=vals.map((v,j)=>v?findModes[i][j+1].replace('Năm sinh ','').replace('của bạn','người sinh năm')+' '+v:'').filter(Boolean).join(' · ');
    return '<h3>'+findModes[i][0]+'</h3><p>Đã đối chiếu '+rows.length+' năm ('+low+'–'+high+') cho '+names+'. '+(rows[0].concerns?'Tất cả lựa chọn đều có điểm cần lưu ý. Các mục ít vướng hơn được đưa lên trước.':'Ưu tiên các năm không vướng tiêu chí đang xét.')+'</p>'+
     '<div class="matches">'+first.map(item).join('')+'</div>'+
