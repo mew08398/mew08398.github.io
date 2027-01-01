@@ -1,0 +1,71 @@
+.topics a:nth-child(5){color:#573b75;background:#efe8fb}
+@media(min-width:1101px){
+ .topics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ .topics a{padding:17px 10px;gap:9px;font-size:17px}
+ .topics small{font-size:13px}
+ .topics svg{width:41px}
+}
+@media(max-width:1100px){
+ .topics{grid-template-columns:1fr 1fr}
+ .topics a:nth-child(5){grid-column:1/-1;justify-content:center}
+ .topics a:nth-child(5) span{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .topics a:nth-child(5) small{display:inline}
+}
+#tai-chinh [hidden]{display:none!important}
+#moneyNav{scroll-margin-top:18px}
+#moneyBox{border-top:5px solid #725191}
+#moneyNav button[aria-pressed=true]{background:#563a76}
+#moneyBox h3{font-size:30px}
+#moneyBox h4{font:600 23px/1.3 var(--serif);margin:26px 0 10px}
+#moneyBox .pane>p{margin:12px 0}
+#moneyBox .primary{margin-top:18px}
+.signals,.pickers,.calcGrid,.cashGrid{display:grid;gap:13px;margin:22px 0}
+.signals,.calcGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.signals>*{background:#f5f1fc;color:#403653;border:1px solid transparent;border-radius:15px;padding:18px;font-size:14px}
+.signals b{display:block;color:#553b74;font-size:17px;line-height:1.4;margin-bottom:9px}
+.signals small{display:block;font-size:12px;margin-top:10px;color:#59476a}
+.signals a:hover{border-color:#714a8f}
+.signals>*:nth-child(2){background:#fcf4df;color:#4d3920}
+.signals>*:nth-child(3){background:#e9f4ef;color:#163f36}
+.signals>*:nth-child(2) b,.signals>*:nth-child(3) b{color:inherit}
+.pickers,.cashGrid,#saveCalc .calcGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pickers label,.calcGrid label{font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;gap:7px}
+.pickers select,.calcGrid input{box-sizing:border-box;font:400 16px 'Be Vietnam Pro',Arial,sans-serif;color:var(--ink);width:100%;min-width:0;height:49px;background:#fffcf5;border:1px solid #c9c3b3;border-radius:12px;padding:9px 12px;margin:0}
+.calcGrid input{font-variant-numeric:tabular-nums}
+.calcGrid input[aria-invalid=true]{border-color:var(--orange)}
+.moneyFocus{padding:23px;border-radius:17px;background:#163f39;color:#fffef5;margin-bottom:17px}
+.moneyFocus h3{margin:9px 0;color:#ffe3a5}
+.moneyFocus p{margin-top:10px}
+.moneyFocus small{font-weight:700;font-size:12px;letter-spacing:.08em}
+#moneyBox summary{margin-bottom:8px}
+#moneyBox details{padding:0}
+#moneyBox .quote{margin-top:15px}
+#moneyBox blockquote{font-size:21px}
+.tools{display:flex;gap:17px;margin:12px 0;align-items:center;flex-wrap:wrap}
+.tools button,.textLink{font-size:14px;font-weight:700;min-height:42px;color:var(--teal)}
+.textLink{text-decoration:underline;text-underline-offset:3px}
+.tools .example{background:#e0f2ec;border-radius:25px;padding:8px 18px}
+.tools button:hover,.textLink:hover{color:var(--orange)}
+.cashGrid{font-size:14px;margin:14px 0;display:block;color:var(--muted)}
+.cashGrid:has(.cash){display:grid}
+.cash{border-radius:15px;background:#e5f4ea;color:#1e5445;padding:18px;overflow-wrap:anywhere}
+.cash span{font-weight:700}
+.cash strong{display:block;font:600 26px var(--serif);letter-spacing:-.02em;margin:5px 0}
+.cash.short{background:#ffede4;color:#893c27}
+.findings{grid-column:1/-1;font-size:15px;color:var(--ink)}
+#bringMsg{font-size:14px;color:var(--muted)}
+#moneyBox .calcGrid label:nth-child(5):last-child{grid-column:span 2}
+#moneyBox #workCalc label:nth-child(n+4) input{background:#f6f3fc}
+@media(max-width:760px){
+ #moneyBox h3{font-size:25px}
+ .signals,.pickers,.cashGrid:has(.cash){grid-template-columns:1fr;gap:10px}
+ .signals>*{padding:15px}.signals b{font-size:16px}
+ .calcGrid{grid-template-columns:1fr 1fr;gap:12px 9px}
+ .calcGrid label{font-size:13px}.calcGrid input{padding:7px}
+ #workCalc .calcGrid label:nth-child(3n),#investCalc .calcGrid label:nth-child(3){grid-column:1/-1}
+ .moneyFocus{padding:17px}
+ .cash strong{font-size:23px}
+ #moneyBox .primary{font-size:14px;padding:11px 15px;gap:8px}
+ #moneyNav button{flex:auto}
+}
+@media(max-width:400px){#moneyBox .calcGrid{grid-template-columns:1fr}#moneyBox .calcGrid label:nth-child(5):last-child{grid-column:auto}.pickers select{font-size:15px;padding-inline:5px}}

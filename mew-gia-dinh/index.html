@@ -7,13 +7,15 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Mew Gia Đình · Hạnh phúc từ những điều nhỏ</title>
-<meta name="description" content="Cùng Mèo Siêu Quậy tập lắng nghe, đồng hành với con theo lứa tuổi, chọn bữa cơm Việt và vận động mỗi ngày. Có thử thách 7 ngày cho cả nhà.">
+<meta name="description" content="Cùng Mèo Siêu Quậy tập lắng nghe, đồng hành với con theo lứa tuổi, chọn bữa cơm Việt, vận động và quản lý tài chính gia đình. Có thử thách 7 ngày cho cả nhà.">
 <link rel="canonical" href="https://mew08398.github.io/mew-gia-dinh/">
 <meta property="og:title" content="Mew Gia Đình · Hạnh phúc từ những điều nhỏ">
 <meta property="og:image" content="https://mew08398.github.io/mew-gia-dinh/nha.webp">
 <link rel="icon" href="/anh/meo-sieu-quay-nho.webp">
 <link rel="stylesheet" href="./nha.css">
 <link rel="stylesheet" href="/mew-ai/cuon.css">
+<link rel="stylesheet" href="./tien.css">
+<script src="./tien.js" defer></script>
 <script src="./nha.js" defer></script>
 <script src="/mew-ai/cuon.js" defer></script>
 </head>
@@ -32,11 +34,12 @@
 <a class="primary" href="#gan-nhau">Tìm cách trò chuyện <span>↓</span></a></div>
 <picture><source media="(max-width:660px)" srcset="nha-nho.webp"><img src="nha.webp" alt="Cả nhà cùng cuốn gỏi trong bếp, bên cạnh là chú mèo tò mò" width="1248" height="832" fetchpriority="high"></picture>
 </div>
-<nav class="wrap topics" aria-label="Bốn chủ đề gia đình">
+<nav class="wrap topics" aria-label="Năm chủ đề gia đình">
 <a href="#gan-nhau"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27 5 16C-3 6 10 0 16 10 22 0 35 6 27 16Z"/></svg><span>Vợ chồng<small>Hiểu nhau hơn</small></span></a>
 <a href="#cung-con"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="5"/><circle cx="23" cy="15" r="4"/><path d="M3 27a9 9 0 0 1 18 0m-2-4a6 6 0 0 1 10 4"/></svg><span>Nuôi dạy con<small>Theo lứa tuổi</small></span></a>
 <a href="#bua-com"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14h26q-1 12-13 12T3 14zm8 14h10M10 10q3-2 0-6m6 6q3-2 0-6m6 6q3-2 0-6"/></svg><span>Bữa cơm nhà<small>Thực đơn 7 ngày</small></span></a>
 <a href="#van-dong"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="19" cy="5" r="3"/><path d="m5 16 5-6 7 1 5 5 6-2m-11-3-4 9 7 3-1 6m-6-9-4 6H3"/></svg><span>Vận động<small>Cùng nhau tập</small></span></a>
+<a href="#tai-chinh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 11H7a3 3 0 0 1 0-6h17v6M4 8v16a3 3 0 0 0 3 3h20V11m1 5h-6a3 3 0 1 0 0 6h6zm-6 3h1"/></svg><span>Tài chính<small>Nghề &amp; tiền bạc</small></span></a>
 </nav>
 <noscript>Hãy bật JavaScript để chọn tình huống, thực đơn và bài tập.</noscript>
 <aside class="wrap talk"><span>Chuyện tối nay</span><p id="question" aria-live="polite">Lúc nào trong ngày hôm nay bạn cảm thấy được quan tâm nhất?</p><button id="shuffle">Đổi câu hỏi ↻</button></aside>
@@ -74,6 +77,87 @@
 <div class="paper" id="move" aria-live="polite"></div>
 <p class="note">Bắt đầu nhẹ và tăng dần theo khả năng. Chọn mặt sàn an toàn, giám sát trẻ khi chơi. Dừng nếu thấy đau hoặc chóng mặt. Người đang điều trị hay hạn chế vận động nên hỏi bác sĩ về bài tập phù hợp.</p>
 </section>
+<section id="tai-chinh">
+<div class="kicker">05 &nbsp; / &nbsp; TÀI CHÍNH GIA ĐÌNH</div>
+<h2>Kiếm thêm, chi khéo, dành dụm</h2>
+<p class="intro">Xem xu hướng việc làm và chọn hướng đi từ kỹ năng mình có. Cùng tính xem công việc ấy đem về bao nhiêu tiền và còn dành được bao nhiêu thời gian cho gia đình.</p>
+<div class="choices" id="moneyNav" role="group" aria-label="Chọn chủ đề tài chính">
+<button data-panel="nghe" aria-pressed="true">Xu hướng nghề</button>
+<button data-panel="thu" aria-pressed="false">So việc kiếm thêm</button>
+<button data-panel="chi" aria-pressed="false">Chi tiêu</button>
+<button data-panel="tietkiem" aria-pressed="false">Tiết kiệm</button>
+<button data-panel="dautu" aria-pressed="false">Đầu tư</button>
+</div>
+<div id="moneyBox" class="paper">
+<div id="nghe" class="pane">
+<h3>Học gì để có thêm cơ hội?</h3>
+<p class="note">Tư liệu cập nhật tháng 01/2027 · Các tín hiệu dưới đây dùng để tìm hướng thử sức, không phải bảng tin tuyển dụng trực tiếp.</p>
+<div class="signals">
+<a href="https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/"><b>Dịch vụ Việt Nam ↗</b>Quý III/2026, ngành dịch vụ có 21,7 triệu người làm việc, tăng 350.400 người so với cùng kỳ. Đây là mức tăng người có việc làm, không phải số vị trí đang tuyển.<small>Cục Thống kê · Quý III/2026</small></a>
+<a href="https://moit.gov.vn/tin-tuc/cao-bang-day-manh-ung-dung-ai-va-thuong-mai-dien-tu-nang-cao-nang-luc-kinh-doanh-tren-moi-truong-so-cho-doanh-nghiep.html"><b>Bán hàng đa kênh ↗</b>Video ngắn, phát trực tiếp và bán qua nhiều kênh gợi mở những việc như quay sản phẩm, trả lời khách và đối chiếu đơn.<small>Bộ Công Thương · 2026</small></a>
+<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook"><b>AI và dữ liệu ↗</b>Khảo sát doanh nghiệp toàn cầu dự báo nhu cầu kỹ năng AI và dữ liệu tăng đến 2030. Hãy thử ghép công cụ mới với nghề bạn đã hiểu.<small>Diễn đàn Kinh tế Thế giới · 2025</small></a>
+</div>
+<div class="pickers">
+<label>Thế mạnh hiện có<select id="skill">
+<option value="0">Excel, số liệu và văn phòng</option><option value="1">Tư vấn, bán hàng</option><option value="2">Chụp ảnh, quay và viết</option><option value="3">Hướng dẫn, giảng dạy</option><option value="4">Tổ chức và điều phối</option><option value="5">Chưa rõ thế mạnh</option>
+</select></label>
+<label>Mục tiêu<select id="aim"><option value="main">Phát triển nghề chính</option><option value="side">Kiếm thêm ngoài giờ</option></select></label>
+<label>Giờ rảnh mỗi tuần<select id="hours"><option value="2">2 giờ</option><option value="5" selected>5 giờ</option><option value="10">10 giờ</option></select></label>
+<label>Vốn thử ý tưởng<select id="capital"><option value="0">Không chi thêm</option><option value="500">Tối đa 500.000 đ</option><option value="2000">Tối đa 2 triệu đ</option></select></label>
+</div>
+<div id="paths" aria-live="polite"></div>
+<details open><summary>30 ngày kiểm chứng nhu cầu trước khi bỏ tiền</summary>
+<ol id="road"></ol></details>
+<details><summary>Cách tiếp tục theo dõi thị trường mỗi tháng</summary>
+<p>Chọn một vị trí, một khu vực và một khoảng thời gian cố định. Mỗi tháng ghi số tin mới từ các doanh nghiệp khác nhau, ba kỹ năng lặp lại, mức lương nếu được công khai và số phản hồi bạn nhận được. Bỏ tin trùng. Nên theo dõi nhiều tháng để tránh nhầm một đợt tuyển thời vụ với xu hướng dài hạn.</p>
+<p>Nếu tin tuyển nhiều nhưng chưa được phỏng vấn, đối chiếu hồ sơ với yêu cầu lặp lại và sửa sản phẩm mẫu. Nếu người hỏi nhiều mà không ai trả tiền, hỏi lại nhu cầu, thử thu hẹp phạm vi và tính lại giá. Chưa cần mua khóa học hay thiết bị mới.</p></details>
+<p class="note">Các mức vốn và thời gian là giới hạn bạn tự chọn. Không nộp tiền để được nhận việc, làm nhiệm vụ hoặc mở khóa rút tiền. Chỉ dùng tài liệu mẫu, không đưa dữ liệu nội bộ hoặc thông tin khách hàng lên công cụ AI.</p>
+<button class="primary" data-go="thu">Tính tiền nhận mỗi giờ →</button>
+</div>
+<div class="pane" id="thu" hidden>
+<h3>Việc nào đáng dành thời gian?</h3>
+<p>Nhập hai phương án cho cùng một tháng. Cộng cả thời gian tìm khách, trao đổi, đi lại và sửa bài. Chỉ tính tiền thực thu và các chi phí cùng kỳ.</p>
+<div class="calculator" id="workCalc"></div>
+<p class="tip">Tính chi phí vật tư, vận chuyển, hoa hồng, quảng cáo, thuế và phí nếu có. Với khoản mua dùng nhiều tháng, ghi rõ phần phân bổ mỗi tháng. Khi so hai việc, cân nhắc thêm độ đều của đơn hàng và buổi tối còn dành được cho con.</p>
+<button class="primary" data-go="chi">Xem ngân sách tháng →</button>
+</div>
+<div class="pane" id="chi" hidden>
+<h3>Cuối tháng nhà mình còn bao nhiêu?</h3>
+<p>Dùng thu nhập thực nhận. Nếu thu nhập thay đổi, thử thêm kịch bản tháng ít đơn. Mỗi khoản chỉ nhập một lần.</p>
+<div class="calculator" id="budgetCalc"></div>
+<details open><summary>Ba cách dùng tiền thông minh hơn</summary>
+<ol><li><b>Thống nhất tiền chung và riêng.</b> Ghi rõ hóa đơn chung, người phụ trách và mức chi cá nhân mỗi người được tự quyết. Khi thu nhập chênh lệch, thử bàn cách đóng góp theo khả năng và tính cả công chăm sóc gia đình.</li>
+<li><b>Nhìn cả năm.</b> Học phí, bảo hiểm và bảo dưỡng xe dễ làm lệch ngân sách. Nếu còn 4 tháng để dành 8 triệu đồng học phí, cần dành 2 triệu mỗi tháng, kể cả khi mức bình quân năm thấp hơn.</li>
+<li><b>So chi phí sử dụng.</b> Một món đồ 1,2 triệu đồng dùng 60 lần tốn 20.000 đồng mỗi lần trước bảo dưỡng. Nếu chỉ dùng vài lần, hãy so với thuê hoặc mượn.</li></ol></details>
+<div class="quote"><b>Cuộc hẹn tiền bạc mỗi tuần</b><blockquote>“Tuần này mình muốn giữ khoản chi nào vì cả nhà thật sự thích? Khoản nào có thể bớt để gần mục tiêu hơn?”</blockquote></div>
+<button class="primary" data-go="tietkiem">Lập mục tiêu tiết kiệm →</button>
+</div>
+<div class="pane" id="tietkiem" hidden>
+<h3>Để dành bao nhiêu thì kịp?</h3>
+<p>Chọn một mục tiêu như tiền dự phòng, học phí hoặc sửa nhà. Mỗi đồng chỉ tính cho một mục tiêu. Phép tính không giả định có lãi.</p>
+<div class="calculator" id="saveCalc"></div>
+<button class="textLink" id="bring">Dùng số dư từ mục Chi tiêu</button><p id="bringMsg" role="status"></p>
+<details open><summary>Lập quỹ dự phòng riêng</summary>
+<p>Liệt kê số tiền thiết yếu khi thu nhập bị gián đoạn, gồm cả trả nợ bắt buộc. Chọn số tháng muốn dự phòng theo độ ổn định nghề nghiệp và số người phụ thuộc. Ví dụ, 12 triệu đồng mỗi tháng nhân với 3 tháng là 36 triệu đồng. Đây là ví dụ để thử, không phải mức bắt buộc.</p>
+<p>Nếu mục tiêu lớn khiến bạn nản, thử bắt đầu bằng chi phí cho một lần sửa xe. Tách quỹ khỏi tiền tiêu hằng ngày, giữ ở nơi an toàn, dễ rút. Sau khi dùng, lên lịch bù lại. Đừng dùng tiền học sắp đến hạn làm quỹ dự phòng.</p></details>
+<button class="primary" data-go="dautu">Tìm hiểu trước khi đầu tư →</button>
+</div>
+<div class="pane" id="dautu" hidden>
+<h3>Tiền này bao giờ cần dùng?</h3>
+<p>Trước khi xem lợi suất, hãy xác định kỳ hạn, khoản lỗ có thể chịu và cách rút tiền. Xử lý nợ lãi cao và dành dự phòng trước khi đem tiền nhàn rỗi đi đầu tư.</p>
+<div class="signals"><div><b>Tiền sắp dùng</b>Với tiền thuê nhà, học phí hay quỹ khẩn cấp, ưu tiên giữ đủ tiền đúng hạn. So điều kiện rút, kỳ hạn và phí của tài khoản hoặc tiền gửi.</div>
+<div><b>Tiền cho mục tiêu dài hạn</b>Tìm hiểu quỹ đa dạng hóa, cổ phiếu và trái phiếu. So danh mục thực tế, chi phí, rủi ro tín dụng và biến động giá. Nhiều quỹ có thể cùng nắm một nhóm tài sản.</div>
+<div><b>Nếu giá giảm</b>Khoản 50 triệu giảm 20% còn 40 triệu. Nếu phải bán ngay để đóng học, gia đình sẽ thiếu 10 triệu. Hãy thử tính trước khi quyết định.</div></div>
+<h4>So hai kịch bản góp đều</h4>
+<p>Thử cả trường hợp lỗ. Nhập tỷ suất hiệu dụng năm sau chi phí do bạn giả định, có thể dùng dấu âm. Hai phương án dùng chung vốn đầu và tiền góp cuối tháng.</p>
+<div class="calculator" id="investCalc"></div>
+<p class="tip">Mô phỏng dùng mức sinh lời cố định quy đổi theo tháng và tái đầu tư, chưa điều chỉnh lạm phát. Thị trường thực tế có thể biến động mạnh và làm mất vốn. Đây là ví dụ học cách tính, không dự báo lợi nhuận hay khuyến nghị mua bán.</p>
+<details open><summary>Kiểm tra trước khi chuyển tiền</summary><p>Tự tìm thông tin tổ chức và giấy phép từ cơ quan quản lý. Đọc rủi ro, phí mua bán, phí quản lý và thời gian rút vốn. Dừng lại nếu có lời mời cam kết lãi cao, ép chuyển gấp hay yêu cầu nộp thêm tiền để rút tiền. Không vay để thử một kênh chưa hiểu.</p>
+<a class="textLink" href="https://ssc.gov.vn/webcenter/portal/ubck/pages_r/l/chitit?dDocName=APPSSCGOVVN1620165895&amp;dID=174390">Khuyến cáo của Ủy ban Chứng khoán Nhà nước ↗</a></details>
+</div>
+</div>
+<p class="note">Số tiền chỉ được tính trên máy, không lưu hoặc gửi tới Google Analytics. Các cách làm và mức tiền minh họa cần điều chỉnh theo hoàn cảnh từng gia đình.</p>
+</section>
 </div>
 <section id="bay-ngay"><div class="wrap week">
 <div><div class="kicker">THỬ THÁCH GIA ĐÌNH</div><h2>7 ngày bên nhau</h2>
@@ -85,6 +169,10 @@
 <h2>Nguồn tham khảo</h2>
 <p>Phần kiến thức dựa trên tài liệu dưới đây. Mew biên soạn các câu thoại, thực đơn và buổi tập mẫu để gia đình dễ thực hành.</p>
 <div class="refs">
+<a href="https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/">CFPB · Xây dựng quỹ dự phòng ↗</a>
+<a href="https://files-prod.consumerfinance.gov/f/documents/cfpb_well-being_monthly-budget.pdf">CFPB · Lập ngân sách tháng ↗</a>
+<a href="https://www.investor.gov/introduction-investing/getting-started/asset-allocation">Investor.gov · Phân bổ và đa dạng hóa ↗</a>
+<a href="https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest">Investor.gov · Nợ lãi cao ↗</a>
 <a href="https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/">NHS · Giữ gìn các mối quan hệ ↗</a>
 <a href="https://www.unicef.org/parenting/child-care/how-discipline-your-child-smart-and-healthy-way">UNICEF · Kỷ luật tích cực ↗</a>
 <a href="https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen">UNICEF · Trò chuyện với con tuổi teen ↗</a>
