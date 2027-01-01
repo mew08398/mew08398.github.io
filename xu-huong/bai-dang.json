@@ -135,7 +135,7 @@
  "Giá vàng": {
   "tt": [
    "Quay bảng giá, chữ lớn ghi rõ ngày giờ. Chỉ đưa tin, không khuyên mua bán.",
-   "Vàng SJC sáng 1/1: mua vào 129,1, bán ra 133,1 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
+   "Vàng SJC sáng 2/1: mua vào 129,1, bán ra 133,1 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
    [
     "giavang",
     "vangsjc"
@@ -143,7 +143,7 @@
   ],
   "fb": [
    "Ảnh ghi giá và ngày giờ, đăng cùng một khung giờ mỗi sáng để người xem quen.",
-   "Giá vàng SJC sáng 1/1:\n• Mua vào: 129,1 triệu đồng một lượng\n• Bán ra: 133,1 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
+   "Giá vàng SJC sáng 2/1:\n• Mua vào: 129,1 triệu đồng một lượng\n• Bán ra: 133,1 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
    [
     "giavang"
    ]
@@ -347,50 +347,6 @@
    ]
   ]
  },
- "Miền Bắc rét đậm dịp Tết Dương lịch": {
-  "tt": [
-   "Quay cảnh mở vali: một bên áo thun Sài Gòn, một bên áo phao đi Hà Nội.",
-   "Sài Gòn mặc áo thun, Hà Nội 12–14 độ. Ra Bắc dịp Tết Dương lịch thì mang gì? Áo ấm, khăn, ô vì có mưa nhỏ. Lưu lại trước khi xếp vali nhé!",
-   [
-    "thoitiet",
-    "hanoi",
-    "tetduonglich"
-   ]
-  ],
-  "fb": [
-   "Đăng danh sách đồ cần mang, gắn tên bạn đi cùng.",
-   "Ra Bắc dịp Tết Dương lịch cần biết:\n• Hà Nội thấp nhất 12–14 độ, có mưa nhỏ đêm 31/12 và ngày 1/1\n• Vùng núi có nơi dưới 8 độ\n• Lạnh nhất đêm 2 rạng sáng 3/1\nNhớ áo ấm, khăn và ô. Nhà mình ai đang ở ngoài Bắc?",
-   [
-    "thoitiet",
-    "tetduonglich"
-   ]
-  ],
-  "ig": [
-   "Ảnh ly đồ nóng hoặc áo len giữa phố lạnh, tông màu ấm.",
-   "12 độ, một ly trà nóng và ngày đầu năm 🧣 Bạn đón năm mới ở nơi lạnh hay nơi nắng?",
-   [
-    "hanoi",
-    "muadong",
-    "tetduonglich"
-   ]
-  ],
-  "yt": [
-   "Video dọc xếp vali trong 20 giây, hiện nhiệt độ từng nơi.",
-   "Ra Hà Nội dịp Tết Dương lịch, mang gì cho đủ ấm?",
-   [
-    "hanoi",
-    "thoitiet",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Hỏi một câu để hai miền cùng trả lời.",
-   "Ngày đầu năm chỗ bạn mấy độ? Sài Gòn xin một chút gió lạnh.",
-   [
-    "Thời tiết"
-   ]
-  ]
- },
  "Tết này vắng Táo Quân": {
   "tt": [
    "Hỏi 3 người trong nhà: giao thừa không có Táo Quân thì xem gì?",
@@ -479,7 +435,7 @@
  "Thời tiết TP.HCM dịp Tết Dương lịch": {
   "tt": [
    "Quay cảnh bước từ ngoài nắng vào chỗ mát, làm 3 lần ở 3 nơi.",
-   "Nghỉ lễ Sài Gòn nắng 31–34 độ, đêm không mưa. 3 chỗ trốn nắng ngay trung tâm, chỗ nào bạn hay tới?",
+   "Nghỉ lễ Sài Gòn sáng mát hơn một chút, trưa vẫn 32–34 độ. 3 chỗ trốn nắng ngay trung tâm, chỗ nào bạn hay tới?",
    [
     "saigon",
     "thoitiet",
@@ -488,7 +444,7 @@
   ],
   "fb": [
    "Danh sách việc nên làm theo buổi, hợp nhóm cha mẹ có con nhỏ.",
-   "Dự báo Nam Bộ từ 31/12 đến 3/1: ngày nắng, đêm không mưa, cao nhất phần lớn 31–34 độ.\n• Sáng sớm, chiều tối: đi dạo, chụp ảnh\n• Trưa: vào chỗ mát, uống đủ nước\nNhà bạn định đi đâu mấy ngày lễ?",
+   "Thời tiết TP.HCM ngày 2 và 3/1:\n• Sáng sớm dịu hơn, thấp nhất 23–25 độ: hợp đi dạo, chụp ảnh\n• Trưa 32–34 độ: tránh ra nắng lâu từ 11 đến 14 giờ\n• Chiều muộn có thể mưa dông vài nơi: mang theo áo mưa\nNhà bạn định đi đâu cuối tuần này?",
    [
     "thoitiet",
     "saigon"
@@ -496,7 +452,7 @@
   ],
   "ig": [
    "Ảnh ly nước mát trên nền phố nắng, màu tươi.",
-   "Nắng đẹp, đêm không mưa, còn thiếu mỗi bạn 🧊 Quán nước ruột của bạn ở đâu?",
+   "Sáng mát, trưa nắng, còn thiếu mỗi bạn 🧊 Quán nước ruột của bạn ở đâu?",
    [
     "saigon",
     "dichoisaigon",
@@ -514,7 +470,7 @@
   ],
   "th": [
    "Một câu đùa về thời tiết.",
-   "Miền Bắc mặc áo phao đón năm mới, Sài Gòn mặc áo thun mà vẫn đổ mồ hôi.",
+   "Hà Nội 13 độ mặc áo phao, Sài Gòn 23 độ đã thấy lạnh. Chỗ bạn mấy độ?",
    [
     "Sài Gòn"
    ]
@@ -522,18 +478,17 @@
  },
  "Nghỉ Tết Dương lịch đi đâu chơi ở TP.HCM": {
   "tt": [
-   "Quay một ngày đi chơi bằng metro, mỗi nơi 3 giây, chữ lớn ghi tên ga và tên điểm.",
-   "Nghỉ lễ 1/1 đến 3/1 mà chưa biết đi đâu? Đường sách, Bưu điện, bến Bạch Đằng đều không mất vé vào. Riêng ngày 1/1 metro số 1 miễn phí. Lưu lại rồi rủ bạn đi nhé!",
+   "Quay một vòng đi bộ quanh trung tâm, mỗi nơi 3 giây, chữ lớn ghi tên điểm.",
+   "Còn nghỉ tới hết 3/1 mà chưa biết đi đâu? Đường sách, Bưu điện, bến Bạch Đằng đều không mất vé vào, đi bộ một vòng là đủ. Lưu lại rồi rủ bạn đi nhé!",
    [
     "dichoisaigon",
     "tetduonglich",
-    "saigon",
-    "metroso1"
+    "saigon"
    ]
   ],
   "fb": [
    "Danh sách ngắn theo từng nơi, hợp nhóm gia đình và nhóm khu phố.",
-   "Nghỉ Tết Dương lịch ở TP.HCM, đi chơi gần trung tâm:\n• Đường sách Nguyễn Văn Bình: hội sách tới 4/1\n• Bưu điện Trung tâm, bến Bạch Đằng: không mất vé\n• Thảo Cầm Viên: triển lãm kiểng lá tới 3/1, vé 40.000–60.000đ\nMetro số 1 miễn phí riêng ngày 1/1. Nhà mình chọn nơi nào?",
+   "Nghỉ Tết Dương lịch tới hết 3/1, đi chơi gần trung tâm TP.HCM:\n• Đường sách Nguyễn Văn Bình: hội sách tới 4/1\n• Bưu điện Trung tâm, bến Bạch Đằng: không mất vé\n• Thảo Cầm Viên: triển lãm kiểng lá tới 3/1, vé 40.000–60.000đ\nNên đi sớm vì bãi xe ở trung tâm dễ kín chỗ. Nhà mình chọn nơi nào?",
    [
     "dichoisaigon",
     "tetduonglich"
@@ -541,7 +496,7 @@
   ],
   "ig": [
    "Ảnh trượt 5 trang, mỗi trang một nơi, trang cuối là câu hỏi.",
-   "Ba ngày nghỉ, ba góc Sài Gòn 📮📚🌿\nLưu lại rồi gắn tên người sẽ đi cùng bạn.",
+   "Một ngày nghỉ, ba góc Sài Gòn 📮📚🌿\nLưu lại rồi gắn tên người sẽ đi cùng bạn.",
    [
     "saigon",
     "dichoisaigon",
@@ -560,7 +515,7 @@
   ],
   "th": [
    "Hỏi một câu để mọi người mách nhau chỗ chơi.",
-   "Ba ngày nghỉ ở Sài Gòn, bạn đi dạo trung tâm hay ngủ bù cho đã?",
+   "Nghỉ lễ ở Sài Gòn, bạn đi dạo trung tâm hay ngủ bù cho đã?",
    [
     "Sài Gòn"
    ]
@@ -610,50 +565,6 @@
    ]
   ]
  },
- "Lời chúc năm mới": {
-  "tt": [
-   "Quay tay viết thiệp, hiện từng câu chúc theo nhịp nhạc.",
-   "3 câu chúc năm mới ngắn mà ấm: “Năm mới bình an nhé.” “Chúc bạn đủ sức khỏe để làm điều mình thích.” “Cảm ơn vì đã ở đây.” Bạn gửi câu nào cho ai?",
-   [
-    "chucmungnammoi",
-    "loichucnammoi",
-    "nammoi2027"
-   ]
-  ],
-  "fb": [
-   "Viết lời chúc riêng cho từng nhóm người, dễ chép lại.",
-   "Vài câu chúc năm mới để bạn chép gửi:\n• Cha mẹ: Con chúc ba mẹ khỏe, ăn ngon, ngủ yên.\n• Bạn thân: Năm mới bớt lo, bớt thức khuya nhé.\n• Người yêu: Thêm một năm nữa, vẫn là mình với nhau.\nBạn thêm câu nào?",
-   [
-    "chucmungnammoi",
-    "loichucnammoi"
-   ]
-  ],
-  "ig": [
-   "Ảnh tấm thiệp viết tay, để người xem chụp lại hoặc chia sẻ vào tin.",
-   "Gửi tấm này cho người bạn muốn chúc đầu tiên 💌",
-   [
-    "chucmungnammoi",
-    "nammoi2027",
-    "happynewyear"
-   ]
-  ],
-  "yt": [
-   "Video dọc đọc 5 câu chúc, mỗi câu hiện trên màn hình đủ lâu để chép.",
-   "5 lời chúc năm mới ngắn gọn gửi người thân",
-   [
-    "loichucnammoi",
-    "nammoi2027",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Một câu chúc nhỏ rồi mời mọi người chúc nhau.",
-   "Chúc bạn một năm ít phải cố tỏ ra ổn. Để lại một câu chúc cho người đọc sau bạn nhé.",
-   [
-    "Năm mới"
-   ]
-  ]
- },
  "Trend “Vẫn ở bên người gặp năm 2017”": {
   "tt": [
    "Ảnh 2017 hiện trước 2 giây, chuyển sang ảnh bây giờ đúng nhịp nhạc.",
@@ -695,6 +606,94 @@
    "Ai bước vào đời bạn năm 2017 mà tới giờ vẫn còn ở đó?",
    [
     "Bạn thân"
+   ]
+  ]
+ },
+ "Đường hoa Nguyễn Huệ Tết Đinh Mùi": {
+  "tt": [
+   "Đứng ở Nguyễn Huệ bây giờ, quay cảnh phố trống rồi kể đường hoa sẽ có gì ở từng đoạn.",
+   "Đường hoa Nguyễn Huệ Tết này có gì? Cổng vào là gia đình năm chú dê, cuối đường là tám chú dê vượt núi. Mở từ 2/2 đến 10/2. Bạn sẽ mặc gì đi chụp ảnh?",
+   [
+    "duonghoanguyenhue",
+    "tet2027",
+    "saigon"
+   ]
+  ],
+  "fb": [
+   "Ghi đủ ngày giờ để mọi người hẹn nhau trong phần bình luận.",
+   "Đường hoa Nguyễn Huệ Tết Đinh Mùi:\n• Mở từ 2/2 đến 21:00 ngày 10/2, sớm hơn mọi năm hai ngày\n• Cổng vào: gia đình năm chú dê\n• Có góc làng nghề đèn lồng Phú Bình, gốm Lái Thiêu, bánh tráng Phú Hòa Đông\nNhà mình hẹn đi ngày nào cho bớt đông?",
+   [
+    "duonghoanguyenhue",
+    "tetdinhmui"
+   ]
+  ],
+  "ig": [
+   "Ảnh trượt: ảnh Tết cũ của bạn ở Nguyễn Huệ, rồi lời hẹn cho năm nay.",
+   "Hẹn nhau ở đường hoa, mùng mấy thì được? 🌼🐐",
+   [
+    "duonghoanguyenhue",
+    "tetdinhmui",
+    "saigon",
+    "tet2027"
+   ]
+  ],
+  "yt": [
+   "Video dọc 30 giây, đọc ngày mở cửa ngay câu đầu.",
+   "Đường hoa Nguyễn Huệ Tết Đinh Mùi mở ngày nào, có gì mới?",
+   [
+    "duonghoanguyenhue",
+    "tet2027",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Hỏi kỷ niệm để nhiều người kể.",
+   "Lần gần nhất bạn đi đường hoa Nguyễn Huệ là năm nào, đi với ai?",
+   [
+    "Tết"
+   ]
+  ]
+ },
+ "Giá xăng tăng từ 1/1": {
+  "tt": [
+   "Quay đồng hồ ở cây xăng, chữ lớn hiện giá mới và mức tăng.",
+   "Từ 1/1 xăng E10 RON 95 tăng 1.891 đồng, cao nhất 20.795 đồng một lít. Lý do là thuế GTGT về lại 10%. Một tuần bạn đổ xăng hết bao nhiêu?",
+   [
+    "giaxang",
+    "xangdau",
+    "xemay"
+   ]
+  ],
+  "fb": [
+   "Ảnh bảng giá ghi rõ ngày áp dụng, dễ gửi vào nhóm gia đình.",
+   "Giá xăng dầu cao nhất từ 0:00 ngày 1/1:\n• E10 RON 95: 20.795đ một lít, tăng 1.891đ\n• E5 RON 92: 19.958đ một lít, tăng 1.814đ\n• Dầu diesel: 23.664đ một lít, tăng 2.152đ\nNguyên nhân chính: thuế GTGT trở lại 10%. Nhà mình đi lại mỗi tháng tốn bao nhiêu?",
+   [
+    "giaxang"
+   ]
+  ],
+  "ig": [
+   "Ảnh trượt mách cách đi lại đỡ tốn: đi chung xe, xe buýt, đi bộ.",
+   "Xăng lên giá, mình đổi vài chuyến sang xe buýt và đi bộ 🚶 Bạn có mẹo nào không?",
+   [
+    "giaxang",
+    "tietkiem",
+    "saigon"
+   ]
+  ],
+  "yt": [
+   "Video dọc giải thích vì sao tăng trong 30 giây.",
+   "Vì sao giá xăng tăng gần 1.900 đồng từ 1/1?",
+   [
+    "giaxang",
+    "xangdau",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Một câu nhẹ nhàng về chuyện đi lại.",
+   "Xăng lên giá rồi. Quãng nào dưới một cây số, từ nay tôi đi bộ. Bạn theo được không?",
+   [
+    "Giá xăng"
    ]
   ]
  }
