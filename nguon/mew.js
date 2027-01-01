@@ -47,6 +47,18 @@ const vi=[
  ['/mew-huyen-hoc/#goi-y','Tìm tuổi & chọn năm','xây nhà cưới hỏi sinh con'],
  ['/mew-huyen-hoc/#xem','Khám phá bản thân','tử vi lá số chỉ tay khuôn mặt thần số học ngày sinh']
 ];
+const skills=vi.length;
+vi.push(
+ ['/mew-ky-nang/','Mew Kỹ Năng','kỹ năng giao tiếp các mối quan hệ tâm lý tình cảm'],
+ ['/mew-ky-nang/#hen-ho','Chọn người yêu & hẹn hò','nắm bắt tâm lý làm quen tán tỉnh thả thính tỏ tình trêu đùa người yêu'],
+ ['/mew-ky-nang/#qua-tang','Ngày lễ & quà tặng','valentine 14 2 8 3 20 10 sinh nhật kỷ niệm quà tặng'],
+ ['/mew-ky-nang/#ket-hon','Trước khi kết hôn','chọn bạn đời phù hợp tiến tới hôn nhân đám cưới'],
+ ['/mew-ky-nang/#ban-be','Chọn bạn & giữ tình bạn','chọn bạn bè bạn thân tình bạn'],
+ ['/mew-ky-nang/#doi-tac','Chọn đối tác','đối tác hợp tác làm ăn uy tín'],
+ ['/mew-ky-nang/#vo-chong','Đồng hành cùng bạn đời','kỹ năng vợ chồng duy trì hôn nhân'],
+ ['/mew-ky-nang/#ranh-gioi','Đặt giới hạn & rời đi','mối quan hệ tiêu cực độc hại ranh giới chia tay từ chối'],
+ ['/mew-ky-nang/#vun-dap','Duy trì quan hệ tích cực','gắn kết chăm sóc mối quan hệ']
+);
 const en=[
  ['/en/','Explore Saigon','sightseeing places'],
  ['/en/events/','Events & festivals','today weekend calendar'],
@@ -66,6 +78,14 @@ sights.forEach(([id,title,name])=>{vi.push(['/#'+id,title,'Sài Gòn']);en.push(
 const lookup=new Map([...vi,...en,...ai].map(row=>[row[0],row]));
 const norm=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const tips=[
+ ['tieu cuc|doc hai|ranh gioi|chia tay|cat dut|kiem soat|de doa|bao luc','/mew-ky-nang/#ranh-gioi','Tìm cách đặt giới hạn và chọn bước tiếp theo an toàn.'],
+ ['qua tang|tang qua|valentine|qua sinh nhat|qua cho|ky niem ngay','/mew-ky-nang/#qua-tang','Chọn dịp, sở thích và ngân sách để tìm một món quà có ý nghĩa.'],
+ ['truoc khi cuoi|ket hon|chon ban doi|tien den hon nhan|tien toi hon nhan','/mew-ky-nang/#ket-hon','Cùng trả lời các câu hỏi về tiền bạc, con cái và cuộc sống sau cưới.'],
+ ['hen ho|to tinh|tan tinh|treu dua|tha thinh|nguoi yeu|tam ly|lam quen','/mew-ky-nang/#hen-ho','Chọn tình huống để thử một cách mở lời và xem nên phản hồi thế nào.'],
+ ['ban be|tinh ban|chon ban|ban than','/mew-ky-nang/#ban-be','Xem cách chọn bạn, làm lành và giữ giới hạn.'],
+ ['doi tac|hop tac lam an','/mew-ky-nang/#doi-tac','Xem cách kiểm tra cam kết và thử hợp tác ở quy mô nhỏ.'],
+ ['ky nang vo chong|duy tri hon nhan','/mew-ky-nang/#vo-chong','Thử cách phân việc và giải quyết bất đồng.'],
+ ['moi quan he|ky nang giao tiep|ky nang song','/mew-ky-nang/','Thực hành ứng xử với người yêu, bạn bè, đối tác và bạn đời.'],
  ['oppo|find x ?9|snap key|mind space|coloros','/mew-ai/oppo-find-x9/','Thử lưu lịch hẹn, ghi chú và chỉnh ảnh trong 9 bài trên điện thoại.'],
  ['lich am|am lich|van nien|gio tot|hoang dao|ngay tot','/mew-huyen-hoc/#lich','Tra ngày âm và khung giờ theo quan niệm dân gian, giờ Việt Nam.'],
  ['van khan|ngay ram|mung mot|tao mo|cung|phong tuc','/mew-huyen-hoc/#phong-tuc','Chọn dịp để xem cách chuẩn bị, thứ tự thực hiện và lời khấn tham khảo.'],
@@ -127,7 +147,7 @@ const $=s=>document.querySelector(s);
 const el=(tag,cl='',txt='')=>{const a=document.createElement(tag);if(cl)a.className=cl;if(txt)a.textContent=txt;return a};
 const urlOf=u=>new URL(lookup.has(u)?u:path,location.origin).href;
 const icon=name=>{
- const d={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
+ const d={talk:'M3 4h14v10H8l-5 4zM19 9h2v12l-5-4h-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 };
 function button(label,fn,ico,cls=''){
@@ -222,13 +242,13 @@ function browse(search=false){
    else {for(const [u,label] of r)group.append(link(u,label));return}
   }
   const groups=lang?[['Saigon guide',[0,1,2,3,4]],['Plan your day',[5,6,7,8,9,10,11,12,13]]]:
-   [['Khám phá Sài Gòn',[0,1,2,3,4]],['Học & làm việc',[7,8,5,6]],['Chuyện nhà mình',[9,10]]];
+   [['Khám phá Sài Gòn',[0,1,2,3,4]],['Học & làm việc',[7,8,5,6]],['Đời sống & tình cảm',[skills,9,10]]];
   for(const [title,ids] of groups){
     group.append(el('strong','mw-tag',title));
     for(const i of ids)group.append(link(catalog[i][0],catalog[i][1]));
   }
   if(!lang)group.append(link('/mew-gia-dinh/#tai-chinh','Tài chính & hướng nghiệp'),link('/mew-huyen-hoc/#lich','Lịch âm hôm nay'));
-  else group.append(el('strong','mw-tag','In Vietnamese'),...[7,9,10].map(i=>link(vi[i][0],vi[i][1])));
+  else group.append(el('strong','mw-tag','In Vietnamese'),...[7,9,10,skills].map(i=>link(vi[i][0],vi[i][1])));
  };
  field.oninput=show;field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();group.querySelector('a')?.click()}};
  show();open(t('Khám phá cùng Mèo','Explore with Mèo'),field,group);if(search)field.focus();
@@ -249,7 +269,7 @@ function mount(){
  host.append(line);
  if(home){
   const cards=el('div','mw-cards');
-  for(const [id,ico,subtitle] of [[7,'spark','Học & ứng dụng'],[9,'heart','Chăm sóc tổ ấm'],[10,'moon','Lịch âm & phong tục'],[33,'wallet','Nghề & tiền bạc']]){
+  for(const [id,ico,subtitle] of [[7,'spark','Học & ứng dụng'],[9,'heart','Chăm sóc tổ ấm'],[10,'moon','Lịch âm & phong tục'],[33,'wallet','Nghề & tiền bạc'],[skills,'talk','Tình yêu & quan hệ']]){
     const u=vi[id][0],a=link(u,id===33?'Tài chính':vi[id][1],'mw-card');a.lastChild.remove();a.insertAdjacentHTML('afterbegin',icon(ico));a.lastChild.append(el('small','',subtitle));cards.append(a);
   }
   host.append(cards);
@@ -263,7 +283,7 @@ function mount(){
  const menu=$('#menu .mn-ruot');
  if(menu){
   const extras=el('div','mw mw-extra');
-  const entries=lang?[[en[0][0],'Explore Saigon'],[en[4][0],'Passport']]:[[vi[9][0],'Mew Gia Đình'],[vi[10][0],'Mew Huyền Học'],[vi[33][0],'Tài chính']];
+  const entries=lang?[[en[0][0],'Explore Saigon'],[en[4][0],'Passport']]:[[vi[skills][0],'Mew Kỹ Năng'],[vi[9][0],'Mew Gia Đình'],[vi[10][0],'Mew Huyền Học'],[vi[33][0],'Tài chính']];
   for(const [u,label] of entries)extras.append(link(u,label,'mw-short'));
   extras.append(button(t('Đã lưu','Saved'),()=>{$('#menu').close();savedView()},'save'));menu.prepend(extras);
  }
@@ -283,6 +303,7 @@ function mount(){
  }
  function linkGroup(entries){const g=el('div','mw mw-links');for(const [u,l] of entries)g.append(link(u,l,'mw-short'));return g}
  if(path===vi[6][0])$('#mot-tuan')?.querySelector('.in')?.append(linkGroup([['/mew-ai/#bai/video-ngan','Viết kịch bản bằng AI'],['/mew-ai/#bai/goi-noi-dung','Làm nội dung cho cửa hàng']]));
+ if(path===vi[9][0])$('#gan-nhau')?.append(linkGroup([['/mew-ky-nang/#ket-hon','Trước khi cưới'],['/mew-ky-nang/#vo-chong','Kỹ năng vợ chồng'],['/mew-ky-nang/#qua-tang','Chọn quà cho nhau']]));
  const mo=$('#moneyNav');
  if(mo){
    const shortcuts=el('div','mw mw-links');

@@ -2,6 +2,7 @@
 (()=>{
  // Trang đo riêng không nhận dữ liệu biểu mẫu, ảnh hay lựa chọn cá nhân.
  const page=new Map([
+  ['#ky-nang',['mew-ky-nang','Mew Kỹ Năng']],
   ['#gia-dinh',['mew-gia-dinh','Mew Gia Đình']],
   ['#huyen-hoc',['mew-huyen-hoc','Mew Huyền Học']]
  ]).get(location.hash);
@@ -14,7 +15,7 @@
     gtag('config',id,{...options,...fixed,send_page_view:false});
     gtag('event','page_view',{...fixed,send_to:id});
     const allowed=new Set(['save','copy','share-device','facebook','zalo-web',...(path==='mew-gia-dinh'?
-      ['finance-nghe','finance-thu','finance-chi','finance-tietkiem','finance-dautu']:['customs','calendar-tool','calendar-month'])]);
+      ['finance-nghe','finance-thu','finance-chi','finance-tietkiem','finance-dautu']:path==='mew-huyen-hoc'?['customs','calendar-tool','calendar-month']:[])]);
     window.addEventListener?.('message',e=>{
       if(e.origin!==location.origin||e.source!==window.parent||!allowed.has(e.data?.mew))return;
       gtag('event','select_content',{...fixed,send_to:id,content_type:'mew',content_id:e.data.mew});
