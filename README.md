@@ -16,7 +16,7 @@ Từ 31/12/2026 kho này thay cho meo08398/meo08398.github.io. Kho cũ chỉ cò
 - `nguon/build.js`: nội dung và mã tạo trang. Sửa xong chạy `node nguon/build.js`
 - `nguon/anh.json`: mô tả, tác giả, giấy phép và nguồn của từng ảnh
 - `nguon/sao.js`: nhãn ngôi sao “Gần trung tâm” và câu giải thích, dùng chung cho cả ba trang
-- `nguon/do-luong.js`: mã đo lượt xem Google Analytics cho cả hai trang. Sửa xong chạy lại cả hai tệp `build.js`
+- `nguon/do-luong.js`: mã đo Google Analytics cho mọi trang công khai. Đo gì, để làm gì: xem “Thói quen người xem”. Sửa xong chạy lại cả bảy tệp `build.js`
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
@@ -101,7 +101,7 @@ Rồi chạy `node su-kien/nguon/kiem-tra.js`. Dòng CẢNH BÁO cho biết ch�
 Chủ trang yêu cầu (30/12/2026): định vị người xem và gợi ý chỗ gần nhất hợp với giờ đang xem.
 
 - Nút nằm đầu bảng Menu ở mọi trang và trong khung đầu trang du lịch. Các trang khác chỉ tải `gan-ban.js`, `gan-ban.css` và dữ liệu khi bấm
-- **Vị trí:** chỉ hỏi khi người xem bấm nút, chỉ nằm trong bộ nhớ của trang đang mở. Không gửi đi, không lưu, không ghi vào Google Analytics; lượt bấm trong bảng này cũng không ghi tên chỗ (`nguon/do-luong.js`), vì tên chỗ gần nhất cho biết người xem đang ở đâu. Nút "Gần bạn lúc này" trong Menu và "Gần tôi lúc này" ở trang chủ hỏi vị trí ngay (`data-ngay`); "Gần đó có gì" thì tính từ nơi đó, không hỏi. Không cho phép vị trí hoặc ở xa hơn 25 km thì tính từ Nhà hát Thành phố. Trình duyệt không trả lời gì (hay gặp khi mở trang trong ứng dụng khác) thì sau 15 giây hiện cách làm tiếp và nút "Thử lại"; trả lời muộn vẫn dùng, trừ khi bảng đã đóng hoặc đã xem nơi khác. Hộ chiếu (`hc.js`, `dau.js`) làm giống vậy
+- **Vị trí:** chỉ hỏi khi người xem bấm nút, chỉ nằm trong bộ nhớ của trang đang mở. Không gửi đi, không lưu, không ghi vào Google Analytics; lượt bấm trong bảng này chỉ đếm là có bấm chỉ đường, không ghi tên chỗ (`nguon/do-luong.js`), vì tên chỗ gần nhất cho biết người xem đang ở đâu. Nút "Gần bạn lúc này" trong Menu và "Gần tôi lúc này" ở trang chủ hỏi vị trí ngay (`data-ngay`); "Gần đó có gì" thì tính từ nơi đó, không hỏi. Không cho phép vị trí hoặc ở xa hơn 25 km thì tính từ Nhà hát Thành phố. Trình duyệt không trả lời gì (hay gặp khi mở trang trong ứng dụng khác) thì sau 15 giây hiện cách làm tiếp và nút "Thử lại"; trả lời muộn vẫn dùng, trừ khi bảng đã đóng hoặc đã xem nơi khác. Hộ chiếu (`hc.js`, `dau.js`) làm giống vậy
 - Dữ liệu: địa điểm từ `nguon/build.js` và `nguon/toa-do.json`, chỗ chơi từ `nguon/vui.json` (hai phần này ghi ra `gan-ban.json`), quán ăn đọc thẳng `mon` trong `xu-huong.json`, sự kiện đọc thẳng `su-kien.json`
 - **Cập nhật hằng ngày phải làm thêm hai việc**, lệnh kiểm tra báo lỗi nếu thiếu:
   - Sự kiện ở nơi mới: thêm tọa độ vào `su-kien/noi.json`, dạng `"Tên nơi": [vĩ độ, kinh độ]`, tên là một đoạn có trong `dia_diem`. Lấy tọa độ: tìm nơi đó trên Google Maps, bấm chuột phải vào ghim. Tìm không ra thì ghi `null`, sự kiện đó không hiện trong bảng này. Sự kiện khu `xa` không cần
@@ -288,10 +288,53 @@ Chân trang do `nguon/khung.js` vẽ: tên, kênh mạng xã hội, bốn cột 
 - Kho này công khai: không ghi mật khẩu vào mã, README hay ghi chú commit
 - Đổi mật khẩu: mở dự án đó, vào Cài đặt dự án > Thuộc tính của tập lệnh > `MAT_KHAU`. Có hiệu lực ngay, không cần sửa trang
 - Nhập sai 5 lần thì khóa 15 phút, sai 20 lần trong ngày thì khóa tới hôm sau
-- `nguon/may-chu.gs`, `nguon/appsscript.json`: bản sao mã chạy trên Apps Script. Sửa ở đây thì phải chép sang dự án rồi triển khai phiên bản mới
-- Lượt bấm (địa điểm, sự kiện, bộ lọc, chỉ đường, chia sẻ) do `nguon/do-luong.js` ghi bằng sự kiện `select_content` và `share` của Google Analytics. Đổi tên lớp CSS `.lk`, `.gui`, `.loc`, `.chon`, `.go` trong hai trang thì phải sửa cả ở đó
+- `nguon/may-chu.gs`, `nguon/appsscript.json`: bản sao mã chạy trên Apps Script. Sửa ở đây thì phải chép sang dự án rồi triển khai phiên bản mới. `nguon/mail-thang.gs` là tệp riêng trong cùng dự án, chép sang là chạy, không cần triển khai
+- Lượt bấm do `nguon/do-luong.js` ghi, xem “Thói quen người xem”
 - Link riêng cho bài đăng: thêm `?b=fb-ten-bai` (fb, zl, tt, yt, ig, th). Trang ghi nguồn rồi tự bỏ phần này khỏi địa chỉ
 - `bc.js`, `bc.css`: phần hiển thị. Sửa xong chạy `node bao-cao/nguon/build.js`
+
+## Thói quen người xem
+
+Chủ trang yêu cầu (1/1/2027): “Hãy tự động thống kê và phân tích thói quen người truy cập để định kỳ 3 tháng thiết kế lại giao diện cho tối ưu phục vụ người dùng dc nhanh chóng, hiệu quả hơn”.
+
+**Đang đo gì.** Mọi thứ đi vào Google Analytics bằng hai trường có sẵn là `content_type` và `content_id`, nên không phải khai báo gì thêm ở đó. Các loại có dấu * bắt đầu đo từ 1/1/2027, số liệu trước ngày này không có. Trang tiếng Anh ghi tên nút bằng tiếng Anh.
+
+| Sự kiện | `content_type` | `content_id` | Để quyết định điều gì |
+|---|---|---|---|
+| `xem_phan`* | `phan` | `id` của phần, hoặc `luc-nay` | Phần nào ít ai xem tới thì thu gọn hay đưa xuống. Tính khi phần đó nằm giữa màn hình đủ một giây, mỗi lần mở trang một lượt |
+| `toc_do`* | `toc-do` | `lcp-nhanh`, `lcp-vua`, `lcp-cham`, máy không đo được lcp thì `fcp-…` | Trang nào mở chậm trên điện thoại cần làm nhẹ |
+| `select_content` | `mo`* | `menu`, `hoi-meo` | Bao nhiêu lần mở mà không chọn gì, nút có dễ thấy không |
+| | `menu` | tên mục | Thứ tự và số mục trong Menu |
+| | `thanh-chinh`*, `muc-luc`*, `loi-vao`*, `chan-trang`* | tên mục | Khách đi bằng lối nào, mục nào đáng có mặt ở thanh chính |
+| | `goi-y`* | `an`, `choi`, `tham-quan` | Ba gợi ý “Giờ này đi đâu?” có ích không |
+| | `gan-ban` | `mo` (từ Menu), `mo-trang-chu`*, `quanh`, `chi-duong`* | Khách có dùng “Gần bạn lúc này” không |
+| | `lich`* | `chon-ngay` | Khách xem lịch hay xem danh sách |
+| | `bo-loc`, `hoi-meo`, `ngon-ngu`, `dia-diem`, `chi-duong`, `su-kien`, `xu-huong`, `danh-gia` | tên bộ lọc, loại câu hỏi, tên nội dung | Nội dung và bộ lọc được dùng nhiều |
+| `share` | | | Cách chia sẻ |
+
+- **Không bao giờ ghi:** vị trí, tên chỗ trong bảng “Gần bạn lúc này” và ba gợi ý, nick, dấu, cảm nhận trong hộ chiếu, chữ người xem gõ. Không bật tín hiệu quảng cáo. Thêm thứ gì mới để đo thì phải trả lời được nó đổi quyết định bố cục nào, và sửa câu ở “Quyền riêng tư” cho khớp (cả bản tiếng Anh)
+- Mỗi lần bấm chỉ tính một lượt. Đổi tên lớp hoặc `id` sau đây thì sửa cả `nguon/do-luong.js`: `.lk`, `.src`, `.gui`, `.loc`, `.chon`, `.go`, `.chep`, `.gm`, `.mn-mo`, `.mn-hoi`, `.hm-mo`, `#o-lich`, `.nay-ds`, `#gan-ban`, `.gb-di`, `.tc`, `.ml`, `.loi3`. Đổi `id` của một phần thì số liệu cũ của phần đó nằm ở tên cũ
+- Trình duyệt tự động không được đếm. Chủ trang mở `?dem=0` một lần trên mỗi máy của mình để máy đó không bị đếm, `?dem=1` để đếm lại. Phiên làm việc nào mở trang thật bằng trình duyệt thì cũng nên mở `?dem=0` trước
+- `mew-ai/` có cách đo riêng, không nằm trong phần này
+
+**Mail hằng tháng.** `bao-cao/nguon/mail-thang.gs` chạy trong dự án Apps Script “Bao cao luot xem - Meo Sieu Quay” của chủ trang. Chủ trang chạy `batMailThang` một lần là bật. Ngày 3 hằng tháng, khoảng 6 tới 7 giờ sáng, mail tới Gmail của chính tài khoản đó, tiêu đề `Số liệu web Mèo Siêu Quậy 2027-03`. Lỗi thì sáng hôm sau tự gửi lại. Tắt: chạy `tatMailThang`. Không ghi địa chỉ mail vào kho này.
+
+- Đầu mail là vài dòng cho người đọc. Từ dòng `SO-LIEU-WEB v1` tới `HET-SO-LIEU` là phần để phân tích: mỗi bảng mở đầu bằng `[TÊN]`, mỗi dòng là `tên | tháng này | tháng trước | 3 tháng | 3 tháng trước đó | cột thêm`. Tên có hai hoặc ba phần thì cũng cách nhau bằng ` | `
+- Các bảng: `TONG`, `MAY`, `TRANG`, `VAO-DAU`, `NGUON`, `GIO`, `THU`, `NGON-NGU-MAY`, `PHAN`, `BAM-LOAI`, `NUT`, `NOI-DUNG`, `CHIA-SE`, `RA-NGOAI`, `TOC-DO`. Dòng `luu-y` ghi bảng nào không lấy được
+- Đổi cách xếp cột hay tên bảng thì tăng số sau `SO-LIEU-WEB v`
+
+**Phân tích 3 tháng một lần** (ngày 3 của tháng 1, 4, 7, 10; lần đầu 3/4/2027):
+
+1. Tìm trong Gmail tiêu đề `Số liệu web Mèo Siêu Quậy`, lấy mail mới nhất. Một mail đã đủ ba tháng này và ba tháng trước. Không có mail thì không thiết kế lại, báo chủ trang còn thiếu gì
+2. Đọc số chung trước. Dưới khoảng 100 người trong 3 tháng thì chỉ nêu điều rất rõ, không đổi lớn
+3. Tính tỷ lệ xem tới: lượt ở `PHAN` chia cho lượt xem của cùng trang ở `TRANG`. Xem riêng trang `/en/…`. Quý có ngày trước 1/1/2027 thì mẫu số gồm cả lượt chưa được đo
+4. So `NUT` với danh sách mục đang có trong `nguon/menu.js` và `nguon/khung.js`: mục vắng mặt là chưa ai bấm. Cộng tên tiếng Việt và tiếng Anh của cùng một mục
+5. Cái dùng nhiều thì để dễ tới nhất, cái ít dùng thì nhỏ lại hoặc xuống dưới, không bỏ nội dung. Ít số liệu thì để yên
+6. Ghi vào “Nhật ký thiết kế lại” dưới đây: ngày, số liệu gộp làm căn cứ, đã đổi gì, mong số nào thay đổi, để kỳ sau biết có ích không
+
+### Nhật ký thiết kế lại
+
+- 1/1/2027: bắt đầu đo đủ. Chưa đổi bố cục theo số liệu
 
 ## Robot Hỏi Mèo (`hoi-meo/`)
 

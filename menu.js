@@ -7,7 +7,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.mn-mo');if(b&&!
 // "Gần bạn lúc này" (data-gan) và "Gần đó có gì?" (data-quanh="tên nơi"): lần bấm đầu mới tải mã và kiểu dáng
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gan],[data-quanh]');if(!b)return;const g=b.dataset.gan?b:m.querySelector('.mn-gan');
   if(m.open)m.close();document.dispatchEvent(new Event('menu-di'));
-  if(window.gtag)gtag('event','select_content',{content_type:'gan-ban',content_id:b.dataset.quanh?'quanh':'mo'});
+  if(window.gtag)gtag('event','select_content',{content_type:'gan-ban',content_id:b.dataset.quanh?'quanh':b.closest('#luc-nay')?'mo-trang-chu':'mo'});
   const chay=()=>window.moGanBan(!!b.dataset.ngay,b.dataset.quanh);
   if(window.moGanBan)return chay();
   const c=document.createElement('link'),s=document.createElement('script');c.rel='stylesheet';c.href=g.dataset.kieu;s.src=g.dataset.gan;
@@ -16,7 +16,7 @@ m.addEventListener('click',e=>{
   // Bấm ra ngoài bảng hoặc nút Đóng
   if(e.target===m||e.target.closest('.mn-dong'))return m.close();
   const a=e.target.closest('a');if(!a)return;
-  if(window.gtag)gtag('event','select_content',{content_type:'menu',content_id:a.textContent.trim()});
+  if(window.gtag&&!a.dataset.nn)gtag('event','select_content',{content_type:'menu',content_id:a.textContent.trim()});
   // Cùng trang: đóng bảng trước rồi trình duyệt mới cuộn. Khung chat đang mở thì cũng thu lại
   if(a.getAttribute('href')[0]==='#'){m.close();document.dispatchEvent(new Event('menu-di'))}
 });
