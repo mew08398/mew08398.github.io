@@ -6,7 +6,8 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
-import json, os, re, xml.etree.ElementTree as ET
+import json, os, re, time, xml.etree.ElementTree as ET
+from urllib.error import HTTPError, URLError
 
 VN = timezone(timedelta(hours=7))
 FILE = Path('tin-mew.json')
@@ -56,7 +57,11 @@ def parse(raw,url,now):
         if not valid(link,host) or not 10<=len(title)<=165 or re.search(r'[<>\u202a-\u202e\u2066-\u2069]',title) or SKIP.search(title):
             continue
         try:
-            stamp = parsedate_to_datetime(item.findtext('pubDate') or '')
+            date = ' '.join((item.findtext('pubDate') or '').split())
+            if host=='tuoitre.vn' and '/' in date:
+                stamp = datetime.strptime(date,'%m/%d/%Y %I:%M:%S %p').replace(tzinfo=VN)
+            else:
+                stamp = parsedate_to_datetime(date)
             if stamp.tzinfo is None and host=='tuoitre.vn':
                 stamp = stamp.replace(tzinfo=VN)
             age = now-stamp
@@ -64,19 +69,50 @@ def parse(raw,url,now):
             continue
         if timedelta(0)<=age<timedelta(days=7):
             rows.append({'ten':title,'url':link,'luc':stamp.astimezone(VN).isoformat(timespec='minutes')})
-    if not rows and len(items)>2:
-        u = urlsplit((items[0].findtext('link') or '').strip())
-        print('RSS không có tin hợp lệ',host,len(items), repr(u.hostname),repr(Path(u.path).suffix[:8]),repr((items[0].findtext('pubDate') or '')[:48]))
     return rows
 
 def collect(url,now):
+    for attempt in range(2):
+        try:
+            rows = parse(read_feed(url),url,now)
+            print('RSS',url,len(rows))
+            return rows
+        except Exception as err:
+            if attempt==0 and (isinstance(err,TimeoutError) or
+                    isinstance(err,URLError) and getattr(err,'code',500)>=500):
+                time.sleep(2)
+                continue
+            print('::warning::RSS',url,type(err).__name__,getattr(err,'code',''))
+            return []
+
+def gone(link):
+    # Only public article links on the two accepted domains. Never follow redirects.
+    if not valid(link,urlsplit(link).hostname):
+        return True
     try:
-        rows = parse(read_feed(url),url,now)
-        print('RSS',url,len(rows))
-        return rows
-    except Exception as err:
-        print('::warning::RSS',url,type(err).__name__,getattr(err,'code',''))
-        return []
+        req=Request(link,method='HEAD',headers={'User-Agent':'Mew08398 RSS reader/1.0 (+https://mew08398.github.io/)'})
+        with build_opener(Direct).open(req,timeout=4):
+            return False
+    except HTTPError as error:
+        return error.code in (404,410)
+    except (OSError,ValueError):
+        return False
+
+def verify(data,old):
+    # Check new links, plus a rotating sample on each scheduled run.
+    known={r['url'] for rows in old.values() for r in rows}
+    urls=list(dict.fromkeys(r['url'] for rows in data.values() for r in rows))
+    start=int(time.time()//43200)*4%max(len(urls),1)
+    targets=list(dict.fromkeys([u for u in urls if u not in known]+(urls+urls)[start:start+4]))[:12]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        broken={u for u,dead in zip(targets,pool.map(gone,targets)) if dead}
+    print('Liên kết báo đã kiểm tra:',len(targets),'lỗi 404/410:',len(broken))
+    if broken:
+        print('::warning::Loại liên kết báo trả về 404/410')
+    for k,rows in data.items():
+        data[k]=[r for r in rows if r['url'] not in broken]
+    if not any(data.values()):
+        raise SystemExit('Không còn liên kết hợp lệ. Giữ bản trước.')
 
 def groups(topic,title):
     local = LOCAL.search(title)
@@ -130,6 +166,7 @@ def main():
         raise SystemExit('Không có tin phù hợp từ nguồn mới. Giữ nguyên bản đang đăng.')
     if any(not fresh[k] for k in ('ai','dulich','vanhoa')):
         print('::warning::Một số chuyên mục chưa có tin mới phù hợp.')
+    verify(new,old)
     if new != old:
         FILE.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n')
     else:

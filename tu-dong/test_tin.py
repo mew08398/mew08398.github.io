@@ -15,6 +15,10 @@ class Tests(unittest.TestCase):
         self.assertFalse(parse(S.replace('Ứng dụng','&lt;script&gt;'),URL,D))
         self.assertFalse(parse(S.replace('2027','2037'),URL,D))
         self.assertFalse(parse(S,URL,D+timedelta(days=7)))
+    def test_vietnam_time(self):
+        t=S.replace('Fri, 01 Jan 2027 22:15:00 +0700','1/2/2027 6:36:00\u202fAM')
+        self.assertEqual(parse(t,URL,D)[0]['luc'],'2027-01-02T06:36+07:00')
+        self.assertFalse(parse(t.replace('AM','PM'),URL,D))
     def test_merge(self):
         rows = parse(S,URL,D)
         self.assertEqual(len(rows),1)
