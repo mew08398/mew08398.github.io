@@ -1,0 +1,62 @@
+name: Web tự lấy sự kiện, bài hát và dọn mục cũ
+on:
+  workflow_dispatch:
+  schedule:
+    # 05:52 và 17:52 giờ Việt Nam
+    - cron: '52 22 * * *'
+    - cron: '52 10 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tu-lay.yml'
+      - 'tu-dong/tu-lay.cjs'
+      - 'tu-dong/tu-lay.json'
+      - 'tu-dong/test-tu-lay.cjs'
+      - 'tu-dong/tin_phim.py'
+      - 'su-kien/su-kien.json'
+permissions:
+  contents: read
+concurrency:
+  group: mew-tu-lay
+  cancel-in-progress: false
+jobs:
+  lay:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mew08398/mew08398.github.io'
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Thử quy tắc trước khi chạy
+        if: github.event_name != 'schedule'
+        run: node tu-dong/test-tu-lay.cjs
+      - name: Lấy sự kiện, bài hát, dò link
+        env:
+          # Chỉ lượt sáng và lượt bấm tay mới dọn su-kien.json, để ít chạm vào tệp người khác đang sửa
+          DON: ${{ (github.event.schedule == '52 22 * * *' || github.event_name == 'workflow_dispatch') && '--don' || '' }}
+        run: node tu-dong/tu-lay.cjs $DON
+      - name: Lấy tin phim
+        continue-on-error: true
+        run: python3 tu-dong/tin_phim.py
+      - name: Đăng
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat tu-dong/TINH-TRANG.md >> "$GITHUB_STEP_SUMMARY"
+          git add -- su-kien/su-kien.json su-kien/tu-dong.json xu-huong/tu-dong.json tu-dong/link-hong.json tu-dong/TINH-TRANG.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Mew · Tự lấy sự kiện, bài hát và dọn mục cũ"
+          gh auth setup-git
+          # Kho vừa có người sửa thì thôi, lượt sau làm lại. Không bao giờ ghi đè
+          if ! git push origin HEAD:main; then echo "::notice::Kho vừa đổi, để lượt sau"; exit 0; fi
+          # GITHUB_TOKEN push does not trigger the default Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'

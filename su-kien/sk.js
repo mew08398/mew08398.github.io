@@ -52,7 +52,7 @@ const muc=(e,kieu)=>{
   else o.append(el('small','',e.a<=nay?T('Hôm nay'):THU[t.w]),el('b','',t.d),el('small','',thangN(t.m)));
   const n=el('div','nd');
   const tag=el('p','tag');tag.append(el('span','tt',nhan(e.a,e.b)),el('span','',LOAI[e.loai]||T('Sự kiện')));if(e.mien_phi)tag.append(el('span','mp',T('Miễn phí')));
-  if(gan(e))tag.prepend(sao());if(e.nhan_hang)tag.append(el('span','',T('Tổ chức: ')+e.nhan_hang));
+  if(gan(e))tag.prepend(sao());if(e.tu_dong)tag.append(el('span','',T('Web tự lấy')));if(e.nhan_hang)tag.append(el('span','',T('Tổ chức: ')+e.nhan_hang));
   if(e.trang_thai==='doi')tag.append(el('span','bao',T('Đã đổi lịch')));
   n.append(tag,el('h3','',e.ten));
   const g=el('p','khi',(e.chua_ro_den?T('Từ {x}',{x:dmy(e.a)}):khoang(e.a,e.b))+(gioXem(e)?' · '+gioXem(e):''));
@@ -225,8 +225,10 @@ const ve=()=>{nay=homNay();moNgay();veLich();veNgay();veSapToi();veHangNam();Tho
     // Dự báo thời tiết tải sau làm các khung phía trên cao thêm: giữ đúng mục tới khi người xem chạm, cuộn hoặc hết 3 giây
     const ve=()=>x.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(ve),thoi=()=>ro.disconnect();
     ve();ro.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,thoi,{once:true,passive:true}));setTimeout(thoi,3000)},60)}};
-const tai=()=>fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
-  ds=EN?EN.suKien(d.su_kien):d.su_kien;const t=Math.floor((Date.parse(d.cap_nhat)+7*36e5)/864e5);$('#moi').textContent=T('Danh sách cập nhật ngày {x}.',{x:dmy(t)});ve();
+// tu-dong.json: sự kiện máy tự lấy (README, “Web tự cập nhật”). Thiếu hay hỏng thì trang vẫn chạy với danh sách làm tay. Cùng một nguồn thì mục làm tay thắng
+const themTuDong=(ds,a)=>{const co=new Set(ds.flatMap(e=>(e.nguon||[]).map(x=>x[1])));return[...ds,...(Array.isArray(a?.su_kien)?a.su_kien:[]).filter(e=>e&&e.tu_dong&&e.ten&&e.dia_diem&&/^\d{4}-\d\d-\d\d$/.test(e.tu)&&/^\d{4}-\d\d-\d\d$/.test(e.den)&&web(e.nguon?.[0]?.[1])&&!co.has(e.nguon[0][1]))]};
+const tai=()=>Promise.all([fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}),fetch('/su-kien/tu-dong.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,a])=>{
+  const xs=themTuDong(d.su_kien,a);ds=EN?EN.suKien(xs):xs;const t=Math.floor((Math.max(Date.parse(d.cap_nhat),Date.parse(a?.luc)||0)+7*36e5)/864e5);$('#moi').textContent=T('Danh sách cập nhật ngày {x}.',{x:dmy(t)});ve();
 }).catch(()=>{ve();$('#moi').textContent=T('Chưa tải được danh sách sự kiện mới. Bạn thử mở lại trang nhé.')});
 tai();
 // Để trang mở qua đêm thì khi quay lại sẽ tự vẽ theo ngày mới
