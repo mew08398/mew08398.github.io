@@ -248,6 +248,7 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
 
 Chủ trang yêu cầu (2/1/2027): “phần cập nhật lịch trình hoạt động của nghệ sĩ cập nhật từ các trang của fan nữa cho đầy đủ nhé”. Làm mỗi tối 21h. Trang không có mục lịch nghệ sĩ riêng: buổi diễn ở TP.HCM và vùng quanh ghi vào `su-kien.json` với `nghe_si`; nghệ sĩ có trong bảng `nghe_si` của `xu-huong.json` mà diễn nơi khác thì ghi ở `dien`.
 
+- **Chỉ lấy hoạt động miễn phí (chủ trang yêu cầu 2/1/2027: “Gỡ mục có thu phí”):** lịch nghệ sĩ thêm từ bất kỳ nguồn nào, trang fan hay không, đều phải miễn phí. Bỏ buổi bán vé, buổi có phụ thu chỗ ngồi, và mọi đêm phòng trà, kể cả khi chưa ghi giá. Hôm đó đã gỡ 23 đêm nhạc và buổi gặp fan có thu phí, đừng thêm lại. Các mục có bán vé đã ở trên trang từ trước sáng 2/1/2027 thì để nguyên
 - **Chỉ lấy hoạt động công khai:** buổi diễn, lễ hội, gặp fan, ký tặng, ghi hình có khán giả, ra mắt phim, sự kiện nhãn hàng mở cửa. Bỏ chuyến bay, khách sạn, nhà riêng, “private event”, lịch quay, và mọi thứ giúp người ta bám theo nghệ sĩ, dù fan có đăng
 - **Kiểm chứng:** tìm thêm nguồn thứ hai (trang nghệ sĩ, ban tổ chức, nơi diễn, trang vé, báo). Có rồi thì ghi cả hai nguồn. Chỉ có trang fan thì vẫn đăng được, nhưng `mo_ta` phải mở đầu bằng “Tin từ trang fan, chưa được xác nhận:” và `en.mo_ta` bằng “From a fan page, not confirmed:”. Hôm sau tìm được nguồn khác thì bỏ câu này. Hai nguồn nói khác nhau về ngày hoặc thành phố thì không đăng
 - Tên nguồn ghi thêm “(trang fan)”. Viết lại bằng lời của mình, không chép chữ hay ảnh của fan. Không đoán ngày, giờ, nơi
@@ -257,7 +258,7 @@ Chủ trang yêu cầu (2/1/2027): “phần cập nhật lịch trình hoạt �
 
 - HIEUTHUHAI: https://fchieuthuhai.com/lich-trinh (FC SUNDAYs, mở bằng trình duyệt)
 - Jack - J97: https://fanjackj97.com/schedule
-- Đối chiếu nhanh: https://concertcheck.vn/lich-concert/thanh-pho-ho-chi-minh, https://catmouse.vn/lich-dien-phong-tra, trang phòng trà Không Tên và phòng trà Bến Thành trên cityguide.vn (mỗi nơi một trang lịch)
+- Đối chiếu nhanh: https://concertcheck.vn/lich-concert/thanh-pho-ho-chi-minh, chỉ để kiểm tra ngày, giờ, nơi và xem có miễn phí không. Không lấy thêm buổi bán vé từ đó, và không cần xem lịch các phòng trà vì đều có thu phí
 
 **Trang Facebook, xem hai lần mỗi tuần và ngày 1 hằng tháng:** chưa đăng nhập thì chỉ thấy bài mới nhất và ảnh thu nhỏ. Mở `/photos`, bấm Esc để đóng lời mời đăng nhập, cuộn xuống rồi phóng to ảnh lịch hay áp phích bằng ảnh chụp vùng. Bấm vào ảnh thì Facebook bắt đăng nhập, dừng ở đó.
 
