@@ -48,11 +48,6 @@
       "luc": "2027-01-01T20:29+07:00"
     },
     {
-      "ten": "Nhiều điểm miễn phí vé ở Hà Nội đông nghịt khách ngày đầu năm",
-      "url": "https://vnexpress.net/nhieu-diem-mien-phi-ve-o-ha-noi-dong-nghit-khach-ngay-dau-nam-5162611.html",
-      "luc": "2027-01-01T16:38+07:00"
-    },
-    {
       "ten": "Khách Việt du lịch Trung Quốc qua cửa khẩu Lào Cai giảm 10 lần",
       "url": "https://vnexpress.net/khach-viet-du-lich-trung-quoc-qua-cua-khau-lao-cai-giam-10-lan-5162570.html",
       "luc": "2027-01-01T14:30+07:00"
@@ -61,6 +56,11 @@
       "ten": "Chuột túi Happy New Year, thỏ khổng lồ ra mắt ở Thảo Cầm Viên",
       "url": "https://vnexpress.net/chuot-tui-happy-new-year-tho-khong-lo-ra-mat-o-thao-cam-vien-5162601.html",
       "luc": "2027-01-01T13:22+07:00"
+    },
+    {
+      "ten": "Hàng vạn du khách quốc tế đón năm mới tại thị trấn Hoàng Hôn",
+      "url": "https://vnexpress.net/hang-van-du-khach-quoc-te-don-nam-moi-tai-thi-tran-hoang-hon-5162590.html",
+      "luc": "2027-01-01T11:30+07:00"
     }
   ],
   "saigon": [
@@ -73,11 +73,6 @@
       "ten": "Ca sĩ Đức Phúc, đạo diễn Huỳnh Lập là công dân trẻ tiêu biểu TP HCM",
       "url": "https://vnexpress.net/ca-si-duc-phuc-dao-dien-huynh-lap-la-cong-dan-tre-tieu-bieu-tp-hcm-5162574.html",
       "luc": "2027-01-01T11:43+07:00"
-    },
-    {
-      "ten": "Các điểm ngắm pháo hoa dịp Tết Dương lịch tại TP HCM",
-      "url": "https://vnexpress.net/cac-diem-ngam-phao-hoa-dip-tet-duong-lich-tai-tp-hcm-5161917.html",
-      "luc": "2026-12-31T14:25+07:00"
     }
   ],
   "dilai": [
@@ -95,19 +90,9 @@
       "ten": "Tra cứu: Nhà bạn gần tuyến metro nào trong quy hoạch TP HCM?",
       "url": "https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html",
       "luc": "2026-12-30T09:27+07:00"
-    },
-    {
-      "ten": "Metro ở TP HCM miễn vé dịp Tết Dương lịch",
-      "url": "https://vnexpress.net/metro-o-tp-hcm-mien-ve-dip-tet-duong-lich-5161673.html",
-      "luc": "2026-12-30T08:50+07:00"
     }
   ],
   "vanhoa": [
-    {
-      "ten": "Phim 18+ của Trần Bảo Sơn dời lịch chiếu",
-      "url": "https://vnexpress.net/phim-18-cua-tran-bao-son-doi-lich-chieu-5161769.html",
-      "luc": "2027-01-01T13:03+07:00"
-    },
     {
       "ten": "Ca sĩ Đức Phúc, đạo diễn Huỳnh Lập là công dân trẻ tiêu biểu TP HCM",
       "url": "https://vnexpress.net/ca-si-duc-phuc-dao-dien-huynh-lap-la-cong-dan-tre-tieu-bieu-tp-hcm-5162574.html",
@@ -124,14 +109,19 @@
       "luc": "2027-01-01T03:06+07:00"
     },
     {
-      "ten": "Dàn ca sĩ khuấy động lễ hội countdown",
-      "url": "https://vnexpress.net/dan-ca-si-khuay-dong-le-hoi-countdown-5162496.html",
-      "luc": "2027-01-01T00:22+07:00"
-    },
-    {
       "ten": "Bản nhạc ra đời dưới hầm trú bom của nhạc sĩ Phạm Tuyên",
       "url": "https://vnexpress.net/ban-nhac-ra-doi-duoi-ham-tru-bom-cua-nhac-si-pham-tuyen-5162238.html",
       "luc": "2027-01-01T00:00+07:00"
+    },
+    {
+      "ten": "10 ca khúc nổi bật trong làng nhạc Việt 2026",
+      "url": "https://vnexpress.net/10-ca-khuc-noi-bat-trong-lang-nhac-viet-2026-5161514.html",
+      "luc": "2026-12-31T18:17+07:00"
+    },
+    {
+      "ten": "Phạm Tuyên - người viết nhạc cho tuổi thơ và đất nước",
+      "url": "https://vnexpress.net/pham-tuyen-nguoi-viet-nhac-cho-tuoi-tho-va-dat-nuoc-5162166.html",
+      "luc": "2026-12-31T10:55+07:00"
     }
   ]
 }
