@@ -85,7 +85,8 @@ if(x&&x.matches('section,.nay')&&(performance.getEntriesByType('navigation')[0]|
   const ve=()=>x.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(ve),thoi=()=>ro.disconnect();
   ro.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,thoi,{once:true,passive:true}));setTimeout(thoi,3000)}}
 // Lấy vài sự kiện ở trung tâm, miễn phí trước, cho khung mời xem trang sự kiện
-fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+Promise.all([fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()),fetch('/su-kien/tu-dong.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,a])=>{
+  d.su_kien=[...d.su_kien,...(Array.isArray(a?.su_kien)?a.su_kien:[])]; // mục máy tự lấy xếp sau mục làm tay
   const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);
   const x=(window.NN?NN.suKien(d.su_kien):d.su_kien).filter(e=>(e.khu==='trung-tam'||e.gan)&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.mien_phi-!!a.mien_phi||!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
   if(x.length)$('#sk-tin').textContent=(x.every(e=>e.mien_phi)?T('Miễn phí ở trung tâm: '):T('Trong 10 ngày tới: '))+x.map(e=>e.ten).join('; ')+'.';
@@ -94,7 +95,7 @@ fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
 addEventListener('load',()=>{const o=$('#hc-tin'),n=window.HoChieu?HoChieu.doc().dau.length:0;if(o&&n)o.textContent=T('Bạn đã có {n} dấu. Xem tiếp hành trình.',{n})});
 // Vài chủ đề đang hot cho khung mời xem trang xu hướng
 if($('#xh-tin'))fetch('/xu-huong/xu-huong.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-  const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10),x=d.chu_de.filter(c=>!c.den||c.den>=nay).slice(0,3);
+  const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10),x=Date.now()-Date.parse(d.cap_nhat)>21*864e5?[]:d.chu_de.filter(c=>!c.den||c.den>=nay).slice(0,3); // ba tuần không cập nhật thì thôi nhắc
   if(x.length)$('#xh-tin').textContent='Đang hot: '+x.map(c=>c.ten).join('; ')+'.';
 }).catch(()=>{});
 }

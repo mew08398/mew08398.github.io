@@ -2,6 +2,8 @@
 
 [Theo dõi hoặc chạy ngay trên GitHub](https://github.com/mew08398/mew08398.github.io/actions/workflows/mew.yml). Lịch dự kiến 08:17 và 20:17 giờ Việt Nam, có thể trễ khi GitHub bận. Không dùng ChatGPT, máy cá nhân, API trả phí hay mật khẩu hội viên.
 
+Phần tự lấy sự kiện, bài hát, tin phim và dọn mục cũ chạy riêng, xem “Web tự cập nhật” trong [README chính](../README.md) và [TINH-TRANG.md](TINH-TRANG.md).
+
 ## Cách hoạt động
 
 - Mỗi lượt kiểm tra các trang trong sitemap, tệp và liên kết nội bộ được tham chiếu trong HTML, dữ liệu sự kiện và độ mới của hai bản biên tập. Mở phần Annotations trong Actions để xem cảnh báo. Sau 60 ngày kho công khai không hoạt động, GitHub có thể ngừng lịch. Khi đó chọn Enable workflow rồi Run workflow trên nhánh main.

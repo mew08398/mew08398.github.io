@@ -56,8 +56,9 @@ const tai=()=>{
   if(may&&Date.now()-lucTai<36e5)return may;
   lucTai=Date.now();
   may=(async()=>{
-    let[d,s,x]=await Promise.all([json(EN?'hoi-meo/du-lieu-en.json':'hoi-meo/du-lieu.json'),json('su-kien/su-kien.json'),json('xu-huong/xu-huong.json').catch(()=>null),
-      typeof TraLoi==='undefined'&&js(goc+(EN?'hoi-meo/tra-loi-en.js?v=':'hoi-meo/tra-loi.js?v=')+the.dataset.v),typeof Lich==='undefined'&&js(goc+'su-kien/lich.js'),typeof LE_HOI==='undefined'&&js(goc+'su-kien/le-hoi.js').then(()=>EN&&js(goc+'ngon-ngu/en-le-hoi.js'))]);
+    let[d,s,x,,,,a]=await Promise.all([json(EN?'hoi-meo/du-lieu-en.json':'hoi-meo/du-lieu.json'),json('su-kien/su-kien.json'),json('xu-huong/xu-huong.json').catch(()=>null),
+      typeof TraLoi==='undefined'&&js(goc+(EN?'hoi-meo/tra-loi-en.js?v=':'hoi-meo/tra-loi.js?v=')+the.dataset.v),typeof Lich==='undefined'&&js(goc+'su-kien/lich.js'),typeof LE_HOI==='undefined'&&js(goc+'su-kien/le-hoi.js').then(()=>EN&&js(goc+'ngon-ngu/en-le-hoi.js')),json('su-kien/tu-dong.json').catch(()=>null)]);
+    if(Array.isArray(a?.su_kien))s.su_kien=[...s.su_kien,...a.su_kien];
     if(EN){s.su_kien=EN.suKien(s.su_kien);x=x&&{mon:EN.quan(x.mon)}}
     return TraLoi.tao({...d,su_kien:s.su_kien,le_hoi:LE_HOI,xu_huong:x,Lich});
   })();
