@@ -1,0 +1,48 @@
+{
+  "head" : {
+    "vars" : [ "f", "fLabel", "d", "vi" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "f" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123367920"
+      },
+      "d" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2027-05-07T00:00:00Z"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Huyền thoại Zelda"
+      },
+      "fLabel" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Huyền thoại Zelda"
+      }
+    }, {
+      "f" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q142524828"
+      },
+      "d" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2027-02-19T00:00:00Z"
+      },
+      "vi" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Thề"
+      },
+      "fLabel" : {
+        "xml:lang" : "vi",
+        "type" : "literal",
+        "value" : "Thề"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.php
+Disallow: /api/
+Disallow: /downloads/
+
+Sitemap: https://sukien.lmx.vn/sitemap.xml
