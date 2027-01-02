@@ -33,9 +33,19 @@
   ],
   "dulich": [
     {
+      "ten": "Lịch trình một ngày ăn chơi ở TP HCM dịp Tết Dương lịch",
+      "url": "https://vnexpress.net/lich-trinh-mot-ngay-an-choi-o-tp-hcm-dip-tet-duong-lich-5162657.html",
+      "luc": "2027-01-02T09:34+07:00"
+    },
+    {
       "ten": "Thích thú leo núi Lớn Vũng Tàu và núi Chứa Chan Đồng Nai",
       "url": "https://tuoitre.vn/thich-thu-leo-nui-lon-vung-tau-va-nui-chua-chan-dong-nai-100261231130641964.htm",
       "luc": "2027-01-02T09:32+07:00"
+    },
+    {
+      "ten": "Những đồ mang lên máy bay khách phải hỏi hãng từ năm 2027",
+      "url": "https://vnexpress.net/nhung-do-mang-len-may-bay-khach-phai-hoi-hang-tu-nam-2027-5161998.html",
+      "luc": "2027-01-02T09:00+07:00"
     },
     {
       "ten": "Những đồ phải hỏi hãng trước khi lên máy bay từ 2027",
@@ -51,19 +61,14 @@
       "ten": "Lần đầu tiên sau 13 năm, du khách 2 lần chinh phục Bức tường Việt Nam",
       "url": "https://tuoitre.vn/lan-dau-tien-sau-13-nam-du-khach-2-lan-chinh-phuc-buc-tuong-viet-nam-100270101083850494.htm",
       "luc": "2027-01-02T06:36+07:00"
-    },
-    {
-      "ten": "Cần Thơ: Đông đảo người dân xem trình diễn ánh sáng 3D mapping, nhiều điểm vui chơi từ 2 đến 4-1",
-      "url": "https://tuoitre.vn/can-tho-dong-dao-nguoi-dan-xem-trinh-dien-anh-sang-3d-mapping-nhieu-diem-vui-choi-tu-2-den-4-1-100270101212152617.htm",
-      "luc": "2027-01-01T21:54+07:00"
-    },
-    {
-      "ten": "Du khách đổ về Nha Trang, TP HCM ngày đầu nghỉ Tết Dương lịch",
-      "url": "https://vnexpress.net/du-khach-do-ve-nha-trang-tp-hcm-ngay-dau-nghi-tet-duong-lich-5162663.html",
-      "luc": "2027-01-01T20:29+07:00"
     }
   ],
   "saigon": [
+    {
+      "ten": "Lịch trình một ngày ăn chơi ở TP HCM dịp Tết Dương lịch",
+      "url": "https://vnexpress.net/lich-trinh-mot-ngay-an-choi-o-tp-hcm-dip-tet-duong-lich-5162657.html",
+      "luc": "2027-01-02T09:34+07:00"
+    },
     {
       "ten": "Du khách đổ về Nha Trang, TP HCM ngày đầu nghỉ Tết Dương lịch",
       "url": "https://vnexpress.net/du-khach-do-ve-nha-trang-tp-hcm-ngay-dau-nghi-tet-duong-lich-5162663.html",
@@ -88,11 +93,6 @@
       "ten": "Nhiều trung tâm thương mại ở TP.HCM kín khách đến vui chơi, săn sale dịp Tết Dương lịch",
       "url": "https://tuoitre.vn/nhieu-trung-tam-thuong-mai-o-tphcm-kin-khach-den-vui-choi-san-sale-dip-tet-duong-lich-100270101132719534.htm",
       "luc": "2027-01-01T14:03+07:00"
-    },
-    {
-      "ten": "Ca sĩ Đức Phúc, đạo diễn Huỳnh Lập là công dân trẻ tiêu biểu TP HCM",
-      "url": "https://vnexpress.net/ca-si-duc-phuc-dao-dien-huynh-lap-la-cong-dan-tre-tieu-bieu-tp-hcm-5162574.html",
-      "luc": "2027-01-01T11:43+07:00"
     }
   ],
   "dilai": [
@@ -129,7 +129,7 @@
   ],
   "vanhoa": [
     {
-      "ten": "Ca sĩ Nguyễn Phi Hùng đóng vai vua Quang Trung, tái hiện lễ đăng quang tại núi Bân",
+      "ten": "Ca sĩ Nguyễn Phi Hùng đóng vai vua Quang Trung, tái hiện lễ đăng quang tại Núi Bân",
       "url": "https://tuoitre.vn/ca-si-nguyen-phi-hung-dong-vai-vua-quang-trung-tai-hien-le-dang-quang-tai-nui-ban-100270101222413039.htm",
       "luc": "2027-01-02T07:49+07:00"
     },
