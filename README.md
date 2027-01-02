@@ -244,6 +244,28 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
 - Đêm nhạc nằm trong lễ hội nhiều ngày, hoặc các vở kịch khác diễn viên, thì tách thành mục riêng đúng ngày để tên nghệ sĩ không hiện sang ngày khác
 `khu` quyết định vị trí: `trung-tam` (Quận 1 cũ, nổi bật nhất), `lan-can` (phần còn lại của thành phố), `xa` (Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo, xếp phụ). Ba sự kiện `trung-tam` đầu tiên có `noi_bat` và `anh` được hiện ảnh lớn.
 
+### Lịch nghệ sĩ: lấy thêm từ trang fan
+
+Chủ trang yêu cầu (2/1/2027): “phần cập nhật lịch trình hoạt động của nghệ sĩ cập nhật từ các trang của fan nữa cho đầy đủ nhé”. Làm mỗi tối 21h. Trang không có mục lịch nghệ sĩ riêng: buổi diễn ở TP.HCM và vùng quanh ghi vào `su-kien.json` với `nghe_si`; nghệ sĩ có trong bảng `nghe_si` của `xu-huong.json` mà diễn nơi khác thì ghi ở `dien`.
+
+- **Chỉ lấy hoạt động công khai:** buổi diễn, lễ hội, gặp fan, ký tặng, ghi hình có khán giả, ra mắt phim, sự kiện nhãn hàng mở cửa. Bỏ chuyến bay, khách sạn, nhà riêng, “private event”, lịch quay, và mọi thứ giúp người ta bám theo nghệ sĩ, dù fan có đăng
+- **Kiểm chứng:** tìm thêm nguồn thứ hai (trang nghệ sĩ, ban tổ chức, nơi diễn, trang vé, báo). Có rồi thì ghi cả hai nguồn. Chỉ có trang fan thì vẫn đăng được, nhưng `mo_ta` phải mở đầu bằng “Tin từ trang fan, chưa được xác nhận:” và `en.mo_ta` bằng “From a fan page, not confirmed:”. Hôm sau tìm được nguồn khác thì bỏ câu này. Hai nguồn nói khác nhau về ngày hoặc thành phố thì không đăng
+- Tên nguồn ghi thêm “(trang fan)”. Viết lại bằng lời của mình, không chép chữ hay ảnh của fan. Không đoán ngày, giờ, nơi
+- Các quy tắc khác giữ nguyên: bỏ cinetour, bỏ chuyện đã qua, trang bán vé chỉ lấy sự kiện miễn phí ở trung tâm
+
+**Đọc được không cần đăng nhập, xem mỗi tối:**
+
+- HIEUTHUHAI: https://fchieuthuhai.com/lich-trinh (FC SUNDAYs, mở bằng trình duyệt)
+- Jack - J97: https://fanjackj97.com/schedule
+- Đối chiếu nhanh: https://concertcheck.vn/lich-concert/thanh-pho-ho-chi-minh, https://catmouse.vn/lich-dien-phong-tra, trang phòng trà Không Tên và phòng trà Bến Thành trên cityguide.vn (mỗi nơi một trang lịch)
+
+**Trang Facebook, xem hai lần mỗi tuần và ngày 1 hằng tháng:** chưa đăng nhập thì chỉ thấy bài mới nhất và ảnh thu nhỏ. Mở `/photos`, bấm Esc để đóng lời mời đăng nhập, cuộn xuống rồi phóng to ảnh lịch hay áp phích bằng ảnh chụp vùng. Bấm vào ảnh thì Facebook bắt đăng nhập, dừng ở đó.
+
+- `JunPhamFCHCM/photos` (FC Jun Phạm, hay đăng áp phích), `haanhuy.official/photos` (trang chính thức của Hà An Huy, đầu tháng có bảng lịch), `fctangphucpi/photos` (FC Tăng Phúc), `duongdomicfc` (FC Dương Domic), `fchieuthuhai2222`
+- Không còn đăng đều, khỏi xem: FC Mason Nguyễn, FC Captain Boy, FC buitruonglinh
+
+**Không đọc được (2/1/2027), không tìm cách vòng qua:** Threads (trả lỗi 429), gồm @sayhigalaxy là trang chủ trang từng gửi; Instagram; mfan.vn (trang trống). Bài Threads có khi hiện sẵn chữ trong kết quả tìm kiếm, chỉ dùng làm đầu mối để tìm nguồn khác.
+
 ## Thời tiết trên trang sự kiện (`su-kien/thoi-tiet.js`)
 
 Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt độ, nắng, mưa, bão để người tham gia chuẩn bị, lịch có ký hiệu ngày nắng to, mưa to.
