@@ -9,26 +9,75 @@ on:
     paths:
       - '.github/workflows/mew.yml'
       - 'tu-dong/**'
+      - 'ngoai-tuyen.js'
 permissions:
-  contents: write
-  pages: write
+  contents: read
 concurrency:
   group: mew-daily
   cancel-in-progress: false
 jobs:
+  priority:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mew08398/mew08398.github.io' && vars.MEW_GA_PROVIDER != '' && vars.MEW_GA_READER != ''
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    outputs:
+      order: ${{ steps.ga.outputs.order }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: google
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.MEW_GA_PROVIDER }}
+          service_account: ${{ vars.MEW_GA_READER }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - id: ga
+        env:
+          GA_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: python3 tu-dong/uu_tien.py
+  display:
+    if: github.event_name != 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Kiểm tra trên điện thoại và máy tính
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.56.0
+          "$RUNNER_TEMP/venv/bin/python" tu-dong/test_web.py
   check:
-    if: github.ref == 'refs/heads/main' && github.repository == 'mew08398/mew08398.github.io'
+    needs: priority
+    permissions:
+      contents: write
+      pages: write
+    if: "!cancelled() && github.ref == 'refs/heads/main' && github.repository == 'mew08398/mew08398.github.io'"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Kiểm tra sự kiện và các trang công khai
         run: |
           node su-kien/nguon/kiem-tra.js
           python3 tu-dong/kiem.py
+          python3 tu-dong/test_tin.py
+          node --check tu-dong/hien.js
+          node --check ngoai-tuyen.js
       - name: Cập nhật liên kết công khai
+        env:
+          MEW_ORDER: ${{ needs.priority.outputs.order }}
         run: python3 tu-dong/tin.py
       - name: Chỉ đăng khi dữ liệu thay đổi
         env:

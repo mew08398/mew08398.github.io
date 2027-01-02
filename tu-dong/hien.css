@@ -1,0 +1,21 @@
+#mew-ban-tin{
+ --mb-green:#115953;--mb-ink:#163636;--mb-line:#d5e3dc;
+ box-sizing:border-box;width:min(1120px,92%);margin:clamp(16px,3vw,34px) auto;
+ border:1px solid var(--mb-line);border-radius:20px;padding:12px 20px 18px;
+ background:#f7faf6;color:var(--mb-ink);font:400 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;
+ text-align:left;letter-spacing:normal
+}
+#mew-ban-tin .mb-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0 0 6px}
+#mew-ban-tin strong{font-size:1.14em;line-height:1.35;color:var(--mb-green);font-weight:700}
+#mew-ban-tin button{margin:0;min-height:44px;background:transparent;border:0;color:var(--mb-green);cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:4px 0 4px 6px;white-space:nowrap}
+#mew-ban-tin .mb-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 22px}
+#mew-ban-tin a{display:block;padding:12px 0 0;border:0;border-top:1px solid var(--mb-line);text-decoration:none;color:inherit;overflow-wrap:anywhere;font:inherit;font-weight:600}
+#mew-ban-tin time{display:block;font:500 13px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#496965;margin:0 0 5px}
+#mew-ban-tin a[hidden]{display:none}
+#mew-ban-tin a:hover span,#mew-ban-tin button:hover{text-decoration:underline;text-underline-offset:3px}
+#mew-ban-tin :focus-visible{outline:3px solid #08786b;outline-offset:3px}
+@media(max-width:680px){
+ #mew-ban-tin{padding:8px 15px 15px;font-size:15px;border-radius:16px}
+ #mew-ban-tin .mb-items{grid-template-columns:1fr;gap:11px}
+ #mew-ban-tin a{padding-top:10px}
+}

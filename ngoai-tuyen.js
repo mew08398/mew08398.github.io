@@ -137,3 +137,10 @@ document.addEventListener('moi-cai',()=>{if(kho('cai-app')==='xong')kho('cai-app
 addEventListener('appinstalled',()=>{dem('da-cai');thoi('xong')});
 ve();
 })();
+
+// Cùng dùng bộ nạp của ứng dụng, không phụ thuộc bản HTML đang lưu trên máy.
+if(/^\/(?:(?:mew-ai|su-kien|xu-huong|cam-nang|di-lai)\/)?(?:index\.html)?$/.test(location.pathname)){
+ const news=document.createElement('script');
+ news.src='/tu-dong/hien.js';news.fetchPriority='low';
+ document.head.append(news);
+}

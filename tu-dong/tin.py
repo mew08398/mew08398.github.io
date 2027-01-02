@@ -17,7 +17,7 @@ FEEDS = {
     'dilai': ['https://vnexpress.net/rss/thoi-su.rss','https://tuoitre.vn/thoi-su.rss'],
 }
 HOSTS = {'vnexpress.net','tuoitre.vn'}
-SKIP = re.compile(r'tai nạn|tử vong|chết|vụ án|khởi tố|bắt giữ|bạo lực|đâm xe|tin đồn|bầu cử|chiến tranh|xả súng|tự tử|cá cược|cờ bạc|đánh bạc|truy nã|hiếp dâm|rúng động|tranh cãi|bị phạt|bị bắt|lừa đảo|scandal|kiếm tiền nhanh|khuyến mãi|giảm giá',re.I)
+SKIP = re.compile(r'18\+|countdown|pháo hoa|miễn vé|miễn phí vé|cấm đường|phân luồng|hôm nay|ngày mai|tối nay|tai nạn|tử vong|chết|vụ án|khởi tố|bắt giữ|bạo lực|đâm xe|tin đồn|bầu cử|chiến tranh|xả súng|tự tử|cá cược|cờ bạc|đánh bạc|truy nã|hiếp dâm|rúng động|tranh cãi|bị phạt|bị bắt|lừa đảo|scandal|kiếm tiền nhanh|khuyến mãi|giảm giá',re.I)
 LOCAL = re.compile(r'tp\.?\s*hcm|hồ chí minh|sài gòn|tân sơn nhất|bến thành|thủ đức|suối tiên|cần giờ|bạch đằng|thủ thiêm|nguyễn huệ|bến bạch đằng',re.I)
 AI = re.compile(r'\b(ai|genai|chatgpt|claude|gemini|copilot|gpt|openai|deepseek|llm|grok|notebooklm)\b|trí tuệ nhân tạo|mô hình ngôn ngữ',re.I)
 MOVE = re.compile(r'metro|xe buýt|giao thông|sân bay|tàu điện|đường sắt|cấm đường|phân luồng|bến xe|tuyến xe|tân sơn nhất',re.I)
@@ -50,15 +50,23 @@ def parse(raw,url,now):
     for item in items[:100]:
         title = ' '.join(unescape(item.findtext('title') or '').split())
         link = (item.findtext('link') or '').strip()
+        if link.startswith('http://'+host+'/'):
+            link = 'https://' + link[7:]
+        link = link.split('?',1)[0].split('#',1)[0]
         if not valid(link,host) or not 10<=len(title)<=165 or re.search(r'[<>\u202a-\u202e\u2066-\u2069]',title) or SKIP.search(title):
             continue
         try:
             stamp = parsedate_to_datetime(item.findtext('pubDate') or '')
+            if stamp.tzinfo is None and host=='tuoitre.vn':
+                stamp = stamp.replace(tzinfo=VN)
             age = now-stamp
         except (TypeError,ValueError,OverflowError):
             continue
         if timedelta(0)<=age<timedelta(days=7):
             rows.append({'ten':title,'url':link,'luc':stamp.astimezone(VN).isoformat(timespec='minutes')})
+    if not rows and len(items)>2:
+        u = urlsplit((items[0].findtext('link') or '').strip())
+        print('RSS không có tin hợp lệ',host,len(items), repr(u.hostname),repr(Path(u.path).suffix[:8]),repr((items[0].findtext('pubDate') or '')[:48]))
     return rows
 
 def collect(url,now):
@@ -94,6 +102,8 @@ def merge(old,batches,now):
         for row in sorted(candidates,key=lambda r:r['luc'],reverse=True):
             if not timedelta(0)<=now-datetime.fromisoformat(row['luc'])<timedelta(days=7):
                 continue
+            if SKIP.search(row['ten']) or not valid(row['url'],urlsplit(row['url']).hostname):
+                continue
             key = re.sub(r'\W+','',row['ten'].casefold())
             if row['url'] in seen or key in seen:
                 continue
@@ -106,9 +116,8 @@ def main():
     now = datetime.now(VN)
     old = json.loads(FILE.read_text()) if FILE.exists() else {}
     order = list(FEEDS)
-    priority = Path(os.getenv('RUNNER_TEMP','/tmp'))/'mew-order.json'
-    if priority.exists():
-        data = json.loads(priority.read_text())
+    if os.getenv('MEW_ORDER'):
+        data = json.loads(os.environ['MEW_ORDER'])
         order.sort(key=lambda k:data.index(k) if k in data else 99)
     pairs = [(k,url) for k in order for url in FEEDS[k]]
     print('Nguồn theo thứ tự xử lý:',*order)
