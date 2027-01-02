@@ -1,0 +1,59 @@
+{
+ "luc": "2027-01-02T12:07:10+07:00",
+ "nguon": {
+  "tp": {
+   "so": 20,
+   "it": 0,
+   "tot": "2027-01-02T12:07:10+07:00",
+   "trung": 4
+  },
+  "lmx": {
+   "so": 24,
+   "it": 0,
+   "tot": "2027-01-02T12:07:10+07:00",
+   "trung": 2
+  }
+ },
+ "su_kien": [
+  {
+   "id": "td-lmx-f34b9d16044b73dc",
+   "ten": "Psyper Lab: Xã hội diễn cảnh",
+   "loai": "trien-lam",
+   "dia_diem": "Galerie Quynh, 118 Nguyễn Văn Thủ, Đa Kao, Quận 1",
+   "khu": "trung-tam",
+   "tu": "2026-11-21",
+   "den": "2027-01-23",
+   "gio": "Xem giờ mở cửa ở nguồn",
+   "mien_phi": true,
+   "mo_ta": "Web tự lấy từ trang Sự kiện 360, chưa có người kiểm tra lại. Bạn xem giờ và cách vào cửa ở nguồn trước khi đi.",
+   "nguon": [
+    [
+     "Sự kiện 360",
+     "https://sukien.lmx.vn/su-kien/psyper-lab-xa-hoi-dien-canh-f34b9d16044b73dc"
+    ]
+   ],
+   "en": false,
+   "tu_dong": "lmx"
+  },
+  {
+   "id": "td-tp-775-b3796e3585fc",
+   "ten": "Hội chợ Xúc tiến Thương mại Ẩm yhực hàng tiêu dùng năm 2027",
+   "loai": "mua-sam",
+   "dia_diem": "Quảng Trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội",
+   "khu": "lan-can",
+   "tu": "2027-03-07",
+   "den": "2027-03-15",
+   "gio": "Xem giờ mở cửa ở nguồn",
+   "mien_phi": true,
+   "mo_ta": "Web tự lấy từ lịch sự kiện của Thành phố, chưa có người kiểm tra lại. Bạn xem giờ và cách vào cửa ở nguồn trước khi đi.",
+   "nguon": [
+    [
+     "Cổng thông tin TP.HCM",
+     "https://hello.hochiminhcity.gov.vn/vi/events/00cdf98e-68d2-4d41-a775-b3796e3585fc"
+    ]
+   ],
+   "en": false,
+   "tu_dong": "tp"
+  }
+ ]
+}
