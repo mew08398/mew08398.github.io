@@ -123,7 +123,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 - `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn và chơi, đi lại, sự kiện, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 18 ký tự để vừa ô trên điện thoại. Hàng tiêu đề của bảng để dành chỗ cho nút đổi ngôn ngữ
 - `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
 - Sửa xong chạy lại cả bảy tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `di-lai/nguon/`, `cam-nang/nguon/`, `nguon/`, rồi `ho-chieu/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
-- Thêm trang công khai mới thì dùng `khung.thanh('ten-trang/')` (đã có sẵn nút Menu) và `menu.bang('ten-trang/')` sau chân trang, xem “Khung chung”. Không đưa `bao-cao/` vào Menu
+- Thêm trang công khai mới thì dùng `khung.thanh('ten-trang/')` (đã có sẵn nút Menu) và `menu.bang('ten-trang/')` sau chân trang, xem “Khung chung”. `bao-cao/` có trong Menu từ 2/1/2027 theo yêu cầu của chủ trang, xem “Trang báo cáo”
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
 
 ## Trang đi lại (`di-lai/`)
@@ -403,7 +403,9 @@ Khi thêm bot, kiểm tra tên trong tài liệu của nhà cung cấp và đặ
 
 ## Trang báo cáo (`bao-cao/`)
 
-Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.
+Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ hai chỗ: link "Báo cáo lượt xem" ở chân trang và mục "Báo cáo phân tích" trong Menu (`nguon/menu.js`).
+
+Chủ trang yêu cầu (2/1/2027): “chỗ menu chuyển trang nên có nút xem báo cáo phân tích trang web”. Khách cũng thấy nút nhưng phải có mật khẩu. Bản tiếng Anh không có nút vì trang chỉ có tiếng Việt. Vẫn giữ `noindex`, không đưa vào `sitemap.xml`, ô tìm kiếm hay bản lưu khi mất mạng.
 
 - Trang chỉ hiển thị. Mật khẩu được kiểm tra trên Google Apps Script của chủ trang (dự án "Bao cao luot xem - Meo Sieu Quay" ở script.google.com), đúng mới trả số liệu Google Analytics về
 - Kho này công khai: không ghi mật khẩu vào mã, README hay ghi chú commit
