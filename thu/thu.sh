@@ -1,7 +1,6 @@
-set +e; cd thu/ra
+mkdir -p thu/ra && cd thu/ra || exit 1; set +e
 UA='Mew08398 event reader/1.0 (+https://mew08398.github.io/)'
 g(){ curl -sS -m 25 --compressed -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" 2>&1 | tee -a log.txt; sleep 2; }
-rm -f *
 g city-robots.txt https://hello.hochiminhcity.gov.vn/robots.txt
 g city-list.html https://hello.hochiminhcity.gov.vn/vi/events
 g city-one.html https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e
