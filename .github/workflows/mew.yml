@@ -73,11 +73,21 @@ jobs:
           node su-kien/nguon/kiem-tra.js
           python3 tu-dong/kiem.py
           python3 tu-dong/test_tin.py
+          node tu-dong/test-ga4.cjs
+          node --check tu-dong/ga4-bridge.cjs
           node --check tu-dong/hien.js
           node --check ngoai-tuyen.js
+      - name: Nhận thứ tự ưu tiên từ Apps Script nếu đã kết nối
+        id: bridge
+        if: needs.priority.outputs.order == '' || needs.priority.outputs.order == '[]'
+        env:
+          MEW_GA_URL: ${{ secrets.MEW_GA_URL }}
+          MEW_GA_TOKEN: ${{ secrets.MEW_GA_TOKEN }}
+        run: |
+          if [[ -n "$MEW_GA_URL" && -n "$MEW_GA_TOKEN" ]]; then node tu-dong/ga4-bridge.cjs; fi
       - name: Cập nhật liên kết công khai
         env:
-          MEW_ORDER: ${{ needs.priority.outputs.order }}
+          MEW_ORDER: ${{ steps.bridge.outputs.order || needs.priority.outputs.order }}
         run: python3 tu-dong/tin.py
       - name: Chỉ đăng khi dữ liệu thay đổi
         env:

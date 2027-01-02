@@ -156,7 +156,7 @@ def main():
         data = json.loads(os.environ['MEW_ORDER'])
         order.sort(key=lambda k:data.index(k) if k in data else 99)
     pairs = [(k,url) for k in order for url in FEEDS[k]]
-    print('Nguồn theo thứ tự xử lý:',*order)
+    print('Nguồn đã lên lịch:',len(order),'nhóm')
     with ThreadPoolExecutor(max_workers=2) as pool:
         batches = list(zip([k for k,_ in pairs], pool.map(lambda p:collect(p[1],now),pairs)))
     new = merge(old,batches,now)
