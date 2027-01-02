@@ -1,0 +1,39 @@
+name: Kiểm tra và làm mới Mew
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:17 và 20:17 giờ Việt Nam
+    - cron: '17 1,13 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mew.yml'
+      - 'tu-dong/**'
+permissions:
+  contents: read
+concurrency:
+  group: mew-daily
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kiểm tra sự kiện và các trang công khai
+        run: |
+          node su-kien/nguon/kiem-tra.js
+          python3 - <<'PY'
+          import pathlib, urllib.parse, xml.etree.ElementTree as ET
+          urls = ET.parse("sitemap.xml").findall(".//{*}loc")
+          assert urls, "Sitemap trống"
+          for url in urls:
+              path = urllib.parse.urlsplit(url.text).path.lstrip("/")
+              f = pathlib.Path(path or ".")
+              if f.is_dir():
+                  f /= "index.html"
+              assert f.is_file() and f.stat().st_size > 0, f
+          print(len(urls), "trang có trong sitemap")
+          PY
