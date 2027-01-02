@@ -16,12 +16,15 @@ def route(r,ngay):
   p=(ROOT/u.path.lstrip('/')).resolve()
   if p.is_dir(): p=p/'index.html'
   return r.fulfill(path=p) if p.is_file() else r.fulfill(status=404,body='')
+def mk(ng):
+  def h(r): return route(r,ng)
+  return h
 with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
   for ngay,wides in [('2027-01-02',[360,1280]),('2027-02-25',[360,1280])]:
     for w in wides:
       c=b.new_context(service_workers='block',timezone_id='Asia/Ho_Chi_Minh',viewport={'width':w,'height':800})
-      c.route('**/*',lambda r,ng=ngay:route(r,ng))
+      c.route('**/*',mk(ngay))
       for slug in ['su-kien/','xu-huong/','','en/events/']:
         p=c.new_page();err=[];p.on('pageerror',lambda e:err.append(str(e)[:200]));p.clock.install(time=ngay+'T12:00:00+07:00')
         p.goto(f'https://{HOST}/{slug}?dem=0',wait_until='load');p.clock.run_for(3000);p.wait_for_timeout(500)
