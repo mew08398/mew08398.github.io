@@ -1,0 +1,1856 @@
+[
+ [
+  "c1.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/0087a46f-1f3a-47c5-a0ae-4395b637f68f#event",
+   "name": "Hội chợ Mua sắm và Ẩm thực hàng Việt Nam - Thái Lan, ngày hội “Bánh dân gian” năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/0087a46f-1f3a-47c5-a0ae-4395b637f68f",
+   "startDate": "2027-01-13T01:00:00+00:00",
+   "endDate": "2027-01-19T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Trung tâm cung ứng Dịch vụ công xã Dầu Tiếng, xã Dầu Tiếng, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trung tâm cung ứng Dịch vụ công xã Dầu Tiếng, xã Dầu Tiếng, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ Mua sắm và Ẩm thực hàng Việt Nam - Thái Lan, ngày hội “Bánh dân gian” năm 2027 diễn ra từ 13/01/2027 – 19/01/2027 tại Trung tâm cung ứng Dịch vụ công xã Dầu Tiếng, xã Dầu Tiếng, Thành phố Hồ Chí Minh, do Công ty Cổ phần Quảng cáo và Xúc tiến Thương mại Thiên Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty Cổ phần Quảng cáo và Xúc tiến Thương mại Thiên Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c10.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/5cc10141-58f2-4887-bcb4-9610338abb9f#event",
+   "name": "Triển lãm “Mừng Xuân Đinh Mùi – Mừng Đảng quang vinh”",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/5cc10141-58f2-4887-bcb4-9610338abb9f",
+   "startDate": "2027-01-30T01:00:00+00:00",
+   "endDate": "2027-02-17T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Triển lãm “Mừng Xuân Đinh Mùi – Mừng Đảng quang vinh” diễn ra từ 30/01–17/02/2027 tại TP.HCM, do Trung tâm Văn hóa và Triển lãm Thành phố chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Trung tâm Văn hóa và Triển lãm Thành phố"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c11.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/5d6bf94a-a02a-462c-9d69-4da1bed2c6fe#event",
+   "name": "Sự kiện City Sale",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/5d6bf94a-a02a-462c-9d69-4da1bed2c6fe",
+   "startDate": "2026-12-18T01:00:00+00:00",
+   "endDate": "2027-01-03T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Trung tâm Thương mại SC VivoCity, số 1058 Nguyễn Văn Linh, phường Tân Hưng, Thành phố Hồ Chí Minh; Trung tâm Thương mại Thiso mall Sala, số 10 Mai Chí Thọ, phường An Khánh, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trung tâm Thương mại SC VivoCity, số 1058 Nguyễn Văn Linh, phường Tân Hưng, Thành phố Hồ Chí Minh; Trung tâm Thương mại Thiso mall Sala, số 10 Mai Chí Thọ, phường An Khánh, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Sự kiện City Sale diễn ra từ 18/12/2026 – 03/01/2027 tại Trung tâm Thương mại SC VivoCity, số 1058 Nguyễn Văn Linh, phường Tân Hưng, Thành phố Hồ Chí Minh; Trung tâm Thương mại Thiso mall Sala, số 10 Mai Chí Thọ, phường An Khánh, Thành phố Hồ Chí Minh, do Công ty Cổ phần Truyền thông 3T chủ…",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty Cổ phần Truyền thông 3T"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c12.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/75e451ea-36d3-4899-8682-760a7173d496#event",
+   "name": "Lễ hội mua sắm và trải nghiệm Tết dành cho mẹ, bé và gia đình",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/75e451ea-36d3-4899-8682-760a7173d496",
+   "startDate": "2027-01-07T01:00:00+00:00",
+   "endDate": "2027-01-13T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Trung tâm Cung ứng dịch vụ công phường An Đông, số 105 Trần Hưng Đạo, phường An Đông, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trung tâm Cung ứng dịch vụ công phường An Đông, số 105 Trần Hưng Đạo, phường An Đông, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "MOM & BABY TẾT FEST 2027 – LỄ HỘI MUA SẮM VÀ TRẢI NGHIỆM TẾT DÀNH CHO GIA ĐÌNH Mom & Baby Tết Fest 2027 là sự kiện mua sắm và trải nghiệm dành cho mẹ bầu, mẹ và bé cùng các gia đình trong dịp Tết Nguyên đán. Chương trình quy tụ nhiều thương hiệu trong lĩnh vực mẹ và bé, dinh dưỡng, chăm sóc sức…",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Truyền thông và Triển lãm Á Châu"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c13.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/89f84f34-ead6-4f97-acc8-2b09fc9bf4de#event",
+   "name": "Đường hoa Tết Đinh Mùi năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/89f84f34-ead6-4f97-acc8-2b09fc9bf4de",
+   "startDate": "2027-02-04T01:00:00+00:00",
+   "endDate": "2027-02-10T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Đường hoa Tết Đinh Mùi năm 2027 diễn ra từ 04–10/02/2027 tại TP.HCM, do Tổng Công ty Du lịch Sài Gòn; các địa phương liên quan chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tổng Công ty Du lịch Sài Gòn; các địa phương liên quan"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c14.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/c1a92043-a2e6-4b8a-95c9-f8a57ccd44eb#event",
+   "name": "Hội chợ Thương mại Dịch vụ - Du lịch và Ẩm thực năm 2026",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/c1a92043-a2e6-4b8a-95c9-f8a57ccd44eb",
+   "startDate": "2026-12-23T01:00:00+00:00",
+   "endDate": "2027-01-03T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Công viên Văn hóa xã Tân An Hội, số 1A, Tỉnh lộ 8, ấp 11, xã Tân An Hội, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Công viên Văn hóa xã Tân An Hội, số 1A, Tỉnh lộ 8, ấp 11, xã Tân An Hội, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ Thương mại Dịch vụ - Du lịch và Ẩm thực năm 2026 diễn ra từ 23/12/2026 – 03/01/2027 tại Công viên Văn hóa xã Tân An Hội, số 1A, Tỉnh lộ 8, ấp 11, xã Tân An Hội, Thành phố Hồ Chí Minh, do Công ty TNHH Tổ chức Sự kiện quốc tế Vạn Lộc Phát chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Tổ chức Sự kiện quốc tế Vạn Lộc Phát"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c15.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/d0d07319-0163-4b9d-bf08-14659a390f3e#event",
+   "name": "Chuỗi hoạt động văn hóa, du lịch Tết Đinh Mùi 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/d0d07319-0163-4b9d-bf08-14659a390f3e",
+   "startDate": "2027-01-01T01:00:00+00:00",
+   "endDate": "2027-02-10T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Các địa điểm tổ chức theo kế hoạch",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Các địa điểm tổ chức theo kế hoạch",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Chuỗi hoạt động văn hóa, du lịch Tết Đinh Mùi 2027 diễn ra từ 01/2027 – 10/02/2027 tại Các địa điểm tổ chức theo kế hoạch, do Sở Văn hóa và Thể thao; Sở Du lịch; địa phương chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sở Văn hóa và Thể thao; Sở Du lịch; địa phương"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c16.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/d9c02727-ef36-4e09-ada1-5fa602a8ae45#event",
+   "name": "TikTok Tet Fest 2027 – Tết Đại Náo",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/d9c02727-ef36-4e09-ada1-5fa602a8ae45",
+   "startDate": "2027-01-01T01:00:00+00:00",
+   "endDate": "2027-01-31T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Theo thông báo đơn vị tổ chức",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Theo thông báo đơn vị tổ chức",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "TikTok Tet Fest 2027 – Tết Đại Náo diễn ra từ 01–31/01/2027; cao điểm 23–24/01/2027 tại Theo thông báo đơn vị tổ chức, do TikTok Việt Nam; đối tác chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "TikTok Việt Nam; đối tác"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c17.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/dc9cafec-2a8b-47d5-b2fa-15f9ec230a17#event",
+   "name": "Ngày hội Bánh Tét",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/dc9cafec-2a8b-47d5-b2fa-15f9ec230a17",
+   "startDate": "2027-01-28T01:00:00+00:00",
+   "endDate": "2027-01-29T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Ngày hội Bánh Tét diễn ra từ 28–29/01/2027 tại TP.HCM, do Ban Quản lý Công viên Lịch sử – Văn hóa Dân tộc; Sở Du lịch và địa phương phối hợp chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Ban Quản lý Công viên Lịch sử – Văn hóa Dân tộc; Sở Du lịch và địa phương phối hợp"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c18.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/e1251d99-64e7-4959-ad14-09e7d6aa0e94#event",
+   "name": "Chuỗi sự kiện kích cầu dịch vụ & sản phẩm số tại 168 xã, phường, đặc khu tại TPHCM",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/e1251d99-64e7-4959-ad14-09e7d6aa0e94",
+   "startDate": "2026-12-11T01:00:00+00:00",
+   "endDate": "2027-02-05T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Tại các địa bàn phường, xã, đặc khu thuộc TPHCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Tại các địa bàn phường, xã, đặc khu thuộc TPHCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Chuỗi sự kiện kích cầu dịch vụ & sản phẩm số tại 168 xã, phường, đặc khu tại TPHCM diễn ra từ 11/12/2026 – 05/02/2027 tại Tại các địa bàn phường, xã, đặc khu thuộc TPHCM, do Trung tâm Chuyển đổi số TPHCM, CQDH TTTCQT và các đối tác DN chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Trung tâm Chuyển đổi số TPHCM, CQDH TTTCQT và các đối tác DN"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c19.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/f4712d97-c27e-41fb-858a-62d19a74c4fc#event",
+   "name": "Chợ Hoa Tết Nguyên đán Đinh Mùi 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/f4712d97-c27e-41fb-858a-62d19a74c4fc",
+   "startDate": "2027-01-30T01:00:00+00:00",
+   "endDate": "2027-02-05T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Chợ Hoa Tết Nguyên đán Đinh Mùi 2027 diễn ra từ 30/01–05/02/2027 tại TP.HCM, do UBND các phường, xã, đặc khu; cơ quan, đơn vị liên quan chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "UBND các phường, xã, đặc khu; cơ quan, đơn vị liên quan"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c2.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/00cdf98e-68d2-4d41-a775-b3796e3585fc#event",
+   "name": "Hội chợ Xúc tiến Thương mại Ẩm yhực hàng tiêu dùng năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/00cdf98e-68d2-4d41-a775-b3796e3585fc",
+   "startDate": "2027-03-07T01:00:00+00:00",
+   "endDate": "2027-03-15T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng Trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Quảng Trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ Xúc tiến Thương mại Ẩm yhực hàng tiêu dùng năm 2027 diễn ra từ 07/03/2027 – 15/03/2027 tại Quảng Trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh, do Công ty TNHH Nghệ Thuật Mặt Trời Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Nghệ Thuật Mặt Trời Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c20.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/f7f81d1b-19b3-40b6-a9e9-97709cd976a9#event",
+   "name": "Hội chợ mua sắm ẩm thực hàng Việt Nam và Thái Lan Xuân Đinh Mùi",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/f7f81d1b-19b3-40b6-a9e9-97709cd976a9",
+   "startDate": "2027-01-15T01:00:00+00:00",
+   "endDate": "2027-01-23T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Trung tâm Cung ứng dịch vụ công phường Tân Sơn Nhất, số 446–448 Hoàng Văn Thụ, phường Tân Sơn Nhất, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trung tâm Cung ứng dịch vụ công phường Tân Sơn Nhất, số 446–448 Hoàng Văn Thụ, phường Tân Sơn Nhất, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ mua sắm ẩm thực hàng Việt Nam và Thái Lan Xuân Đinh Mùi diễn ra từ 15/01/2027 – 23/01/2027 tại Trung tâm Cung ứng dịch vụ công phường Tân Sơn Nhất, số 446–448 Hoàng Văn Thụ, phường Tân Sơn Nhất, Thành phố Hồ Chí Minh, do Công ty TNHH Đầu tư và Xúc tiến Thương mại Nguyên Phúc chủ trì/phối…",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Đầu tư và Xúc tiến Thương mại Nguyên Phúc"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c3.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/0ca51615-4f05-4fc2-9eba-8f524d5b6452#event",
+   "name": "Hội Hoa Xuân Thành phố",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/0ca51615-4f05-4fc2-9eba-8f524d5b6452",
+   "startDate": "2027-01-30T01:00:00+00:00",
+   "endDate": "2027-02-10T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội Hoa Xuân Thành phố diễn ra từ 30/01–10/02/2027 tại TP.HCM, do Ban Tổ chức kỷ niệm các ngày Lễ lớn Thành phố chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Ban Tổ chức kỷ niệm các ngày Lễ lớn Thành phố"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c4.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e#event",
+   "name": "Hội chợ thương mại - Hội hoa xuân năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e",
+   "startDate": "2027-01-23T01:00:00+00:00",
+   "endDate": "2027-02-04T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ thương mại - Hội hoa xuân năm 2027 diễn ra từ 23/01/2027 – 04/02/2027 tại Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh, do Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c5.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/1ed4cdc0-94c4-4597-addb-2d3b62839e97#event",
+   "name": "Sơ kết chương trình Vibrant HCMC 2026 – Kết hợp Chương trình tết cùng TikTok",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/1ed4cdc0-94c4-4597-addb-2d3b62839e97",
+   "startDate": "2027-01-01T01:00:00+00:00",
+   "endDate": "2027-01-31T10:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Sơ kết chương trình Vibrant HCMC 2026 – Kết hợp Chương trình tết cùng TikTok diễn ra từ Dự kiến trong tháng 01/2027 tại TP.HCM, do Ban Tổ chức Vibrant HCMC 2026 kết hợp Sở ngành chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Ban Tổ chức Vibrant HCMC 2026 kết hợp Sở ngành"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c6.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/2c1ee623-6786-4753-b613-4b0e078a83d0#event",
+   "name": "Tuần lễ văn hóa ẩm thực mua sắm Vũng Tàu năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/2c1ee623-6786-4753-b613-4b0e078a83d0",
+   "startDate": "2027-04-24T01:00:00+00:00",
+   "endDate": "2027-05-03T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng trường Tam Thắng và các không gian mở thuộc công viên Thùy Vân, Bãi Sau (7.526 m²), phường Vũng Tàu, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Quảng trường Tam Thắng và các không gian mở thuộc công viên Thùy Vân, Bãi Sau (7.526 m²), phường Vũng Tàu, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Tuần lễ văn hóa ẩm thực mua sắm Vũng Tàu năm 2027 diễn ra từ 24/04/2027 – 03/05/2027 tại Quảng trường Tam Thắng và các không gian mở thuộc công viên Thùy Vân, Bãi Sau (7.526 m²), phường Vũng Tàu, Thành phố Hồ Chí Minh, do Công ty TNHH Nghệ Thuật Mặt Trời Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Nghệ Thuật Mặt Trời Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c7.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/39c247b7-e2ec-4b17-81d6-50c7ec0b24b4#event",
+   "name": "Đường sách Tết Đinh Mùi năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/39c247b7-e2ec-4b17-81d6-50c7ec0b24b4",
+   "startDate": "2027-02-04T01:00:00+00:00",
+   "endDate": "2027-02-10T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Đường sách Tết Đinh Mùi năm 2027 diễn ra từ 04–10/02/2027 tại TP.HCM, do Sở Văn hóa và Thể thao chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sở Văn hóa và Thể thao"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c8.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/3cf60443-a1e9-4bc8-8a69-874b65ef303f#event",
+   "name": "Chợ hoa Xuân mang đậm dấu ấn đặc trưng “Trên bến, dưới thuyền”",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/3cf60443-a1e9-4bc8-8a69-874b65ef303f",
+   "startDate": "2027-01-22T01:00:00+00:00",
+   "endDate": "2027-02-05T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Chợ hoa Xuân mang đậm dấu ấn đặc trưng “Trên bến, dưới thuyền” diễn ra từ 22/01–05/02/2027 tại TP.HCM, do Sở Văn hóa và Thể thao; Sở Du lịch; UBND phường Phú Định; các đơn vị liên quan chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sở Văn hóa và Thể thao; Sở Du lịch; UBND phường Phú Định; các đơn vị liên quan"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "c9.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/3e9817ff-ef02-4bb9-bde4-627b511ddfb3#event",
+   "name": "Đón giao thừa Tết Đinh Mùi năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/3e9817ff-ef02-4bb9-bde4-627b511ddfb3",
+   "startDate": "2027-02-05T11:00:00+00:00",
+   "endDate": "2027-02-07T16:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "TP.HCM",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "TP.HCM",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Đón giao thừa Tết Đinh Mùi năm 2027 diễn ra từ 05–07/02/2027 tại TP.HCM, do Đơn vị thực hiện chờ xác nhận chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Đơn vị thực hiện chờ xác nhận"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "city-en.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/en/events/0f9c1049-ae86-468b-b088-95894b63ae5e#event",
+   "name": "Hội chợ thương mại - Hội hoa xuân năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/en/events/0f9c1049-ae86-468b-b088-95894b63ae5e",
+   "startDate": "2027-01-23T01:00:00+00:00",
+   "endDate": "2027-02-04T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ thương mại - Hội hoa xuân năm 2027 diễn ra từ 23/01/2027 – 04/02/2027 tại Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh, do Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "city-one.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "@id": "https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e#event",
+   "name": "Hội chợ thương mại - Hội hoa xuân năm 2027",
+   "url": "https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e",
+   "startDate": "2027-01-23T01:00:00+00:00",
+   "endDate": "2027-02-04T15:00:00+00:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh",
+     "addressCountry": "VN"
+    }
+   },
+   "description": "Hội chợ thương mại - Hội hoa xuân năm 2027 diễn ra từ 23/01/2027 – 04/02/2027 tại Quảng trường Khánh Hội và khu vực lân cận, đường số 48, phường Vĩnh Hội, Thành phố Hồ Chí Minh, do Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt chủ trì/phối hợp tổ chức.",
+   "organizer": {
+    "@type": "Organization",
+    "name": "Công ty TNHH Đầu tư Xúc tiến Thương mại Hưng Việt"
+   },
+   "isAccessibleForFree": true
+  }
+ ],
+ [
+  "l1.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Anh Tú & LyLy tại Lululola Đà Lạt 02/02/2027",
+   "url": "https://sukien.lmx.vn/su-kien/anh-tu-lyly-tai-lululola-da-lat-02-02-2027-dc77915074156cd3",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-02T17:00:00+07:00",
+   "endDate": "2027-01-02T17:00:00+07:00",
+   "description": "I. Thông tin chi tiết về show Anh Tú – LyLy tại Lululola Đà Lạt | 02.01.2027 Tên chương trình: Đêm nhạc Anh Tú – LyLy Ngày biểu diễn: 02/01/2027 + Khung giờ diễn: 17h00 - 19h00 Địa điểm: Lululola Coffee+, Số 32/2 đường 3/4, Phường Xuân H...",
+   "location": {
+    "@type": "Place",
+    "name": "Lululola Coffee+,  Số 32/2 đường 3/4,                                     Lâm Đồng",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Lululola Coffee+,  Số 32/2 đường 3/4,                                     Lâm Đồng",
+     "addressLocality": "Lâm Đồng",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 11.932621,
+     "longitude": 108.445713
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ticketgo.vn/event/ve-anh-tu-lyly-lululola-da-lat-02-01-2027",
+    "validFrom": "2026-12-03T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "TicketGo",
+    "url": "https://ticketgo.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Anh Tú & LyLy tại Lululola Đà Lạt 02/02/2027"
+   }
+  }
+ ],
+ [
+  "l10.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội Đình Thọ Vực",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-dinh-tho-vuc-7f836049bd64cb13",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-02-12T00:00:00+07:00",
+   "endDate": "2027-02-13T23:59:00+07:00",
+   "description": "Lễ hội Đình Thọ Vực tại Tuyên Quang diễn ra trong 2 ngày với phần lễ trang nghiêm và phần hội sôi động cùng nhiều trò chơi dân gian truyền thống.",
+   "location": {
+    "@type": "Place",
+    "name": "Đình Thọ Vực",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Xã Hồng Sơn, tỉnh Tuyên Quang",
+     "addressLocality": "Tuyên Quang",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.561287,
+     "longitude": 105.281889
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://cmap.vn/sinh-hoat-cong-dong/le-hoi-dinh-tho-vuc-6P3G6F",
+    "validFrom": "2027-01-02T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "CMAP Văn hóa VN",
+    "url": "https://cmap.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Đình Thọ Vực"
+   }
+  }
+ ],
+ [
+  "l11.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội năm mới của dân tộc Giáy - Lễ hội múa trống",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-nam-moi-cua-dan-toc-giay-le-hoi-mua-trong-ad385918e45b371c",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-02-06T00:00:00+07:00",
+   "endDate": "2027-02-28T23:59:00+07:00",
+   "description": "Lễ hội Mừng năm mới (Lễ hội múa trống) là sinh hoạt văn hóa truyền thống của người Giáy tại xã Tát Ngà, tỉnh Hà Giang, được tổ chức từ mùng Một Tết đến hết tháng Giêng để cầu tổ tiên phù hộ và vui chơi sau một năm lao động.",
+   "location": {
+    "@type": "Place",
+    "name": "Miếu Bà và Miếu Ông",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Xã Tát Ngà, tỉnh Hà Giang, Tuyên Quang",
+     "addressLocality": "Tuyên Quang",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 23.084248,
+     "longitude": 105.371668
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://cmap.vn/sinh-hoat-cong-dong/le-hoi-nam-moi-cua-dan-toc-giay-le-hoi-mua-trong-ho9hAw",
+    "validFrom": "2027-01-02T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "CMAP Văn hóa VN",
+    "url": "https://cmap.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Miếu Bà và Miếu Ông"
+   }
+  }
+ ],
+ [
+  "l12.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội Văn hóa sông nước Cần Thơ lần thứ II năm 2026",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-van-hoa-song-nuoc-can-tho-lan-thu-ii-nam-2026-db31f94b820c7af3",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-30T19:00:00+07:00",
+   "endDate": "2027-01-04T23:59:59+07:00",
+   "description": "Lễ hội diễn ra tại bến Ninh Kiều với các hoạt động văn hóa, nghệ thuật, trưng bày nông ngư cụ và trình diễn trên sông. Sự kiện mở cửa tự do cho người dân và du khách tham quan đến hết ngày 4/1/2027.",
+   "location": {
+    "@type": "Place",
+    "name": "Bến Ninh Kiều",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Bến Ninh Kiều, TP. Cần Thơ",
+     "addressLocality": "Cần Thơ",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.032077,
+     "longitude": 105.788129
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/man-nhan-dem-khai-mac-le-hoi-van-hoa-song-nuoc-can-tho-100261230224812789.htm",
+    "validFrom": "2026-11-30T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Lễ hội Văn hóa sông nước Cần Thơ lần thứ II năm 2026"
+   }
+  }
+ ],
+ [
+  "l13.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Ngôi làng Giáng sinh dưới lòng đất ga Metro Nhà hát Thành phố",
+   "url": "https://sukien.lmx.vn/su-kien/ngoi-lang-giang-sinh-duoi-long-dat-ga-metro-nha-hat-thanh-pho-65b990273663eab4",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-11T10:00:00+07:00",
+   "endDate": "2027-01-03T21:00:00+07:00",
+   "description": "Không gian check-in Giáng sinh mang phong cách châu Âu mở cửa tự do tại ga Metro Nhà hát Thành phố. Địa điểm mở cửa đón khách từ 10h đến 21h hàng ngày.",
+   "location": {
+    "@type": "Place",
+    "name": "Ga Metro Nhà hát Thành phố",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Ga Metro Nhà hát Thành phố, TP.HCM",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.7766,
+     "longitude": 106.7031
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://dantri.com.vn/giai-tri/kham-pha-ngoi-lang-giang-sinh-duoi-long-dat-o-tphcm-20261213124456188.htm",
+    "validFrom": "2026-11-11T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Dân Trí",
+    "url": "https://dantri.com.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Ngôi làng Giáng sinh dưới lòng đất ga Metro Nhà hát Thành phố"
+   }
+  }
+ ],
+ [
+  "l14.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Phố trà - cà phê - rượu vang và Phiên chợ rau - hoa Festival Hoa Đà Lạt 2026",
+   "url": "https://sukien.lmx.vn/su-kien/pho-tra-ca-phe-ruou-vang-va-phien-cho-rau-hoa-festival-hoa-da-lat-2026-71b617d8df351ec4",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-24T00:00:00+07:00",
+   "endDate": "2027-01-03T23:59:59+07:00",
+   "description": "Sự kiện trưng bày nông sản, sản phẩm OCOP, trà, cà phê, rượu vang và hoa diễn ra tại Đà Lạt từ ngày 24.12.2026 đến 3.1.2027. Du khách có thể tham quan, mua sắm và thưởng thức đặc sản miễn phí.",
+   "location": {
+    "@type": "Place",
+    "name": "Đường Hồ Tùng Mậu và Quảng trường Lâm Viên",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Phường Xuân Hương, TP. Đà Lạt, Lâm Đồng",
+     "addressLocality": "Lâm Đồng",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 11.932695,
+     "longitude": 108.438935
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://thanhnien.vn/co-gi-tai-pho-dac-san-giua-mua-festival-hoa-da-lat-185261225060849914.htm",
+    "validFrom": "2026-11-24T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Thanh Niên",
+    "url": "https://thanhnien.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Phố trà - cà phê - rượu vang và Phiên chợ rau - hoa Festival Hoa Đà Lạt 2026"
+   }
+  }
+ ],
+ [
+  "l15.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Psyper Lab: Xã hội diễn cảnh",
+   "url": "https://sukien.lmx.vn/su-kien/psyper-lab-xa-hoi-dien-canh-f34b9d16044b73dc",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-11-21T10:00:00+07:00",
+   "endDate": "2027-01-23T23:59:00+07:00",
+   "description": "10:00 – 19:00, thứ Ba – thứ Bảy, 21/11/2026 – 23/01/2027 Galerie Quynh 118 Nguyễn Văn Thủ, Phường Tân Định, TP. HCM Thông tin từ ban tổ chức: Galerie Quynh hân hạnh giới thiệu Psyper Lab: Xã hội diễn cảnh , triển lãm cá nhân của nghệ sĩ...",
+   "location": {
+    "@type": "Place",
+    "name": "Galerie Quynh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "118 Nguyễn Văn Thủ, Đa Kao, Quận 1, TP.HCM",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.7897,
+     "longitude": 106.6976
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://hanoigrapevine.com/vi/2026/11/psyper-lab-xa-hoi-dien-canh/",
+    "validFrom": "2026-10-22T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Hanoi Grapevine",
+    "url": "https://hanoigrapevine.com/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Galerie Quynh"
+   }
+  }
+ ],
+ [
+  "l16.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Thắp sáng đèn LED trang trí Giáng sinh tại Nhà thờ Đức Bà Sài Gòn",
+   "url": "https://sukien.lmx.vn/su-kien/thap-sang-den-led-trang-tri-giang-sinh-tai-nha-tho-duc-ba-sai-gon-284b74f525657165",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-09T18:30:00+07:00",
+   "endDate": "2027-01-02T23:45:00+07:00",
+   "description": "Nhà thờ Đức Bà Sài Gòn mở hệ thống đèn trang trí Giáng sinh với hàng triệu mét đèn LED từ 18h30 hàng ngày cho đến ngày 2-1-2027. Sự kiện là điểm check-in miễn phí thu hút người dân và du khách trong mùa lễ hội.",
+   "location": {
+    "@type": "Place",
+    "name": "Nhà thờ Đức Bà Sài Gòn",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Công trường Lam Sơn, Bến Nghé, Quận 1, TP.HCM",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.777016,
+     "longitude": 106.703248
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/nha-tho-duc-ba-sai-gon-thap-sang-1-trieu-met-den-led-mo-den-xuyen-giang-sinh-100261208133240628.htm",
+    "validFrom": "2026-11-09T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Thắp sáng đèn LED trang trí Giáng sinh tại Nhà thờ Đức Bà Sài Gòn"
+   }
+  }
+ ],
+ [
+  "l17.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Triển lãm Gustav Klimt by GPBank tại Hà Nội",
+   "url": "https://sukien.lmx.vn/su-kien/trien-lam-gustav-klimt-by-gpbank-tai-ha-noi-44458d83f602dcc8",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-12T00:00:00+07:00",
+   "endDate": "2027-02-14T23:59:59+07:00",
+   "description": "Triển lãm nghệ thuật giới thiệu các tác phẩm của danh họa Gustav Klimt qua 9 không gian tại Trung tâm Thông tin Triển lãm Hà Nội. Vé tham quan hoàn toàn miễn phí và mở đăng ký trên website chính thức.",
+   "location": {
+    "@type": "Place",
+    "name": "Trung tâm Thông tin Triển lãm Hà Nội",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "số 45 Tràng Tiền, Hà Nội",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.025108,
+     "longitude": 105.85414
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/thuong-lam-mien-phi-kiet-tac-cua-danh-hoa-gustav-klimt-tai-ha-noi-100261211180054378.htm",
+    "validFrom": "2026-11-12T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Triển lãm Gustav Klimt by GPBank tại Hà Nội"
+   }
+  }
+ ],
+ [
+  "l18.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Triển lãm nghệ thuật đa giác quan Gustav Klimt",
+   "url": "https://sukien.lmx.vn/su-kien/trien-lam-nghe-thuat-da-giac-quan-gustav-klimt-a0876585f1dbdefb",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-12T00:00:00+07:00",
+   "endDate": "2027-02-14T23:59:59+07:00",
+   "description": "Triển lãm nghệ thuật đa giác quan tái hiện cuộc đời và sự nghiệp của danh họa Gustav Klimt với 54 tác phẩm và không gian tương tác.",
+   "location": {
+    "@type": "Place",
+    "name": "45 Tràng Tiền",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "45 Tràng Tiền, Hà Nội",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.025108,
+     "longitude": 105.85414
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://cmap.vn/sinh-hoat-cong-dong/trien-lam-gustav-klimt-TNZRfY#split-1",
+    "validFrom": "2026-11-12T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "CMAP Văn hóa VN",
+    "url": "https://cmap.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "45 Tràng Tiền"
+   }
+  }
+ ],
+ [
+  "l19.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Triển lãm nghệ thuật \"Một\"",
+   "url": "https://sukien.lmx.vn/su-kien/trien-lam-nghe-thuat-mot-803191f62df4be75",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-09T17:00:00+07:00",
+   "endDate": "2027-01-13T17:00:00+07:00",
+   "description": "Triển lãm trưng bày các tác phẩm hội họa của nhóm 5 họa sĩ thế hệ 8x tốt nghiệp Đại học Mỹ thuật Việt Nam. Sự kiện diễn ra tại Viet Art Space, Hà Nội.",
+   "location": {
+    "@type": "Place",
+    "name": "Viet Art Space",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "42 Yết Kiêu, Hà Nội",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 20.976007,
+     "longitude": 105.779498
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.facebook.com/hanoigrapevine/posts/pfbid02cRp16TriohqScZAyAoNrTP9jDxehoqGos4GEdq4vWw3CHZicHHrEama5uC7i2eBZl",
+    "validFrom": "2026-12-10T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Hanoi Grapevine",
+    "url": "https://www.facebook.com/hanoigrapevine"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Viet Art Space"
+   }
+  }
+ ],
+ [
+  "l2.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Bắn pháo hoa và chuỗi sự kiện chào năm mới 2027 tại Hà Nội",
+   "url": "https://sukien.lmx.vn/su-kien/ban-phao-hoa-va-chuoi-su-kien-chao-nam-moi-2027-tai-ha-noi-22e00ffb3132e42a",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-31T18:00:00+07:00",
+   "endDate": "2027-01-03T23:59:59+07:00",
+   "description": "Hà Nội tổ chức bắn pháo hoa tại 5 điểm cùng 5 chương trình nghệ thuật và đếm ngược chào năm mới 2027 vào tối 31-12-2026. Sự kiện mở cửa tự do phục vụ nhân dân và du khách.",
+   "location": {
+    "@type": "Place",
+    "name": "Hồ Hoàn Kiếm, Trường đua F1 Mỹ Đình và các điểm công cộng",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Hồ Hoàn Kiếm, Sân vận động Mỹ Đình, Hồ Tây, Hà Đông và Sóc Sơn, Hà Nội",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.0204,
+     "longitude": 105.7638
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/lich-ban-phao-hoa-5-diem-chao-nam-moi-2027-o-ha-noi-100261227174638712.htm",
+    "validFrom": "2026-12-01T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Bắn pháo hoa và chuỗi sự kiện chào năm mới 2027 tại Hà Nội"
+   }
+  }
+ ],
+ [
+  "l20.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Triển lãm Thơ - Họa Sự tích Ngũ Hành Sơn",
+   "url": "https://sukien.lmx.vn/su-kien/trien-lam-tho-hoa-su-tich-ngu-hanh-son-a187dd9e5397a028",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-30T00:00:00+07:00",
+   "endDate": "2027-01-15T23:59:59+07:00",
+   "description": "Triển lãm giới thiệu 40 tác phẩm hội họa kết hợp 20 đoạn thơ về huyền thoại Ngũ Hành Sơn. Sự kiện mở cửa đón khách tham quan tại Bảo tàng Mỹ thuật Đà Nẵng đến hết ngày 15/1/2027.",
+   "location": {
+    "@type": "Place",
+    "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Bảo tàng Mỹ thuật Đà Nẵng, thành phố Đà Nẵng",
+     "addressLocality": "Đà Nẵng",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 16.071105,
+     "longitude": 108.217748
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://vov.vn/van-hoa/da-nang-trien-lam-tho-hoa-su-tich-ngu-hanh-son-post1802294.vov",
+    "validFrom": "2026-11-30T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "VOV Văn hóa",
+    "url": "https://vov.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Triển lãm Thơ - Họa Sự tích Ngũ Hành Sơn"
+   }
+  }
+ ],
+ [
+  "l21.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Trưng bày chuyên đề Những dáng hình lịch sử - Dấu ấn quân trang Việt Nam qua các thời kỳ",
+   "url": "https://sukien.lmx.vn/su-kien/trung-bay-chuyen-de-nhung-dang-hinh-lich-su-dau-an-quan-trang-viet-4d3f52a4da165107",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-22T09:00:00+07:00",
+   "endDate": "2027-01-10T18:00:00+07:00",
+   "description": "Trưng bày giới thiệu các hiện vật trang phục quân sự, quân trang và kỷ vật gắn với đời sống người chiến sĩ qua các thời kỳ lịch sử. Sự kiện mở cửa đón khách tham quan tự do đến hết ngày 10-1-2027.",
+   "location": {
+    "@type": "Place",
+    "name": "Bảo tàng Biệt động Sài Gòn - Gia Định (Garage Citroën Dương Văn Đức D’Indochine)",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "499/20 đường Cách Mạng Tháng Tám, phường Hòa Hưng, TP.HCM",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.782152,
+     "longitude": 106.672612
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/da-co-noi-gio-tap-the-cac-anh-hung-liet-si-biet-dong-sai-gon-gia-dinh-100261222145047592.htm",
+    "validFrom": "2026-11-22T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Trưng bày chuyên đề Những dáng hình lịch sử - Dấu ấn quân trang Việt Nam qua…"
+   }
+  }
+ ],
+ [
+  "l22.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "UBI Talk - Thảo luận về Thu nhập cơ bản toàn cầu",
+   "url": "https://sukien.lmx.vn/su-kien/ubi-talk-thao-luan-ve-thu-nhap-co-ban-toan-cau-0986768a5cf51c39",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-25T13:00:00+07:00",
+   "endDate": "2027-01-25T13:00:00+07:00",
+   "description": "Buổi gặp gỡ trao đổi mở về khái niệm Thu nhập cơ bản toàn cầu (UBI) và tác động của nó đối với kinh tế và xã hội. Sự kiện dành cho tất cả mọi người quan tâm đến việc thảo luận và chia sẻ quan điểm.",
+   "location": {
+    "@type": "Place",
+    "name": "Trúc Bạch Lake",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Hanoi, Vietnam",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.045555555556,
+     "longitude": 105.83805555556
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.facebook.com/events/1669897550806111/",
+    "validFrom": "2026-12-26T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "FB Events HN",
+    "url": "https://www.facebook.com/events/1669897550806111/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Trúc Bạch Lake"
+   }
+  }
+ ],
+ [
+  "l23.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Workshop Nói dài hơn, diễn đạt tốt hơn cùng Marugoto Trung cấp",
+   "url": "https://sukien.lmx.vn/su-kien/workshop-noi-dai-hon-dien-dat-tot-hon-cung-marugoto-trung-cap-1615ddc8d86115af",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-16T09:00:00+07:00",
+   "endDate": "2027-01-16T12:00:00+07:00",
+   "description": "Workshop trực tiếp dành cho giáo viên tiếng Nhật nhằm hướng dẫn cách tổ chức hiệu quả hoạt động nói độc thoại dựa trên giáo trình Marugoto Trung cấp.",
+   "location": {
+    "@type": "Place",
+    "name": "Adonis Hotel",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Số 55 Quang Trung, Cửa Nam, Hà Nội",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.0223,
+     "longitude": 105.8492
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.facebook.com/japanfoundation.vietnam/posts/pfbid0Dcd1dh7JSAA5CSCxU34L8X8ZKRW57bTfyAPzaP8z5HisvGK3DfT81VXgUzGbMBNal",
+    "validFrom": "2026-12-17T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Japan Foundation",
+    "url": "https://www.facebook.com/japanfoundation.vietnam"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Trung tâm Giao lưu Văn hóa Nhật Bản tại Việt Nam"
+   }
+  }
+ ],
+ [
+  "l24.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "You're Not Behind: Your First Practical Win with AI",
+   "url": "https://sukien.lmx.vn/su-kien/you-re-not-behind-your-first-practical-win-with-ai-518270292d0de060",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-20T00:00:00+07:00",
+   "endDate": "2027-01-20T00:00:00+07:00",
+   "description": "Buổi hội thảo trực tuyến kéo dài 1 giờ với chuyên gia Jonathan Malkin về cách các doanh nghiệp nhỏ ứng dụng AI trong công việc hàng tuần.",
+   "location": {
+    "@type": "Place",
+    "name": "Trực tuyến",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trực tuyến",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.eventbrite.com/e/youre-not-behind-your-first-practical-win-with-ai-tickets-2006201758465",
+    "validFrom": "2026-12-21T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Eventbrite HN",
+    "url": "https://www.eventbrite.com/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Trực tuyến"
+   }
+  }
+ ],
+ [
+  "l3.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Chuỗi sự kiện Khơi sóng bình minh - Coastal Countdown 2027",
+   "url": "https://sukien.lmx.vn/su-kien/chuoi-su-kien-khoi-song-binh-minh-coastal-countdown-2027-fab043cf9a36fd1d",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-31T20:00:00+07:00",
+   "endDate": "2027-01-03T08:00:00+07:00",
+   "description": "Chuỗi sự kiện chào đón năm mới với đêm nhạc countdown, bắn pháo hoa, lễ hội ẩm thực và giải chạy bộ Coastal Sunrise Run. Chương trình mở cửa tự do cho công chúng tại khu vực quảng trường Tháp Tam Thắng.",
+   "location": {
+    "@type": "Place",
+    "name": "Quảng trường Tháp Tam Thắng",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Phường Vũng Tàu, TP. Vũng Tàu (Lưu ý: Bài báo ghi nhầm Vũng Tàu thuộc TP.HCM)",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.77955,
+     "longitude": 106.69964
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://tuoitre.vn/khoi-song-binh-minh-countdown-huong-bien-dau-tien-cua-tphcm-100261230065933209.htm",
+    "validFrom": "2026-12-01T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Tuổi Trẻ",
+    "url": "https://tuoitre.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Chuỗi sự kiện Khơi sóng bình minh - Coastal Countdown 2027"
+   }
+  }
+ ],
+ [
+  "l4.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Cơ hội nghề nghiệp tại bang Schleswig-Holstein, Đức",
+   "url": "https://sukien.lmx.vn/su-kien/co-hoi-nghe-nghiep-tai-bang-schleswig-holstein-duc-3a07c35a905c7223",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-21T19:00:00+07:00",
+   "endDate": "2027-01-21T20:30:00+07:00",
+   "description": "Sự kiện trực tuyến giúp tìm hiểu chương trình đào tạo nghề và việc làm tại bang Schleswig-Holstein, Đức. Người tham gia được giao lưu trực tiếp với đại diện doanh nghiệp và Welcome Center.",
+   "location": {
+    "@type": "Place",
+    "name": "Microsoft Teams",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Trực tuyến",
+     "addressLocality": "Hà Nội",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.0305,
+     "longitude": 105.8383
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.facebook.com/Goethe.Institut.Hanoi/posts/pfbid02CK9hzNNZawrWJyd43LtWfFb23gGztbR5GQ7Nad6SNZRg8qt3H8tqVsvj7WHPGj6Al",
+    "validFrom": "2026-12-22T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Goethe Hà Nội",
+    "url": "https://www.facebook.com/Goethe.Institut.Hanoi"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Viện Goethe Hà Nội"
+   }
+  }
+ ],
+ [
+  "l5.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Da Nang: Night Tour & Pub Crawl with Rooftop, Beach Bars & Clubs",
+   "url": "https://sukien.lmx.vn/su-kien/da-nang-night-tour-pub-crawl-with-rooftop-beach-bars-clubs-e1a961fc0da709b2",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-01T00:00:00+07:00",
+   "endDate": "2027-01-02T00:00:00+07:00",
+   "description": "Da Nang: Night Tour & Pub Crawl with Rooftop, Beach Bars & Clubs",
+   "location": {
+    "@type": "Place",
+    "name": "Parosand Danang Hotel",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "216 Võ Nguyên Giáp, Da Nang, Đà Nẵng",
+     "addressLocality": "Đà Nẵng",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 16.0675892,
+     "longitude": 108.2448489
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://www.eventbrite.com/e/da-nang-night-tour-pub-crawl-with-rooftop-beach-bars-clubs-tickets-2006471622636",
+    "validFrom": "2026-12-02T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Eventbrite Đà Nẵng",
+    "url": "https://www.eventbrite.com/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Parosand Danang Hotel"
+   }
+  }
+ ],
+ [
+  "l6.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Hội chợ OCOP và trình diễn 3D mapping Quảng Ninh chào năm mới 2027",
+   "url": "https://sukien.lmx.vn/su-kien/hoi-cho-ocop-va-trinh-dien-3d-mapping-quang-ninh-chao-nam-moi-2027-a4a29a6e3b50e3cd",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-30T00:00:00+07:00",
+   "endDate": "2027-01-04T23:59:59+07:00",
+   "description": "Sự kiện diễn ra tại Quảng Ninh bao gồm trình diễn ánh sáng 3D mapping và Hội chợ OCOP với 200 gian hàng đặc sản. Hoạt động mở cửa phục vụ người dân và du khách đến hết ngày 4/1/2027.",
+   "location": {
+    "@type": "Place",
+    "name": "Cung Quy hoạch, Hội chợ và Triển lãm tỉnh Quảng Ninh",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Cung Quy hoạch, Hội chợ và Triển lãm tỉnh Quảng Ninh, thành phố Quảng Ninh",
+     "addressLocality": "Quảng Ninh",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 20.946339,
+     "longitude": 107.101611
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://vov.vn/van-hoa/quang-ninh-ruc-ro-anh-sang-3d-mapping-ron-rang-hoi-cho-ocop-don-nam-moi-2027-post1802328.vov",
+    "validFrom": "2026-11-30T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "VOV Văn hóa",
+    "url": "https://vov.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Hội chợ OCOP và trình diễn 3D mapping Quảng Ninh chào năm mới 2027"
+   }
+  }
+ ],
+ [
+  "l7.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Hội Hoa Sở xã Lục Hồn 2026",
+   "url": "https://sukien.lmx.vn/su-kien/hoi-hoa-so-xa-luc-hon-2026-78b461153d803dca",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-19T08:30:00+07:00",
+   "endDate": "2027-01-31T23:59:59+07:00",
+   "description": "Hội Hoa Sở xã Lục Hồn năm 2026 diễn ra vào ngày 19/12/2026 tại rừng sở Đồng Long, xã Lục Hồn, mang đến nhiều hoạt động văn hóa, nghệ thuật, thể thao và trải nghiệm ẩm thực đặc sắc. Sự kiện còn kết hợp với hội thi thể thao các dân tộc thiểu số và các gian hàng",
+   "location": {
+    "@type": "Place",
+    "name": "Khu vực rừng sở Đồng Long, thôn Đồng Tâm",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Xã Lục Hồn, tỉnh Quảng Ninh",
+     "addressLocality": "Quảng Ninh",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 21.549381,
+     "longitude": 107.428273
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://halongtourism.com.vn/hoi-hoa-so-xa-luc-hon-2026-sap-khai-hoi/",
+    "validFrom": "2026-11-19T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Du lịch Hạ Long",
+    "url": "https://halongtourism.com.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Khu vực rừng sở Đồng Long, thôn Đồng Tâm"
+   }
+  }
+ ],
+ [
+  "l8.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội Chào năm mới Đà Nẵng 2027",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-chao-nam-moi-da-nang-2027-cf3c94fe21c16205",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-25T00:00:00+07:00",
+   "endDate": "2027-01-07T23:59:59+07:00",
+   "description": "Lễ hội Chào năm mới 2027 tại Đà Nẵng diễn ra từ 30/12/2026 đến 03/01/2027 với nhiều hoạt động văn hóa, nghệ thuật, ẩm thực, thể thao và 2 điểm bắn pháo hoa lúc 0h ngày 01/01/2027.",
+   "location": {
+    "@type": "Place",
+    "name": "Phố đi bộ Bạch Đằng và các khu vực ven sông Hàn",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Phố đi bộ Bạch Đằng, quận Hải Châu, Đà Nẵng",
+     "addressLocality": "Đà Nẵng",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 16.055193,
+     "longitude": 108.223694
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://vov.vn/xa-hoi/da-nang-to-chuc-2-diem-ban-phao-hoa-va-le-hoi-chao-nam-moi-2027-post1801774.vov",
+    "validFrom": "2026-11-25T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "VOV Văn hóa",
+    "url": "https://vov.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Lễ hội Chào năm mới Đà Nẵng 2027"
+   }
+  }
+ ],
+ [
+  "l9.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội Đại Kỳ Phước Đình Yên Giang 2027",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-dai-ky-phuoc-dinh-yen-giang-2027-67a49274791ae7ec",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-01T00:00:00+07:00",
+   "endDate": "2027-01-03T23:59:59+07:00",
+   "description": "Lễ hội Đại Kỳ Phước đình Yên Giang diễn ra từ ngày 01 đến 03/01/2027 tại phường Quảng Yên, thành phố Quảng Ninh với nhiều nghi lễ truyền thống, hoạt động thể thao và trò chơi dân gian đặc sắc.",
+   "location": {
+    "@type": "Place",
+    "name": "Đình Yên Giang",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Khu phố An Hưng, phường Quảng Yên, Quảng Ninh",
+     "addressLocality": "Quảng Ninh",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 20.940104,
+     "longitude": 106.796516
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://halongtourism.com.vn/sap-dien-ra-le-hoi-dai-ky-phuoc-dinh-yen-giang-2027/",
+    "validFrom": "2026-12-02T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Du lịch Hạ Long",
+    "url": "https://halongtourism.com.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Đình Yên Giang"
+   }
+  }
+ ],
+ [
+  "lmx-one.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Ngôi làng Giáng sinh dưới lòng đất ga Metro Nhà hát Thành phố",
+   "url": "https://sukien.lmx.vn/su-kien/ngoi-lang-giang-sinh-duoi-long-dat-ga-metro-nha-hat-thanh-pho-65b990273663eab4",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2026-12-11T10:00:00+07:00",
+   "endDate": "2027-01-03T21:00:00+07:00",
+   "description": "Không gian check-in Giáng sinh mang phong cách châu Âu mở cửa tự do tại ga Metro Nhà hát Thành phố. Địa điểm mở cửa đón khách từ 10h đến 21h hàng ngày.",
+   "location": {
+    "@type": "Place",
+    "name": "Ga Metro Nhà hát Thành phố",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Ga Metro Nhà hát Thành phố, TP.HCM",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.7766,
+     "longitude": 106.7031
+    }
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://dantri.com.vn/giai-tri/kham-pha-ngoi-lang-giang-sinh-duoi-long-dat-o-tphcm-20261213124456188.htm",
+    "validFrom": "2026-11-11T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Dân Trí",
+    "url": "https://dantri.com.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Ngôi làng Giáng sinh dưới lòng đất ga Metro Nhà hát Thành phố"
+   }
+  }
+ ],
+ [
+  "lmx-two.html",
+  {
+   "@context": "https://schema.org",
+   "@type": "Event",
+   "name": "Lễ hội hoa Tết Vạn Phúc 2027",
+   "url": "https://sukien.lmx.vn/su-kien/le-hoi-hoa-tet-van-phuc-2027-5d29c8932ee2664a",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "startDate": "2027-01-09T06:00:00+07:00",
+   "endDate": "2027-01-24T20:30:00+07:00",
+   "description": "✳ TẾT NÀY ĐI ĐÂU? CHỐT KÈO NGAY TẠI LỄ HỘI HOA TẾT VẠN PHÚC 2027 SẮP MỞ CỬA!",
+   "location": {
+    "@type": "Place",
+    "name": "Vạn Phúc City",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Đường Nguyễn Thị Nhung, Phường Hiệp Bình, Thành phố Hồ Chí Minh",
+     "addressLocality": "TP.HCM",
+     "addressCountry": "VN"
+    },
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 10.8444,
+     "longitude": 106.712
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "50000",
+    "priceCurrency": "VND",
+    "availability": "https://schema.org/InStock",
+    "url": "https://ticketbox.vn/le-hoi-hoa-tet-van-phuc-2027-26988",
+    "validFrom": "2026-12-10T00:00:00+07:00"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Ticketbox",
+    "url": "https://ticketbox.vn/"
+   },
+   "performer": {
+    "@type": "PerformingGroup",
+    "name": "Lễ hội hoa Tết Vạn Phúc 2027"
+   }
+  }
+ ]
+]
