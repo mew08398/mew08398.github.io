@@ -1,18 +1,18 @@
 mkdir -p thu/ra && cd thu/ra || exit 1; set +e
 UA='Mew08398 event reader/1.0 (+https://mew08398.github.io/)'
-g(){ curl -sS -m 25 --compressed -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" 2>&1 | tee -a log.txt; sleep 2; }
-g city-robots.txt https://hello.hochiminhcity.gov.vn/robots.txt
-g city-list.html https://hello.hochiminhcity.gov.vn/vi/events
-g city-one.html https://hello.hochiminhcity.gov.vn/vi/events/0f9c1049-ae86-468b-b088-95894b63ae5e
-g lmx-robots.txt https://sukien.lmx.vn/robots.txt
-g lmx-list.html https://sukien.lmx.vn/tp-hcm
-g lmx-free.html https://sukien.lmx.vn/mien-phi
-g lmx-one.html https://sukien.lmx.vn/su-kien/ngoi-lang-giang-sinh-duoi-long-dat-ga-metro-nha-hat-thanh-pho-65b990273663eab4
-g lmx-two.html https://sukien.lmx.vn/su-kien/le-hoi-hoa-tet-van-phuc-2027-5d29c8932ee2664a
-g lmx-sitemap.xml https://sukien.lmx.vn/sitemap.xml
-g kworb.html https://kworb.net/spotify/country/vn_daily.html
-g trends.xml 'https://trends.google.com/trending/rss?geo=VN'
-cat > q.sparql <<'Q'
-SELECT ?f ?fLabel ?d ?vi WHERE { ?f wdt:P31/wdt:P279* wd:Q11424; p:P577 ?s. ?s ps:P577 ?d; pq:P291 wd:Q881. FILTER(?d >= "2026-12-20T00:00:00Z"^^xsd:dateTime && ?d < "2027-07-01T00:00:00Z"^^xsd:dateTime) OPTIONAL{?f rdfs:label ?vi FILTER(lang(?vi)="vi")} SERVICE wikibase:label { bd:serviceParam wikibase:language "vi,en". } } LIMIT 100
-Q
-curl -sS -m 50 -A "$UA" -G --data-urlencode query@q.sparql -d format=json -o wikidata.json -w "wikidata %{http_code} %{size_download}\n" https://query.wikidata.org/sparql | tee -a log.txt
+g(){ curl -sS -m 20 --compressed -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download}\n" "$2" 2>&1 | tee -a log2.txt; sleep 1; }
+g city-en.html https://hello.hochiminhcity.gov.vn/en/events/0f9c1049-ae86-468b-b088-95894b63ae5e
+n=0; for u in $(grep -o '/vi/events/[0-9a-f-]\{36\}' city-list.html | sort -u); do n=$((n+1)); g c$n.html https://hello.hochiminhcity.gov.vn$u; done
+n=0; for u in $(grep -o 'https://sukien.lmx.vn/su-kien/[a-z0-9-]*' lmx-free.html | sort -u); do n=$((n+1)); g l$n.html $u; done
+python3 - <<'P'
+import glob,re,json
+out=[]
+for f in sorted(glob.glob('c*.html')+glob.glob('l*.html')):
+  for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>',open(f).read(),re.S):
+    try: d=json.loads(b)
+    except Exception as e: out.append([f,str(e)]); continue
+    for x in d if isinstance(d,list) else [d]:
+      if x.get('@type')=='Event': x.pop('image',0); out.append([f,x])
+json.dump(out,open('ld.json','w'),ensure_ascii=False,indent=1)
+P
+rm -f c[0-9]*.html l[0-9]*.html
