@@ -25,7 +25,7 @@ const sach=s=>typeof s==='string'?s.replace(/&(?:#(\d+)|(\w+));/g,(m,n,k)=>n?Str
 const thuong=s=>s.toLowerCase().normalize('NFC');
 
 // ---- Quy tắc chọn
-const BO=/tuyển dụng|việc làm|nghề nghiệp|tuyển sinh|du học|học bổng|khóa học|khai giảng|webinar|trực tuyến|online|đầu tư|bất động sản|chứng khoán|forex|crypto|tiền số|cá cược|casino|18\+|đoàn phim|cinetour|cine ?tour|suất chiếu|họp báo|hội nghị|hội thảo|sơ kết|tổng kết|livestream|đã hủy|tạm hoãn|hoãn/i;
+const BO=/tuyển dụng|việc làm|nghề nghiệp|tuyển sinh|du học|học bổng|khóa học|khai giảng|webinar|workshop|talkshow|\btalk\b|tọa đàm|thảo luận|trực tuyến|online|đầu tư|bất động sản|chứng khoán|forex|crypto|tiền số|cá cược|casino|18\+|đoàn phim|cinetour|cine ?tour|suất chiếu|họp báo|hội nghị|hội thảo|sơ kết|tổng kết|livestream|đã hủy|tạm hoãn|hoãn/i;
 const LOAI=[['the-thao',/giải chạy|marathon|chạy bộ|bóng đá|giải đấu|fun ?run|đua thuyền|đua xe đạp/],['san-khau',/kịch|cải lương|hát bội|múa rối|xiếc/],['trien-lam',/triển lãm|trưng bày|hội sách|đường sách|exhibition|gallery|art space/],['am-nhac',/đêm nhạc|hòa nhạc|ca nhạc|âm nhạc|concert|acoustic|live ?show|live music/],
   ['mua-sam',/hội chợ|mua sắm|phiên chợ|chợ|\bsale\b/],['am-thuc',/ẩm thực|món ngon|bánh|cà phê|food/],['gia-dinh',/trẻ em|thiếu nhi|gia đình/],['le-hoi',/lễ hội|festival|ngày hội|hội xuân|hội hoa|hoa xuân|đường hoa|tết|giáng sinh|noel|đèn|trung thu|diễu hành|carnival|countdown/]];
 // Phường của TP.HCM cũ, quanh trung tâm. Nơi không thuộc danh sách này và không có trong noi.json thì bỏ, vì máy không tự biết là gần hay xa

@@ -20,6 +20,45 @@ Từ 31/12/2026 kho này thay cho meo08398/meo08398.github.io. Kho cũ chỉ cò
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
+## Web tự cập nhật (`tu-dong/`)
+
+Chủ trang yêu cầu (2/1/2027): “Hãy giúp trang web tối ưu tự động hoá mà không phụ thuộc nhiều vào Claude để tiết kiệm tài nguyên tín dụng”. Mọi phần dưới đây chạy trên GitHub, miễn phí, không AI, không tài khoản, không khóa.
+
+**Xem web có tự chạy tốt không:** mở [tu-dong/TINH-TRANG.md](https://github.com/mew08398/mew08398.github.io/blob/main/tu-dong/TINH-TRANG.md). Tệp này ghi giờ chạy gần nhất, nguồn nào trục trặc, link nào hỏng và phần nào cần người xem lại.
+
+| Phần | Mấy lần | Lấy từ đâu |
+|---|---|---|
+| Sự kiện miễn phí | 5:52 và 17:52 mỗi ngày | Cổng thông tin TP.HCM, Sự kiện 360 |
+| 10 bài hát nghe nhiều | 5:52 và 17:52 | Kworb, số của Spotify Việt Nam |
+| Tin phim | 5:52 và 17:52 | VnExpress, Tuổi Trẻ |
+| Xóa sự kiện đã qua khỏi `su-kien.json` | 5:52 | |
+| Dò link hỏng, mỗi lượt 30 link | 5:52 và 17:52 | |
+| Tin báo trên 6 trang | 8:17 và 20:17 | Xem `tu-dong/README.md` |
+| Thời tiết | Mỗi lần mở trang | Xem phần Thời tiết |
+
+GitHub bận thì có thể trễ vài chục phút. Chạy ngay: mở [trang Actions](https://github.com/mew08398/mew08398.github.io/actions/workflows/tu-lay.yml), bấm **Run workflow**.
+
+**Tắt từng phần:** mở `tu-dong/tu-lay.json` trên GitHub, bấm bút chì, đổi `true` thành `false` rồi bấm **Commit changes**. `su_kien` là sự kiện, `bai_hat` là bảng bài hát, `tin_phim` là tin phim, `don_muc_cu` là dọn mục đã qua, `kiem_link` là dò link. Tắt `su_kien` hay `tin_phim` thì các mục đó biến khỏi trang sau vài phút.
+
+**Bỏ một sự kiện tự lấy:** thêm link nguồn hoặc vài chữ trong tên vào `bo`, như `"bo": ["hội chợ tiêu dùng"]`.
+
+**Máy chọn thế nào.** Không ai xem trước khi đăng, nên quy tắc chặt, thà thiếu còn hơn sai:
+
+- Phải có đủ tên, ngày, nơi tổ chức cụ thể và link `https` đúng tên miền của nguồn. Nguồn phải ghi rõ là miễn phí
+- Sự kiện 360 lấy từ nhiều trang vé, nên chỉ nhận sự kiện gần trung tâm theo quy tắc ngôi sao. Cổng thông tin Thành phố thì nhận cả các phường quanh trung tâm
+- Bỏ: tuyển dụng, hội thảo, khóa học, buổi đoàn phim gặp khán giả, nơi ghi chung chung như “TP.HCM”, Vũng Tàu, Bình Dương, Cần Giờ, Côn Đảo, sự kiện kéo dài quá 120 ngày
+- Trùng với mục làm tay hoặc lễ hội hằng năm thì mục làm tay được giữ. Máy ghi vào `su-kien/tu-dong.json` và `xu-huong/tu-dong.json`, không sửa nội dung mục làm tay. Hai tệp này đừng sửa tay vì lượt sau sẽ ghi lại
+- Trên trang, mục tự lấy có nhãn “Web tự lấy”. Trang tiếng Anh ẩn các mục này vì nguồn chưa có bản dịch
+- Nguồn hỏng hoặc trả về ít hơn hẳn mọi khi thì giữ mục cũ cho tới khi hết hạn
+
+**Trang Xu hướng khi lâu chưa ai sửa:** bảng bài hát vẫn tự mới. Các phần làm tay tự ẩn khi quá hạn, số ngày nằm ở `HAN` trong `xu-huong/nguon/build.js`: chủ đề và trend 21 ngày, số liệu nền tảng, phim rạp và MV YouTube 10 ngày, nghệ sĩ và fan 30 ngày, bảng tháng 135 ngày. Cập nhật xong và chạy lệnh build thì hiện lại.
+
+**Vẫn cần người hoặc Claude:** sự kiện có bán vé, lịch nghệ sĩ, buổi ra mắt phim, doanh thu phim, chủ đề, trend, quán ăn và mọi bản tiếng Anh.
+
+**Nguồn đã xem và không dùng (2/1/2027), đừng thêm vào máy:** Discover Saigon (điều khoản cấm công cụ tự động), CityGuide (cấm sao chép tự động hàng loạt khi chưa xin phép), MoMo (cấm sao chép, đăng lại), Google Xu hướng (phần lớn là vụ án, bóng đá, chuyện đời tư), Wikidata (chỉ có 2 phim có ngày chiếu ở Việt Nam).
+
+Sửa quy tắc trong `tu-dong/tu-lay.cjs` xong thì chạy `node tu-dong/test-tu-lay.cjs`. Ai sửa `su-kien.json` cũng phải lấy bản mới nhất trước, vì máy dọn tệp này mỗi sáng.
+
 ## Đăng bản mới: trang cũ gặp mã mới
 
 GitHub Pages cho máy người xem giữ HTML khoảng 10 phút, còn `?v=` chỉ đổi tên gọi: địa chỉ cũ vẫn trả về tệp mới nhất. Vì vậy sau mỗi lần đăng, có người đang giữ HTML cũ mà nhận `.js` mới. Ngày 30/12/2026 lịch bị trống vì `sk.js` mới cần `thoi-tiet.js` mà HTML cũ chưa gọi.
