@@ -10,30 +10,43 @@ on:
       - '.github/workflows/mew.yml'
       - 'tu-dong/**'
 permissions:
-  contents: read
+  contents: write
+  pages: write
 concurrency:
   group: mew-daily
   cancel-in-progress: false
 jobs:
   check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mew08398/mew08398.github.io'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Kiểm tra sự kiện và các trang công khai
         run: |
           node su-kien/nguon/kiem-tra.js
-          python3 - <<'PY'
-          import pathlib, urllib.parse, xml.etree.ElementTree as ET
-          urls = ET.parse("sitemap.xml").findall(".//{*}loc")
-          assert urls, "Sitemap trống"
-          for url in urls:
-              path = urllib.parse.urlsplit(url.text).path.lstrip("/")
-              f = pathlib.Path(path or ".")
-              if f.is_dir():
-                  f /= "index.html"
-              assert f.is_file() and f.stat().st_size > 0, f
-          print(len(urls), "trang có trong sitemap")
-          PY
+          python3 tu-dong/kiem.py
+      - name: Cập nhật liên kết công khai
+        run: python3 tu-dong/tin.py
+      - name: Chỉ đăng khi dữ liệu thay đổi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- tin-mew.json
+          if ! git diff --cached --quiet -- tin-mew.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Mew · Làm mới liên kết báo chí" -- tin-mew.json
+            gh auth setup-git
+            git push origin HEAD:main
+          elif ! git log -1 --format=%s | grep -q '^Mew · Làm mới liên kết báo chí'; then
+            exit 0
+          fi
+          # GITHUB_TOKEN push does not trigger the default Pages build.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status=="built") | .commit' || true)
+          if [[ "$latest" != "$(git rev-parse HEAD)" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
+          fi
