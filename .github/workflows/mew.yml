@@ -81,10 +81,15 @@ jobs:
         id: bridge
         if: needs.priority.outputs.order == '' || needs.priority.outputs.order == '[]'
         env:
+          MEW_GOOGLE: ${{ secrets.MEW_GOOGLE }}
           MEW_GA_URL: ${{ secrets.MEW_GA_URL }}
           MEW_GA_TOKEN: ${{ secrets.MEW_GA_TOKEN }}
         run: |
-          if [[ -n "$MEW_GA_URL" && -n "$MEW_GA_TOKEN" ]]; then node tu-dong/ga4-bridge.cjs; fi
+          if [[ -n "$MEW_GA_URL" && -n "$MEW_GA_TOKEN" ]]; then
+            node tu-dong/ga4-bridge.cjs
+          elif [[ -n "$MEW_GOOGLE" ]]; then
+            node tu-dong/google.cjs
+          fi
       - name: Cập nhật liên kết công khai
         env:
           MEW_ORDER: ${{ steps.bridge.outputs.order || needs.priority.outputs.order }}

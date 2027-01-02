@@ -423,12 +423,26 @@ function init(content,key,r,prev,blocked,cur){
  $('fresh').after(syncInfo);
  $('scope').replaceChildren(...[['next','Đang và sắp diễn ra'],['mine','Lịch của tôi'],['private','Đã nhập tay'],['official','Lịch đồng bộ']].map(([v,t])=>new Option(t,v)));
  $('scope').value='next';
+ let currentSource;
  async function syncCalendar(seq){
   try{
-   const res=await fetch('./lich-meta.json',{cache:'no-store'});
-   if(!res.ok)throw Error();
-   const source=await openCalendar(key,await res.json());
+   const api=window.MewVipAuto;
+   const loadJSON=async path=>{
+    const res=await fetch(path,{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(8000)});
+    if(!res.ok)throw Error();
+    return res.json();
+   };
+   const [old,extra]=await Promise.allSettled([
+     loadJSON('./lich-meta.json').then(v=>openCalendar(key,v)),
+     api?loadJSON('./lich-tu-dong.json').then(v=>v.empty===true?null:api.open(key,v)):null
+   ]);
+   let source=old.value;
+   if(extra.value&&(!source||api.version(extra.value)>=api.version(source)))source=extra.value;
+   if(!source&&old.status==='rejected')throw Error();
+   if(!source&&extra.status==='rejected')throw Error();
+   if(currentSource&&api&&(!source||api.version(source)<api.version(currentSource)))source=currentSource;
    if(!alive()||seq!==fetchNo)return;
+   currentSource=source||null;
    if(!source){sourcePanel.open=true;syncInfo.textContent='Lịch đồng bộ đang chờ lần cập nhật đầu tiên.';return}
    const seen=new Map();
    const rows=await Promise.all(source.suKien.map(async row=>{
@@ -440,6 +454,7 @@ function init(content,key,r,prev,blocked,cur){
    if(!alive()||seq!==fetchNo)return;
    official=rows;
    syncInfo.textContent='Đồng bộ '+rows.length+' mục · '+source.meta.updatedAt;
+   if(extra.status==='rejected'||old.status==='rejected')syncInfo.textContent+=' · Một nguồn chưa tải được.';
    list();
   }catch{
    if(alive()&&seq===fetchNo)sourcePanel.open=true;
@@ -472,6 +487,7 @@ function init(content,key,r,prev,blocked,cur){
  const sourcePanel=el('details','','agenda-source');
  $('fresh').before(sourcePanel);
  sourcePanel.append(el('summary','Nguồn và cập nhật'),$('fresh'),syncInfo);
+ window.MewVipAuto?.setup(key,sourcePanel,alive,()=>currentSource);
  const quick=makeFacets('quick',sourcePanel,()=>{limit=9;list()});
  const expanded=new Set();
  function list(){
