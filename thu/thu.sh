@@ -1,1 +1,1 @@
-node tu-dong/test-tu-lay.cjs && node tu-dong/tu-lay.cjs --don && PYTHONDONTWRITEBYTECODE=1 python3 tu-dong/tin_phim.py
+python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q playwright==1.56.0 && "$RUNNER_TEMP/v/bin/python" thu/chup.py | tee thu/chup.txt

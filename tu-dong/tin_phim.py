@@ -6,7 +6,7 @@ import tin
 
 FILE = Path('xu-huong/tu-dong.json')
 PHIM = re.compile(r'phim|điện ảnh|phòng vé|ra rạp', re.I)
-BO = re.compile(r'ly hôn|hẹn hò|chia tay|qua đời|bạn gái|bạn trai|con riêng|bồ nhí|khoe thân|nóng bỏng|cảnh nóng|phim người lớn|ung thư|nhập viện|kiện|tố cáo|đời tư', re.I)
+BO = re.compile(r'ly hôn|hẹn hò|chia tay|qua đời|bạn gái|bạn trai|con riêng|bồ nhí|khoe thân|nóng bỏng|cảnh nóng|phim người lớn|ung thư|nhập viện|kiện|tố cáo|đời tư|tặng quà|tặng vé|bắn tim|cinetour', re.I)
 
 def chon(rows, now):
     seen, out = set(), []

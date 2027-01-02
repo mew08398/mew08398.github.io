@@ -57,7 +57,7 @@ function doi(x,url,n,bay,NOI,cu){
   if(den>tu&&(gd==='00:00'||gd<'05:00'&&b-a<NGAY))den=ngayVN(b-NGAY);  // kết thúc sau nửa đêm vẫn tính cho ngày hôm trước
   if(den<ngayVN(bay)||tu===den&&b>a&&b<bay)return'đã qua';
   if(tu>ngayVN(bay+75*NGAY))return'còn quá xa';if(b-a>120*NGAY)return'kéo dài quá 120 ngày';
-  const loai=(LOAI.find(([,r])=>r.test(t))||(n.ma==='lmx'&&LOAI.find(([k,r])=>k==='trien-lam'&&r.test(thuong(sach(x.location?.name)))))||[])[0];if(!loai)return'không rõ loại';
+  const loai=(LOAI.find(([,r])=>r.test(t))||(n.ma==='lmx'&&(/gallery|galerie|art space|bảo tàng/.test(thuong(sach(x.location?.name)))&&['trien-lam']))||[])[0];if(!loai)return'không rõ loại';
   const noi=noiChon(x.location,NOI,cu);if(!noi)return'nơi tổ chức không rõ hoặc ở xa';
   if(n.ma==='lmx'&&noi.khu!=='trung-tam'&&!noi.gan)return'không gần trung tâm';  // trang vé: chỉ lấy sự kiện miễn phí ở trung tâm, chủ trang yêu cầu 31/12/2026
   const motNgay=tu===den,g=gioVN(a),coGio=g!=='00:00';
@@ -76,7 +76,7 @@ const trung=(a,b)=>{if(b.nguon?.some(([,u])=>u===a.nguon[0][1]))return true;
 
 // ---- Hai nguồn sự kiện. Tắt một nguồn: xóa dòng của nguồn đó
 const NGUON=[
-  {ma:'tp',ten:'Cổng thông tin TP.HCM',goi:'lịch sự kiện của Thành phố',host:'hello.hochiminhcity.gov.vn',trang:'https://hello.hochiminhcity.gov.vn/vi/events',link:s=>[...s.matchAll(/href="(\/vi\/events\/[0-9a-f]{8}-[0-9a-f-]{27})"/g)].map(m=>'https://hello.hochiminhcity.gov.vn'+m[1])},
+  {ma:'tp',ten:'Cổng thông tin TP.HCM',goi:'lịch sự kiện của Thành phố',host:'hello.hochiminhcity.gov.vn',trang:'https://hello.hochiminhcity.gov.vn/vi/events',link:s=>[...s.matchAll(/(\/vi\/events\/[0-9a-f]{8}-[0-9a-f-]{27})(?![0-9a-f-])/g)].map(m=>'https://hello.hochiminhcity.gov.vn'+m[1])},
   {ma:'lmx',ten:'Sự kiện 360',goi:'trang Sự kiện 360',host:'sukien.lmx.vn',trang:'https://sukien.lmx.vn/mien-phi',link:s=>jsonLd(s).filter(x=>x['@type']==='ItemList').flatMap(x=>(x.itemListElement||[]).map(i=>i.url))}];
 async function laySuKien(cu,c,bay,lay=tai,cho=1200){
   const tay=doc('su-kien/su-kien.json').su_kien,NOI=doc('su-kien/noi.json'),nay=ngayVN(bay),conHan=e=>e.den>=nay&&!(e.het&&Date.parse(e.het)<bay);
@@ -95,9 +95,10 @@ async function laySuKien(cu,c,bay,lay=tai,cho=1200){
     if(loi){moi=truoc;console.log('::warning::'+n.ten+': '+loi+'. Giữ '+truoc.length+' mục cũ còn hạn.')}
     ra.nguon[n.ma]=loi?{so:so.so||0,it:/^ít hơn/.test(loi)?(so.it||0)+1:so.it||0,loi,tot:so.tot||null}:{so:doc_,it:0,tot:ra.luc};
     console.log(n.ten,'đọc',doc_,'nhận',moi.length,'bỏ',JSON.stringify(bo));
-    for(const e of moi){
+    let dem=0;for(const e of moi){
       const chan=(c.bo||[]).some(k=>k&&(e.nguon[0][1]===k||tron(e.ten).includes(tron(k))));
-      if(!chan&&conHan(e)&&![...tay,...le,...ra.su_kien].some(b=>trung(e,b)))ra.su_kien.push(e)}}
+      if(chan||!conHan(e))continue;if([...tay,...le,...ra.su_kien].some(b=>trung(e,b)))dem++;else ra.su_kien.push(e)}
+    ra.nguon[n.ma].trung=dem}
   ra.su_kien.sort((a,b)=>a.tu<b.tu?-1:a.tu>b.tu?1:a.id<b.id?-1:1);return ra}
 
 // ---- Bảng bài hát: 10 bài có lượt nghe 7 ngày cao nhất trên Spotify Việt Nam, số của Kworb
@@ -136,7 +137,7 @@ function tinhTrang(sk,xh,hong,c,bay){
   const dm=x=>x?x.slice(11,16)+' ngày '+ +x.slice(8,10)+'/'+ +x.slice(5,7):'chưa có',sd=doc('su-kien/su-kien.json'),xd=doc('xu-huong/xu-huong.json'),nay=ngayVN(bay),chet=Object.entries(hong).filter(([,x])=>x.lan>1);
   const cu=Math.floor((bay-Date.parse(sd.cap_nhat))/NGAY),cx=Math.floor((bay-Date.parse(xd.cap_nhat))/NGAY),bt=k=>c[k]?'đang bật':'đã tắt';
   return['# Tình trạng tự cập nhật','','Tệp này do máy viết, đừng sửa tay. Lần chạy gần nhất: '+dm(isoVN(bay))+'.','','| Phần | Công tắc | Tình trạng |','|---|---|---|',
-    ...NGUON.map(n=>{const x=sk.nguon?.[n.ma]||{};return`| Sự kiện từ ${n.ten} | ${bt('su_kien')} | ${x.loi?'Trục trặc: '+x.loi.replace(/\|/g,'/')+'. Đang giữ mục cũ còn hạn':'Tốt'}, ${(sk.su_kien||[]).filter(e=>e.tu_dong===n.ma).length} mục trên trang, lần đọc tốt gần nhất ${dm(x.tot)} |`}),
+    ...NGUON.map(n=>{const x=sk.nguon?.[n.ma]||{};return`| Sự kiện từ ${n.ten} | ${bt('su_kien')} | ${x.loi?'Trục trặc: '+x.loi.replace(/\|/g,'/')+'. Đang giữ mục cũ còn hạn':'Tốt'}, ${(sk.su_kien||[]).filter(e=>e.tu_dong===n.ma).length} mục mới trên trang${x.trung?', '+x.trung+' mục trùng với mục làm tay nên bỏ':''}, lần đọc tốt gần nhất ${dm(x.tot)} |`}),
     `| Bảng bài hát | ${bt('bai_hat')} | ${xh.loi?'Trục trặc: '+xh.loi.replace(/\|/g,'/')+'. Đang giữ bảng cũ':'Tốt'}, số liệu tới ${xh.bai_hat?.den_ngay||'chưa có'} |`,
     `| Tin phim | ${bt('tin_phim')} | ${(xh.tin_phim||[]).length} tin |`,
     `| Dọn sự kiện đã qua | ${bt('don_muc_cu')} | Còn ${sd.su_kien.filter(e=>e.den>=nay).length} sự kiện làm tay chưa qua ngày |`,`| Dò link hỏng | ${bt('kiem_link')} | ${chet.length} link hỏng |`,'',

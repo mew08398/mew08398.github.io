@@ -18,7 +18,8 @@ const hang=i=>`<tr><td>${i}</td><td>=</td><td class="text"><div><a href="../arti
 const bang=`<span>Spotify Daily Chart - Vietnam - 2027/01/01</span><thead><tr>${['Pos','P+','Artist and Title','Days','Pk','(x?)','Streams','Streams+','7Day','7Day+','Total'].map(x=>`<th>${x}</th>`).join('')}</tr></thead>${Array.from({length:60},(_,i)=>hang(i+1)).join('')}`;
 const b=T.docBaiHat(bang,bay);a.equal(b.bang.length,10);a.deepEqual(b.bang[0],{ten:'Bài & 1',ai:'Ca sĩ 1, Khách',luot:89900});a.throws(()=>T.docBaiHat(bang.replace('2027/01/01','2026/12/01'),bay));a.throws(()=>T.docBaiHat('<html>',bay));
 // Nguồn hỏng hoặc trống thì giữ mục cũ còn hạn
+const in_=console.log;console.log=()=>{};
 (async()=>{const cu={nguon:{lmx:{so:20,it:0}},su_kien:[{...e,ten:'Triển lãm thử nghiệm riêng',dia_diem:'Nơi thử, Quận 1'},{...e,id:'q',den:'2026-12-01',tu:'2026-12-01'}]};
   for(const lay of[async()=>{throw Error('mã 503')},async()=>'<html></html>']){const r=await T.laySuKien(cu,{},bay,lay,0);a.equal(r.su_kien.length,1);a.ok(r.nguon.lmx.loi)}
   const r=await T.laySuKien(cu,{bo:['thử nghiệm riêng']},bay,async()=>{throw Error('x')},0);a.equal(r.su_kien.length,0);
-  console.log('OK, quy tắc tự lấy')})().catch(e=>{console.error(e);process.exit(1)});
+  console.log=in_;console.log('OK, quy tắc tự lấy')})().catch(e=>{console.error(e);process.exit(1)});

@@ -36,14 +36,14 @@ jobs:
       - name: Thử quy tắc trước khi chạy
         if: github.event_name != 'schedule'
         run: node tu-dong/test-tu-lay.cjs
+      - name: Lấy tin phim
+        continue-on-error: true
+        run: python3 tu-dong/tin_phim.py
       - name: Lấy sự kiện, bài hát, dò link
         env:
           # Chỉ lượt sáng và lượt bấm tay mới dọn su-kien.json, để ít chạm vào tệp người khác đang sửa
           DON: ${{ (github.event.schedule == '52 22 * * *' || github.event_name == 'workflow_dispatch') && '--don' || '' }}
         run: node tu-dong/tu-lay.cjs $DON
-      - name: Lấy tin phim
-        continue-on-error: true
-        run: python3 tu-dong/tin_phim.py
       - name: Đăng
         env:
           GH_TOKEN: ${{ github.token }}
