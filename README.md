@@ -107,6 +107,7 @@ Chủ trang yêu cầu (1/1/2027): “lam luôn phần có thể cài như app v
 - Dữ liệu mới nên là tệp `.json` có đường dẫn đầy đủ trong mã (`'/su-kien/su-kien.json'`) để tự được lưu sẵn. Ghép tên tệp lúc chạy thì mất mạng sẽ không có
 - Không đăng ký thêm service worker nào khác, không đặt tên kho lưu bắt đầu bằng `meo-trang-`, `meo-tep-`, `meo-anh-`. Đổi cách lưu trong `sw.js` thì tăng số ở cuối tên kho trong `KHO`
 - Trước khi đăng chạy `node nguon/kiem-tra-app.js`. `kiem-tra.js` của trang sự kiện cũng chạy phần này và nhắc nếu thiếu
+- Từ 2/1/2027 lệnh trên nhắc đúng một dòng: `hoi-vien-vip/index.html` còn mã `?v=` cũ của `nguon/mew.js`. Trang VIP do ChatGPT phụ trách nên không sửa từ đây. Trang đó vẫn nhận tệp mới, nên dòng này không chặn việc đăng. Ai sửa trang VIP lần tới thì đổi mã cho khớp (cả `meta-ai.html`). Có thêm dòng nhắc nào khác thì phải sửa xong mới đăng
 - Xem trang ở màn hình 360 px sau khi đăng: mở `/nguon/thu-man-hinh.html?ra=1&bam=1` (đo tràn chữ, ảnh hỏng, lỗi mã, hiện `XONG-CA-BAI` là xong). Cách dùng khác nằm ở đầu tệp `nguon/thu-man-hinh.js`. Trang công cụ này không có link nào dẫn tới
 - Content-Security-Policy của trang phải cho phép, đều là `'self'`: `worker-src` (hoặc `script-src`), `manifest-src`, `script-src`, `style-src`, `img-src`, `font-src`. Phần này không có mã hay kiểu chèn thẳng trong HTML, không gọi trang ngoài, nên không cần `unsafe-inline`. Trang có `connect-src 'none'` vẫn chạy
 
@@ -403,7 +404,7 @@ Khi thêm bot, kiểm tra tên trong tài liệu của nhà cung cấp và đặ
 
 ## Trang báo cáo (`bao-cao/`)
 
-Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ hai chỗ: link "Báo cáo lượt xem" ở chân trang và mục "Báo cáo phân tích" trong Menu (`nguon/menu.js`).
+Địa chỉ: https://mew08398.github.io/bao-cao/, mở từ ba chỗ: link "Báo cáo lượt xem" ở chân trang, mục "Báo cáo phân tích" trong Menu (`nguon/menu.js`) và nút "Báo cáo phân tích web" trong bảng Chuyển trang ở mọi trang (`movePages` trong `nguon/mew.js`).
 
 Chủ trang yêu cầu (2/1/2027): “chỗ menu chuyển trang nên có nút xem báo cáo phân tích trang web”. Khách cũng thấy nút nhưng phải có mật khẩu. Bản tiếng Anh không có nút vì trang chỉ có tiếng Việt. Vẫn giữ `noindex`, không đưa vào `sitemap.xml`, ô tìm kiếm hay bản lưu khi mất mạng.
 

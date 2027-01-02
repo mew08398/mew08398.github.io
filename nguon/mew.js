@@ -166,7 +166,7 @@ const $=s=>document.querySelector(s);
 const el=(tag,cl='',txt='')=>{const a=document.createElement(tag);if(cl)a.className=cl;if(txt)a.textContent=txt;return a};
 const urlOf=u=>new URL(lookup.has(u)?u:path,location.origin).href;
 const icon=name=>{
- const d={top:'M5 4h14M6 13l6-6 6 6M12 7v14',end:'M5 20h14M6 11l6 6 6-6M12 17V3',external:'M6 18 18 6M7 6h11v11',social:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.9',vip:'M3 7l4 4 5-8 5 8 4-4-2 10H5zM6 21h12',switch:'M3 7h18m-5-5 5 5-5 5M21 17H3l5-5m-5 5 5 5',list:'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',phone:'M6 3h12v18H6zM11 18h2',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',trend:'M3 18l7-7 4 4 7-9M15 6h6v6',edit:'M4 16 17 3l4 4-13 13H4zM14 6l4 4',route:'M4 20 10 4l4 16 6-16',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',talk:'M3 4h14v10H8l-5 4zM19 9h2v12l-5-4h-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
+ const d={top:'M5 4h14M6 13l6-6 6 6M12 7v14',end:'M5 20h14M6 11l6 6 6-6M12 17V3',external:'M6 18 18 6M7 6h11v11',social:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.9',vip:'M3 7l4 4 5-8 5 8 4-4-2 10H5zM6 21h12',switch:'M3 7h18m-5-5 5 5-5 5M21 17H3l5-5m-5 5 5 5',list:'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',phone:'M6 3h12v18H6zM11 18h2',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',trend:'M3 18l7-7 4 4 7-9M15 6h6v6',edit:'M4 16 17 3l4 4-13 13H4zM14 6l4 4',report:'M4 4v16h16M8 16v-4M12 16V8M16 16V5',route:'M4 20 10 4l4 16 6-16',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',talk:'M3 4h14v10H8l-5 4zM19 9h2v12l-5-4h-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',save:'M6 20V5q0-2 2-2h8q2 0 2 2v15l-6-4z',share:'M12 14V3m-4 4 4-4 4 4M5 11v8q0 2 2 2h10q2 0 2-2v-8',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',close:'M6 6l12 12M18 6 6 18',arrow:'M5 12h14m-6-6 6 6-6 6',heart:'M12 21 3 12C-3 5 7-1 12 6c5-7 15-1 9 6z',moon:'M21 13A9 9 0 0 1 11 3a7 7 0 0 0 10 10Z',spark:'M9 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm10 11v7m-3-3h6M18 2v4m-2-2h4',wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M20 12h-5v4h5'}[name];
  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 };
 function button(label,fn,ico,cls=''){
@@ -354,6 +354,9 @@ function movePages(){
   grid.append(el('strong','mw-tag','In Vietnamese'));add(pages.filter(([u])=>!['/','/su-kien/','/cam-nang/','/ho-chieu/','/di-lai/'].includes(u)));
  }else{
   add(pages);grid.append(jump('/mew-gia-dinh/#tai-chinh','Tài chính & nghề nghiệp','mw-target'),jump('/en/','English guide','mw-target'));
+  // Trang báo cáo của chủ trang, tự hỏi mật khẩu. Chỉ có tiếng Việt, không đưa vào ô tìm kiếm.
+  const report=jump('/bao-cao/','Báo cáo phân tích web','mw-page');
+  report.insertAdjacentHTML('afterbegin',icon('report'));report.querySelector('span').append(el('small','','Cần mật khẩu'));grid.append(report);
  }
  open(switchText,grid,button(quickText,quickMenu,'list','mw-alternate'));
 }
